@@ -1,0 +1,25 @@
+.venv/
+.idea/
+.vscode/
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+*.sqlite*
+.env
+.env.*
+
+# Tài liệu môn học và bản lưu trên máy
+/archive/
+/lectures/
+/process/
+/tmp/
+/keobuabao.py
+/note.txt
+/pandas_overview.ipynb
+/python_overview.ipynb
+
+# Dữ liệu nguồn và đầu ra trung gian
+/data/*
+!/data/bonbanh/
+/data/bonbanh/*
+!/data/bonbanh/README.md

@@ -1,0 +1,9 @@
+ipykernel==7.4.0
+tzdata==2026.6
+pandas==3.1.1
+scipy==1.17.1
+numpy==2.4.6
+matplotlib==3.11.2
+-r src/bonbanh/requirements.txt
+httpx
+lxml
