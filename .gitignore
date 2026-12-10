@@ -23,3 +23,10 @@ __pycache__/
 !/data/bonbanh/
 /data/bonbanh/*
 !/data/bonbanh/README.md
+
+/car'sprice_analysis/archive/
+/car'sprice_analysis/tmp/
+/car'sprice_analysis/data/*
+!/car'sprice_analysis/data/bonbanh/
+/car'sprice_analysis/data/bonbanh/*
+!/car'sprice_analysis/data/bonbanh/README.md

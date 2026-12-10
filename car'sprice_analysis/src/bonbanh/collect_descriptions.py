@@ -11,7 +11,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
 from collect import OUT, ROOT, TZ, USER_AGENT, fetch, txt
-from collect_details import read_robots
+from collect_details import listing_description, read_robots
 
 
 ARCHIVE = ROOT / 'archive/bonbanh'
@@ -48,12 +48,11 @@ def normalize_description(description):
 
 def parse_description(soup, listing_id):
     page_id = soup.select_one('input#car_id')
-    node = soup.select_one('#car_detail .des_txt')
     if 'quá nhiều truy cập' in txt(soup.body).casefold():
         raise RuntimeError('Bonbanh yêu cầu xác minh. Đã dừng thu thập.')
     if not page_id or page_id.get('value') != listing_id:
         return 'unverified', ''
-    if node and (description := node.get_text('\n', strip=True)):
+    if description := listing_description(soup):
         return 'saved', description
     return 'no_description', ''
 

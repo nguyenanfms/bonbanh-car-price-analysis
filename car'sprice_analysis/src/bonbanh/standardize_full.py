@@ -67,6 +67,22 @@ def coverage(rows):
     }
 
 
+def align_listing(listing, detail, labels):
+    row = dict.fromkeys(COLUMNS, '')
+    row.update({column: listing[source] for column, source in INDEX_COLUMNS.items()})
+    row['origin'] = row['origin'].capitalize()
+    row['transmission'] = {'số tự động': 'Số tự động', 'số tay': 'Số tay',
+                           'số sàn': 'Số tay'}.get(row['transmission'], row['transmission'])
+    row['brand'], row['model'], row['trim'] = title_parts(
+        listing['ten_tin'], slug_pair(listing['url']), labels,
+    )
+    if detail:
+        for column in COLUMNS:
+            if column not in INDEX_COLUMNS or not row[column]:
+                row[column] = detail[column]
+    return row
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('index', type=Path)
@@ -97,20 +113,12 @@ def main():
     used = []
     detail_matches = 0
     for listing in index:
-        row = dict.fromkeys(COLUMNS, '')
-        row.update({column: listing[source] for column, source in INDEX_COLUMNS.items()})
-        row['origin'] = row['origin'].capitalize()
-        row['transmission'] = {'số tự động': 'Số tự động', 'số tay': 'Số tay',
-                               'số sàn': 'Số tay'}.get(row['transmission'], row['transmission'])
-        row['brand'], row['model'], row['trim'] = title_parts(
-            listing['ten_tin'], slug_pair(listing['url']), labels,
-        )
-        detail = details.get(row['listing_id'])
-        if detail and detail['year'] == row['year'] and detail['source_url'] == listing['url']:
+        detail = details.get(listing['ma_tin'])
+        if detail and detail['year'] == listing['nam_sx'] and detail['source_url'] == listing['url']:
             detail_matches += 1
-            for column in COLUMNS:
-                if column not in INDEX_COLUMNS or not row[column]:
-                    row[column] = detail[column]
+        else:
+            detail = None
+        row = align_listing(listing, detail, labels)
         aligned.append(row)
         if listing['tinh_trang'] == 'Xe cũ':
             used.append(row)

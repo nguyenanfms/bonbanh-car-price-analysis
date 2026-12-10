@@ -10,6 +10,7 @@ import urllib.error
 import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -43,6 +44,11 @@ def read_robots():
     robots = RobotFileParser(BASE + 'robots.txt')
     robots.parse(rules)
     return robots
+
+
+def listing_description(soup):
+    node = soup.select_one('#car_detail .des_txt')
+    return node.get_text('\n', strip=True) if node else ''
 
 
 def parse_vehicle(soup, seed):
@@ -217,7 +223,7 @@ def main():
     if args.export_only:
         if not checkpoint.is_file():
             parser.error('Không tìm thấy checkpoint')
-        with sqlite3.connect(checkpoint) as db:
+        with closing(sqlite3.connect(checkpoint)) as db:
             export(db, args.output, listings, archived_links)
         return
 
@@ -234,11 +240,14 @@ def main():
         url = seed['url']
         audit = {'listing_id': seed['ma_tin'], 'source_url': url}
         row = {}
+        description = ''
         try:
             if not robots.can_fetch(USER_AGENT, url):
                 raise ValueError('robots.txt hạn chế trang này')
-            row, fields = parse_vehicle(fetch(url, stop_on_throttle=True, interval=interval), seed)
+            soup = fetch(url, stop_on_throttle=True, interval=interval)
+            row, fields = parse_vehicle(soup, seed)
             audit.update(fields)
+            description = listing_description(soup)
         except RuntimeError:
             stop.set()
             raise
@@ -250,10 +259,11 @@ def main():
         except ValueError as error:
             audit.update(status='unavailable', error=str(error))
         audit['collected_at'] = datetime.now(TZ).isoformat(timespec='seconds')
-        return seed['ma_tin'], json.dumps({'row': row, 'audit': audit}, ensure_ascii=False)
+        return seed['ma_tin'], json.dumps({'row': row, 'audit': audit, 'description': description},
+                                         ensure_ascii=False)
 
     args.output.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(checkpoint) as db:
+    with closing(sqlite3.connect(checkpoint)) as db, db:
         db.execute('CREATE TABLE IF NOT EXISTS details (id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
         existing = {
             ident for ident, payload in db.execute('SELECT id, payload FROM details')
