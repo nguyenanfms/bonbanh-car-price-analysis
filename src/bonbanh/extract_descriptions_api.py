@@ -1,5 +1,6 @@
 """Fill pending Bonbanh description labels using the evaluated few-shot prompt."""
 
+import argparse
 import csv
 import hashlib
 import json
@@ -15,13 +16,13 @@ from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from evaluate_description_api import EDA, FIELDS, OUTPUT, check_key, generate, log, protection, read_keys
+from claim_columns import resolve_claim_columns
+from evaluate_description_api import EDA, OUTPUT, check_key, generate, log, protection, read_keys
 
 
 STATUS = 'trang_thai_trich_xuat'
 PENDING = 'Chưa đọc'
 API_DONE = 'Đã trích xuất bằng API'
-COLUMNS = {field: f'{field}_khai_bao' for field in FIELDS}
 BATCH_SIZE = 10
 KEY_INTERVAL = 60
 CSV_INTERVAL = 30
@@ -35,8 +36,9 @@ def read_eda():
         reader = csv.DictReader(stream)
         rows = list(reader)
         columns = reader.fieldnames
-    if not columns or not {'listing_id', 'mo_ta', STATUS, *COLUMNS.values()}.issubset(columns):
+    if not columns or not {'listing_id', 'mo_ta', STATUS}.issubset(columns):
         raise ValueError('CSV thiếu cột cần thiết.')
+    resolve_claim_columns(columns)
     if len({row['listing_id'] for row in rows}) != len(rows):
         raise ValueError('Mã tin trong CSV bị trùng.')
     return columns, rows
@@ -49,6 +51,7 @@ def fingerprint(text):
 def save_eda(checkpoint):
     before = EDA.stat()
     columns, rows = read_eda()
+    claim_columns = resolve_claim_columns(columns)
     saved = {listing: (digest, json.loads(values)) for listing, digest, values in checkpoint.execute(
         'SELECT listing_id, digest, labels FROM predictions'
     )}
@@ -60,7 +63,7 @@ def save_eda(checkpoint):
         digest, values = result
         if digest != fingerprint(row['mo_ta']):
             continue
-        row.update({col: values[field] for field, col in COLUMNS.items()})
+        row.update({col: values[field] for field, col in claim_columns.items()})
         row[STATUS] = API_DONE
         changed += 1
     if changed:
@@ -138,10 +141,10 @@ def quota_wait(error):
     return kind, int(max(delays)) + 1
 
 
-def extract_batch(batch, key, labels):
+def extract_batch(batch, key):
     items = [{'stt': i, 'mo_ta': protection(row['mo_ta'])} for i, row in enumerate(batch, 1)]
     try:
-        predicted, _ = generate(key, items, labels)
+        predicted, _ = generate(key, items)
     except HTTPError as error:
         return [], error.code, quota_wait(error) if error.code == 429 else None
     except OSError:
@@ -152,7 +155,7 @@ def extract_batch(batch, key, labels):
             for i, row in enumerate(batch, 1)], None, None
 
 
-def process_batches(checkpoint, pending, keys, working, labels, csv_dirty=False):
+def process_batches(checkpoint, pending, keys, working, csv_dirty=False):
     batches = deque((pending[start:start + BATCH_SIZE], 0)
                     for start in range(0, len(pending), BATCH_SIZE))
     available = dict.fromkeys(working, 0)
@@ -178,7 +181,7 @@ def process_batches(checkpoint, pending, keys, working, labels, csv_dirty=False)
                 batch, attempt = batches.popleft()
                 del available[index]
                 log(f'Key #{index}: gửi lô {len(batch)} tin.')
-                task = pool.submit(extract_batch, batch, keys[index - 1], labels)
+                task = pool.submit(extract_batch, batch, keys[index - 1])
                 sent_at = time.monotonic()
                 flights[task] = index, batch, attempt, sent_at
                 next_request = sent_at + send_interval
@@ -247,9 +250,6 @@ def process_batches(checkpoint, pending, keys, working, labels, csv_dirty=False)
 
 
 def run(checkpoint):
-    if not (OUTPUT / 'comparison_few_shot.csv').is_file():
-        log('Chưa có kết quả so sánh few-shot trên 10 tin.')
-        return 1
     checkpoint.execute('CREATE TABLE IF NOT EXISTS predictions '
                        '(listing_id TEXT PRIMARY KEY, digest TEXT NOT NULL, labels TEXT NOT NULL)')
     csv_current = flush_eda(checkpoint)
@@ -265,8 +265,6 @@ def run(checkpoint):
             time.sleep(CSV_INTERVAL)
             csv_current = flush_eda(checkpoint)
         return verify()
-    labels = {field: sorted({row[col] for row in rows if row[STATUS] == 'Đã đọc'} - {''})
-              for field, col in COLUMNS.items()}
     keys = read_keys()
     working = []
     with ThreadPoolExecutor(max_workers=6) as pool:
@@ -280,17 +278,18 @@ def run(checkpoint):
 
     log(f'Bắt đầu xử lý {len(pending)} tin chưa đọc với prompt few-shot, '
         f'{len(working)} key luân phiên, mỗi key tối đa một lô {BATCH_SIZE} tin mỗi phút.')
-    process_batches(checkpoint, pending, keys, working, labels, csv_dirty=not csv_current)
+    process_batches(checkpoint, pending, keys, working, csv_dirty=not csv_current)
     return verify()
 
 
 def verify():
-    _, rows = read_eda()
+    columns, rows = read_eda()
+    claim_columns = resolve_claim_columns(columns).values()
     counts = Counter(row[STATUS] for row in rows)
     pending = counts[PENDING]
     invalid = sum(
-        (row[STATUS] in ('Đã đọc', API_DONE) and (not row['mo_ta'] or not all(row[col] for col in COLUMNS.values())))
-        or (row[STATUS] == 'Thiếu mô tả' and (row['mo_ta'] or any(row[col] for col in COLUMNS.values())))
+        (row[STATUS] in ('Đã đọc', API_DONE) and (not row['mo_ta'] or not all(row[col] for col in claim_columns)))
+        or (row[STATUS] == 'Thiếu mô tả' and (row['mo_ta'] or any(row[col] for col in claim_columns)))
         for row in rows
     )
     unexpected = counts.keys() - {'Đã đọc', API_DONE, PENDING, 'Thiếu mô tả'}
@@ -299,6 +298,10 @@ def verify():
 
 
 def main():
+    global EDA
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--input', type=Path, default=EDA, help='CSV raw cần gán nhãn')
+    EDA = parser.parse_args().input.resolve()
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(OUTPUT / 'bulk_lock.sqlite', timeout=30)) as lock:
         while True:

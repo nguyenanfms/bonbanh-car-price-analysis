@@ -15,3 +15,7 @@ Bản sạch, đầu ra modeling, bảng tổng hợp EDA và bộ đối chiế
 Khi đọc được trang chi tiết đúng mã tin và URL, CSV raw ưu tiên giá và thông số của trang chi tiết. Số km của xe đã dùng ngoài khoảng 1–1.000.000 km được để trống.
 
 `trang_thai_trich_xuat` ghi `Đã đọc` cho nhãn đọc trực tiếp, `Đã trích xuất bằng API` cho nhãn Gemini, `Chưa đọc` cho tin chờ xử lý và `Thiếu mô tả` khi mô tả trống. Với tin đã xử lý, `Không đề cập` nghĩa là mô tả không nêu thông tin cho trường đó. EDA sử dụng các trường khai báo để xác định tin có nhãn.
+
+Mọi bản xuất mới dùng năm tên cột `powertrain_claim`, `accident_claim`, `paint_claim`, `flood_claim` và `service_claim`. Notebook EDA cũng đọc được bản raw cũ có tên tiếng Việt.
+
+Để xuất lại một đợt, đặt `RUN_ID` tương ứng và bật `EXPORT_RAW` trong [notebook crawl](../../notebooks/crawl.ipynb). Nếu có CSV raw đã gán nhãn, crawl dùng lại nhãn khi mã tin và mô tả chuẩn hóa cùng khớp. Bật `EXTRACT_CLAIMS` và đặt `GEMINI_API_KEY` trong `.env` để gán các nhãn còn thiếu. Bộ nhãn được định nghĩa trong code và cấu trúc CSV 27 cột giống nhau giữa các đợt. Đặt cùng `RUN_ID` trong EDA để đọc bản xuất theo đợt.

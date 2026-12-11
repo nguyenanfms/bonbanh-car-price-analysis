@@ -2,7 +2,7 @@
 
 Mỗi dòng là một tin rao. [Notebook EDA](../notebooks/eda.ipynb) đọc `bonbanh_eda.csv` ở cell 2 và xuất `bonbanh_eda_clean.csv` ở cell chuẩn hóa ngay sau đó. Bản xuất từ đợt thu thập 07/12/2026 có 27.899 dòng và 26 cột.
 
-[Notebook crawl](../notebooks/crawl.ipynb) xuất `bonbanh_eda_<RUN_ID>.csv` theo cấu trúc raw 27 cột. Bản raw dùng `mo_ta` cho mô tả, có thêm cột `trang_thai_trich_xuat` và giữ tên tiếng Việt cho năm cột khai báo. Phần crawl điền `Chưa đọc` hoặc `Thiếu mô tả` vào trạng thái và để trống các khai báo trước khi gán nhãn.
+[Notebook crawl](../notebooks/crawl.ipynb) xuất `bonbanh_eda_<RUN_ID>.csv` theo cấu trúc raw 27 cột. Bản raw dùng `mo_ta` cho mô tả, có cột trạng thái `trang_thai_trich_xuat` và dùng cùng năm tên cột tiếng Anh với bản sạch. Crawl dùng lại nhãn khi mã tin và mô tả chuẩn hóa khớp. Với tin cần gán nhãn, trạng thái là `Chưa đọc` nếu có mô tả hoặc `Thiếu mô tả` nếu mô tả trống.
 
 ## Các cột trong CSV sạch
 
@@ -29,11 +29,11 @@ Mỗi dòng là một tin rao. [Notebook EDA](../notebooks/eda.ipynb) đọc `bo
 | `condition` | Nhãn | `Xe mới` hoặc `Xe đã dùng`. |
 | `listing_status` | Nhãn | `listed` (đang rao), `sold` (đã bán), `unverified` (chưa xác minh). |
 | `description_group_id` | Số nguyên, có thể trống | Mã nội bộ cho các mô tả trùng nhau sau khi chuẩn hóa khoảng trắng và chữ hoa/thường. Dùng để nhóm tin khi chia tập; ô trống biểu thị tin thiếu mô tả. |
-| `powertrain_claim` | Nhãn | Khai báo về động cơ và hộp số, từ `may_so_khai_bao`. |
-| `accident_claim` | Nhãn | Khai báo về va chạm và tai nạn, từ `dam_dung_khai_bao`. |
-| `paint_claim` | Nhãn | Khai báo về sơn, từ `son_khai_bao`. |
-| `flood_claim` | Nhãn | Khai báo về ngập nước hoặc thủy kích, từ `ngap_nuoc_khai_bao`. |
-| `service_claim` | Nhãn | Khai báo về bảo dưỡng, từ `bao_duong_khai_bao`. |
+| `powertrain_claim` | Nhãn | Khai báo về động cơ và hộp số. |
+| `accident_claim` | Nhãn | Khai báo về va chạm và tai nạn. |
+| `paint_claim` | Nhãn | Khai báo về sơn. |
+| `flood_claim` | Nhãn | Khai báo về ngập nước hoặc thủy kích. |
+| `service_claim` | Nhãn | Khai báo về bảo dưỡng. |
 
 ### Cách đọc nhãn khai báo
 
