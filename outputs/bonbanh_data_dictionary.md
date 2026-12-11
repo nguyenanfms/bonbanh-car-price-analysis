@@ -2,7 +2,7 @@
 
 Mỗi dòng là một tin rao. [Notebook EDA](../notebooks/eda.ipynb) đọc `bonbanh_eda.csv` ở cell 2 và xuất `bonbanh_eda_clean.csv` ở cell chuẩn hóa ngay sau đó. Bản xuất từ đợt thu thập 07/12/2026 có 27.899 dòng và 26 cột.
 
-[Notebook crawl](../notebooks/crawl_bonbanh_xuat_raw.ipynb) xuất `bonbanh_eda_<RUN_ID>.csv` theo cấu trúc raw 27 cột. Bản raw dùng `mo_ta` cho mô tả, có thêm cột `trang_thai_trich_xuat` và giữ tên tiếng Việt cho năm cột khai báo. Phần crawl điền `Chưa đọc` hoặc `Thiếu mô tả` vào trạng thái và để trống các khai báo trước khi gán nhãn.
+[Notebook crawl](../notebooks/crawl.ipynb) xuất `bonbanh_eda_<RUN_ID>.csv` theo cấu trúc raw 27 cột. Bản raw dùng `mo_ta` cho mô tả, có thêm cột `trang_thai_trich_xuat` và giữ tên tiếng Việt cho năm cột khai báo. Phần crawl điền `Chưa đọc` hoặc `Thiếu mô tả` vào trạng thái và để trống các khai báo trước khi gán nhãn.
 
 ## Các cột trong CSV sạch
 

@@ -12,13 +12,13 @@ Trang danh sách cung cấp mã tin, liên kết, giá rao và một số thông
 
 ## Thu thập dữ liệu
 
-![Lưu đồ thu thập tin Bonbanh, từ cấu hình đợt thu đến xuất CSV 27 cột cho EDA](assets/bonbanh-collection.png)
+![Lưu đồ thu thập tin Bonbanh, từ HTTP GET và đọc HTML tới ghép theo mã tin và xuất CSV 27 cột](assets/bonbanh-collection.png)
 
-1. **Quét danh sách.** `collect_all.py` thu tin xe mới và xe cũ, đối chiếu lại phân trang khi tin dịch vị trí và lưu CSV danh sách có mã tin, URL.
-2. **Đọc từng tin.** `collect_details.py` lấy giá, thông số và mô tả, đồng thời lưu checkpoint SQLite. Nếu website yêu cầu xác minh, notebook dừng và có thể chạy tiếp với cùng `RUN_ID` khi trang truy cập được trở lại.
-3. **Hợp nhất và xuất CSV.** `export_eda_raw.py` ưu tiên dữ liệu chi tiết khớp mã tin và URL, giữ thông tin từ danh sách khi thiếu chi tiết. Mỗi mã tin có một dòng trong CSV 27 cột. Năm trường khai báo tình trạng xe được bổ sung ở bước gán nhãn.
+1. **Lấy danh sách.** [`collect_all.py`](src/bonbanh/collect_all.py) gọi HTTP GET bằng `urllib.request`. BeautifulSoup đọc từng `li.car-item` để lấy URL, mã tin, giá rao và tỉnh. Script đối chiếu phân trang và khử trùng mã tin.
+2. **Đọc chi tiết.** [`collect_details.py`](src/bonbanh/collect_details.py) kiểm tra `input#car_id`, lấy giá từ tiêu đề, thông số từ `#sgg` và mô tả từ `.des_txt`.
+3. **Ghép và xuất CSV.** [`export_eda_raw.py`](src/bonbanh/export_eda_raw.py) đối chiếu mã tin và URL, ưu tiên trường chi tiết hợp lệ và ghi CSV 27 cột bằng `csv.DictWriter`.
 
-Trong [notebook thu thập](notebooks/crawl_bonbanh_xuat_raw.ipynb), đặt `RUN_ID` và `COLLECT = True` để thu đợt mới. Để xuất lại từ CSV danh sách và checkpoint đã có, đặt `COLLECT = False` và `EXPORT_RAW = True`.
+Trong [notebook thu thập](notebooks/crawl.ipynb), đặt `RUN_ID` và `COLLECT = True` để thu đợt mới. Để xuất lại từ CSV danh sách và checkpoint đã có, đặt `COLLECT = False` và `EXPORT_RAW = True`.
 
 ## Chạy phân tích
 

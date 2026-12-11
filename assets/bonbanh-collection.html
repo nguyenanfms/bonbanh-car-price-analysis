@@ -1,28 +1,53 @@
 <!doctype html><html lang="vi"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luồng thu thập tin rao Bonbanh</title>
+<title>Cách thu thập dữ liệu Bonbanh</title>
 <body style="margin:0;background:#f5f5f5"><div style="overflow-x:auto">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title description">
-<title id="title">Luồng thu thập tin rao Bonbanh</title>
-<desc id="description">Quét danh sách, đọc chi tiết từng tin và hợp nhất theo mã tin để xuất CSV cho EDA.</desc>
-<rect width="960" height="600" fill="#f5f5f5"/>
-<text x="480" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" fill="#2d3142" font-weight="700">Luồng thu thập tin rao Bonbanh</text>
-<rect x="184" y="104" width="592" height="80" rx="8" fill="#f5f5f5" stroke="#2d3142"/>
-<text x="480" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#2d3142" font-weight="700">Quét danh sách xe mới và xe cũ</text>
-<text x="480" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#4f5d75" font-weight="400">Đối chiếu phân trang, lưu mã tin và URL</text>
-<path d="M480 184 V216" fill="none" stroke="#4f5d75" stroke-width="2"/>
-<path d="M474 216 H486 L480 224 Z" fill="#4f5d75"/>
-<rect x="184" y="224" width="592" height="80" rx="8" fill="#f5f5f5" stroke="#2d3142"/>
-<text x="480" y="256" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#2d3142" font-weight="700">Đọc chi tiết từng tin</text>
-<text x="480" y="282" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#4f5d75" font-weight="400">Lấy giá rao, thông số và mô tả</text>
-<path d="M480 304 V336" fill="none" stroke="#4f5d75" stroke-width="2"/>
-<path d="M474 336 H486 L480 344 Z" fill="#4f5d75"/>
-<rect x="184" y="344" width="592" height="80" rx="8" fill="#f5f5f5" stroke="#2d3142"/>
-<text x="480" y="376" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#2d3142" font-weight="700">Hợp nhất theo mã tin</text>
-<text x="480" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#4f5d75" font-weight="400">Ưu tiên chi tiết đã xác minh, giữ thông tin danh sách khi thiếu</text>
-<path d="M480 424 V456" fill="none" stroke="#4f5d75" stroke-width="2"/>
-<path d="M474 456 H486 L480 464 Z" fill="#4f5d75"/>
-<rect x="240" y="464" width="480" height="80" rx="32" fill="#faeee9" stroke="#bf4520"/>
-<text x="480" y="498" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#bf4520" font-weight="700">CSV gốc 27 cột cho EDA</text>
-<text x="480" y="524" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#4f5d75" font-weight="400">Một dòng cho mỗi mã tin</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 744" width="960" height="744" role="img" aria-labelledby="title description">
+<title id="title">Cách thu thập dữ liệu Bonbanh</title>
+<desc id="description">Từ HTTP GET và phân tích HTML bằng BeautifulSoup đến đối chiếu tin, hợp nhất dữ liệu và xuất CSV.</desc>
+<rect width="960" height="744" fill="#f5f5f5"/>
+<text x="48" y="60" text-anchor="start" font-family="Arial, sans-serif" font-size="34" fill="#2d3142" font-weight="700">Cách thu thập dữ liệu Bonbanh</text>
+<rect x="48" y="96" width="864" height="128" rx="8" fill="#f5f5f5" stroke="#2d3142"/>
+<path d="M684 112 V208" stroke="#bfc0c0"/>
+<text x="76" y="130" text-anchor="start" font-family="Consolas, monospace" font-size="16" fill="#2d3142" font-weight="700">01</text>
+<text x="116" y="132" text-anchor="start" font-family="Arial, sans-serif" font-size="24" fill="#2d3142" font-weight="700">Lấy HTML và quét danh sách</text>
+<text x="116" y="160" text-anchor="start" font-family="Arial, sans-serif" font-size="17" fill="#4f5d75" font-weight="400">Gửi HTTP GET tới /oto và /oto/page,N.</text>
+<text x="116" y="182" text-anchor="start" font-family="Arial, sans-serif" font-size="17" fill="#4f5d75" font-weight="400">Đọc li.car-item để lấy URL, mã tin, giá rao và tỉnh.</text>
+<text x="116" y="204" text-anchor="start" font-family="Arial, sans-serif" font-size="17" fill="#4f5d75" font-weight="400">Kiểm tra số trang, đối chiếu tin dịch vị trí và khử trùng mã tin.</text>
+<text x="708" y="136" text-anchor="start" font-family="Consolas, monospace" font-size="15" fill="#2d3142" font-weight="700">collect_all.py</text>
+<text x="708" y="160" text-anchor="start" font-family="Consolas, monospace" font-size="15" fill="#4f5d75" font-weight="400">urllib.request</text>
+<text x="708" y="184" text-anchor="start" font-family="Consolas, monospace" font-size="15" fill="#4f5d75" font-weight="400">BeautifulSoup</text>
+<path d="M480 224 V244" fill="none" stroke="#4f5d75" stroke-width="2"/>
+<path d="M474 244 H486 L480 252 Z" fill="#4f5d75"/>
+<rect x="48" y="252" width="864" height="128" rx="8" fill="#f5f5f5" stroke="#2d3142"/>
+<path d="M684 268 V364" stroke="#bfc0c0"/>
+<text x="76" y="286" text-anchor="start" font-family="Consolas, monospace" font-size="16" fill="#2d3142" font-weight="700">02</text>
+<text x="116" y="288" text-anchor="start" font-family="Arial, sans-serif" font-size="24" fill="#2d3142" font-weight="700">Đọc chi tiết từng tin</text>
+<text x="116" y="316" text-anchor="start" font-family="Arial, sans-serif" font-size="17" fill="#4f5d75" font-weight="400">Mở URL chi tiết, đối chiếu input#car_id với mã tin danh sách.</text>
+<text x="116" y="338" text-anchor="start" font-family="Arial, sans-serif" font-size="17" fill="#4f5d75" font-weight="400">Đọc giá ở tiêu đề, thông số ở #sgg và mô tả ở .des_txt.</text>
+<text x="116" y="360" text-anchor="start" font-family="Arial, sans-serif" font-size="17" fill="#4f5d75" font-weight="400">Lấy hãng, dòng từ breadcrumb và đổi giá Tỷ/Triệu sang VND.</text>
+<text x="708" y="292" text-anchor="start" font-family="Consolas, monospace" font-size="15" fill="#2d3142" font-weight="700">collect_details.py</text>
+<text x="708" y="316" text-anchor="start" font-family="Consolas, monospace" font-size="15" fill="#4f5d75" font-weight="400">BeautifulSoup</text>
+<text x="708" y="340" text-anchor="start" font-family="Consolas, monospace" font-size="15" fill="#4f5d75" font-weight="400">CSS selectors</text>
+<path d="M480 380 V400" fill="none" stroke="#4f5d75" stroke-width="2"/>
+<path d="M474 400 H486 L480 408 Z" fill="#4f5d75"/>
+<rect x="48" y="408" width="864" height="128" rx="8" fill="#f5f5f5" stroke="#2d3142"/>
+<path d="M684 424 V520" stroke="#bfc0c0"/>
+<text x="76" y="442" text-anchor="start" font-family="Consolas, monospace" font-size="16" fill="#2d3142" font-weight="700">03</text>
+<text x="116" y="444" text-anchor="start" font-family="Arial, sans-serif" font-size="24" fill="#2d3142" font-weight="700">Ghép và kiểm tra dữ liệu</text>
+<text x="116" y="472" text-anchor="start" font-family="Arial, sans-serif" font-size="17" fill="#4f5d75" font-weight="400">Ghép khi mã tin và URL nguồn cùng khớp.</text>
+<text x="116" y="494" text-anchor="start" font-family="Arial, sans-serif" font-size="17" fill="#4f5d75" font-weight="400">Ưu tiên trường chi tiết hợp lệ; giữ dữ liệu danh sách khi thiếu.</text>
+<text x="116" y="516" text-anchor="start" font-family="Arial, sans-serif" font-size="17" fill="#4f5d75" font-weight="400">Ghi trạng thái tin và để trống số km xe cũ ngoài khoảng hợp lệ.</text>
+<text x="708" y="448" text-anchor="start" font-family="Consolas, monospace" font-size="15" fill="#2d3142" font-weight="700">export_eda_raw.py</text>
+<text x="708" y="472" text-anchor="start" font-family="Consolas, monospace" font-size="15" fill="#4f5d75" font-weight="400">Python</text>
+<path d="M480 536 V556" fill="none" stroke="#4f5d75" stroke-width="2"/>
+<path d="M474 556 H486 L480 564 Z" fill="#4f5d75"/>
+<rect x="48" y="564" width="864" height="128" rx="8" fill="#faeee9" stroke="#bf4520"/>
+<path d="M684 580 V676" stroke="#bfc0c0"/>
+<text x="76" y="598" text-anchor="start" font-family="Consolas, monospace" font-size="16" fill="#bf4520" font-weight="700">04</text>
+<text x="116" y="600" text-anchor="start" font-family="Arial, sans-serif" font-size="24" fill="#bf4520" font-weight="700">Xuất CSV gốc cho EDA</text>
+<text x="116" y="628" text-anchor="start" font-family="Arial, sans-serif" font-size="17" fill="#4f5d75" font-weight="400">Mỗi mã tin một dòng, tổng cộng 27 cột.</text>
+<text x="116" y="650" text-anchor="start" font-family="Arial, sans-serif" font-size="17" fill="#4f5d75" font-weight="400">Lưu UTF-8 có BOM; năm trường khai báo chờ bước gán nhãn.</text>
+<text x="708" y="604" text-anchor="start" font-family="Consolas, monospace" font-size="15" fill="#2d3142" font-weight="700">csv.DictWriter</text>
+<text x="708" y="628" text-anchor="start" font-family="Consolas, monospace" font-size="15" fill="#4f5d75" font-weight="400">utf-8-sig</text>
 </svg></div></body></html>
