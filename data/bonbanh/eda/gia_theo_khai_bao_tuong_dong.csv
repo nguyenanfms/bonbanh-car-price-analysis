@@ -1,0 +1,31 @@
+﻿Trường,Nhãn,Tin có nhãn,Tin không đề cập,Số nhóm ghép,Tin có nhãn ghép được,Tin đối chiếu ghép được,Số dòng xe,Chênh điển hình (%),Cận dưới 95%,Cận trên 95%,p tương đương ±2%,Số nhóm cùng tỉnh,Số dòng cùng tỉnh,Chênh khi cùng tỉnh (%),Độ phủ
+Máy và hộp số,original,3043,16755,80,318,608,34,-0.28238137516030104,-0.7299270072992692,0.019792182088079757,9.756279177963734e-05,34,21,0.0,đủ dòng tính khoảng tin cậy
+Máy và hộp số,engine_original,1696,16755,10,39,84,10,-0.1385681293302521,-3.0399999999999983,3.4482758620689724,0.171875,4,4,0.5076142131979711,đủ dòng tính khoảng tin cậy
+Máy và hộp số,engine_not_overhauled,349,16755,5,16,39,5,3.034789045151731,,,,1,1,2.9585798816567976,ít dòng ghép
+Máy và hộp số,not_overhauled,262,16755,0,0,0,0,,,,,0,0,,ít dòng ghép
+Máy và hộp số,engine_unrepaired,86,16755,0,0,0,0,,,,,0,0,,ít dòng ghép
+Máy và hộp số,engine_repaired,36,16755,0,0,0,0,,,,,0,0,,ít dòng ghép
+Máy và hộp số,gearbox_repaired_engine_original,15,16755,0,0,0,0,,,,,0,0,,ít dòng ghép
+Máy và hộp số,gearbox_original,14,16755,0,0,0,0,,,,,0,0,,ít dòng ghép
+Máy và hộp số,engine_overhauled,12,16755,0,0,0,0,,,,,0,0,,ít dòng ghép
+Máy và hộp số,both_repaired,9,16755,0,0,0,0,,,,,0,0,,ít dòng ghép
+Máy và hộp số,engine_repaired_gearbox_original,8,16755,0,0,0,0,,,,,0,0,,ít dòng ghép
+Đâm đụng,no_accident,7593,13790,318,1640,1997,73,0.0,-0.35604732690622254,0.016683350016688525,1.1535369252621322e-08,171,54,-0.11568930649168696,đủ dòng tính khoảng tin cậy
+Đâm đụng,no_frame_damage,536,13790,4,13,61,4,0.0,,,,1,1,0.0,ít dòng ghép
+Đâm đụng,no_driving_impact,273,13790,0,0,0,0,,,,,0,0,,ít dòng ghép
+Đâm đụng,minor_contact,45,13790,0,0,0,0,,,,,0,0,,ít dòng ghép
+Đâm đụng,no_major_accident,34,13790,0,0,0,0,,,,,0,0,,ít dòng ghép
+Đâm đụng,accident_reported,18,13790,0,0,0,0,,,,,0,0,,ít dòng ghép
+Sơn,original,686,20796,27,131,383,16,0.5007435072794553,0.0,1.17647058823529,0.0106353759765625,19,10,0.21308980213089468,đủ dòng tính khoảng tin cậy
+Sơn,partly_original,519,20796,6,24,77,5,-1.9143901914390193,,,,4,3,-2.4707412223667125,ít dòng ghép
+Sơn,original_scope_unknown,174,20796,0,0,0,0,,,,,0,0,,ít dòng ghép
+Sơn,repainted,124,20796,0,0,0,0,,,,,0,0,,ít dòng ghép
+Ngập nước,no_flood,8451,13842,356,1915,2161,75,0.0,-0.46044370029301174,0.016683350016688525,7.938995372689731e-08,190,59,-0.045475216007273556,đủ dòng tính khoảng tin cậy
+Ngập nước,flood_reported,3,13842,0,0,0,0,,,,,0,0,,ít dòng ghép
+Ngập nước,no_floor_intrusion,3,13842,0,0,0,0,,,,,0,0,,ít dòng ghép
+Ngập nước,no_overhaul_from_flood,2,13842,0,0,0,0,,,,,0,0,,ít dòng ghép
+Ngập nước,no_flood_damage,1,13842,0,0,0,0,,,,,0,0,,ít dòng ghép
+Bảo dưỡng,dealer_service,4040,16591,205,1032,1418,59,-0.06756756756757243,-0.7338225483655814,0.17238749046529778,6.208141130892297e-07,107,35,-0.2795899347623476,đủ dòng tính khoảng tin cậy
+Bảo dưỡng,service_shop_unknown,1649,16591,22,74,145,12,0.03576537911301747,-3.532608695652173,1.1151151151151117,0.19384765625,7,6,-0.4170528266913831,đủ dòng tính khoảng tin cậy
+Bảo dưỡng,garage_service,12,16591,0,0,0,0,,,,,0,0,,ít dòng ghép
+Bảo dưỡng,mixed_service,1,16591,0,0,0,0,,,,,0,0,,ít dòng ghép

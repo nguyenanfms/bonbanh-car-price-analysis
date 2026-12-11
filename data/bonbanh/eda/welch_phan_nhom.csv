@@ -1,0 +1,89 @@
+﻿Phân tích,Phạm vi,Số nhóm,Số tin kiểm định,F Welch,p Welch,Số cặp đã so,"Số cặp p hiệu chỉnh < 0,05"
+Hãng trong kiểu dáng,Bán tải / Pickup,7,1279,113.44566698883828,8.95011079715905e-57,21,17
+Hãng trong kiểu dáng,Convertible/Cabriolet,1,83,,,0,0
+Hãng trong kiểu dáng,Coupe,2,45,18.852191096740953,0.00010153047151927016,1,1
+Hãng trong kiểu dáng,Crossover,9,1677,177.07931019346654,2.277936458505127e-88,36,29
+Hãng trong kiểu dáng,Hatchback,10,1735,224.17567890371737,9.087952475589231e-140,45,41
+Hãng trong kiểu dáng,SUV,24,9464,301.7302076084895,0.0,276,237
+Hãng trong kiểu dáng,Sedan,19,5948,610.3414503604102,0.0,171,161
+Hãng trong kiểu dáng,Truck,2,59,17.79599920257993,8.906365990930247e-05,1,1
+Hãng trong kiểu dáng,Van/Minivan,10,1376,801.4011420801096,9.926121008310613e-147,45,42
+Hãng trong kiểu dáng,Wagon,0,0,,,0,0
+Dòng trong hãng,Acura,0,0,,,0,0
+Dòng trong hãng,Aston Martin,0,0,,,0,0
+Dòng trong hãng,Audi,4,137,11.619706568144865,3.0026026888372436e-06,6,3
+Dòng trong hãng,BMW,9,568,99.59518954033926,2.9293473630706023e-59,36,24
+Dòng trong hãng,BYD,0,0,,,0,0
+Dòng trong hãng,Baic,0,0,,,0,0
+Dòng trong hãng,Bentley,1,28,,,0,0
+Dòng trong hãng,Bestune,0,0,,,0,0
+Dòng trong hãng,Cadillac,1,22,,,0,0
+Dòng trong hãng,Chevrolet,6,392,271.1057617552854,1.2733240955813458e-67,15,14
+Dòng trong hãng,Chrysler,0,0,,,0,0
+Dòng trong hãng,Daewoo,2,68,0.6028303901712428,0.44028018322925117,0,0
+Dòng trong hãng,Dongben,0,0,,,0,0
+Dòng trong hãng,Dongfeng,0,0,,,0,0
+Dòng trong hãng,Fiat,0,0,,,0,0
+Dòng trong hãng,Ford,10,2112,808.8795263422891,3.6894162770163122e-180,45,43
+Dòng trong hãng,GAC,0,0,,,0,0
+Dòng trong hãng,Gaz,0,0,,,0,0
+Dòng trong hãng,Geely,0,0,,,0,0
+Dòng trong hãng,Haima,0,0,,,0,0
+Dòng trong hãng,Hoa,0,0,,,0,0
+Dòng trong hãng,Honda,6,751,305.7130017363123,1.1327326037944902e-82,15,15
+Dòng trong hãng,Hyundai,15,2114,865.074850736209,1.299187385915212e-211,105,102
+Dòng trong hãng,Infiniti,0,0,,,0,0
+Dòng trong hãng,Isuzu,2,43,14.869788432063501,0.00046730375130952487,1,1
+Dòng trong hãng,Iveco,0,0,,,0,0
+Dòng trong hãng,JAC,0,0,,,0,0
+Dòng trong hãng,Jaecoo,0,0,,,0,0
+Dòng trong hãng,Jaguar,0,0,,,0,0
+Dòng trong hãng,Jeep,1,22,,,0,0
+Dòng trong hãng,Kenbo,0,0,,,0,0
+Dòng trong hãng,Kia,15,1983,732.7318044495514,1.4588678552530434e-261,105,100
+Dòng trong hãng,Lamborghini,0,0,,,0,0
+Dòng trong hãng,LandRover,4,292,109.51266526767596,5.19316639375898e-26,6,5
+Dòng trong hãng,Lexus,7,931,146.78512824017264,6.210774171640903e-65,21,16
+Dòng trong hãng,Lifan,0,0,,,0,0
+Dòng trong hãng,Lincoln,0,0,,,0,0
+Dòng trong hãng,Luxgen,0,0,,,0,0
+Dòng trong hãng,Lynk & Co,0,0,,,0,0
+Dòng trong hãng,MG,2,132,9.808983903352605,0.002439396951531046,1,1
+Dòng trong hãng,Maserati,0,0,,,0,0
+Dòng trong hãng,Mazda,8,1261,348.04680293163136,2.2659583102480747e-122,28,24
+Dòng trong hãng,McLaren,0,0,,,0,0
+Dòng trong hãng,Mekong,0,0,,,0,0
+Dòng trong hãng,Mercedes Benz,12,2525,469.80541674118814,2.833976247721069e-141,66,63
+Dòng trong hãng,Mini,1,76,,,0,0
+Dòng trong hãng,Mitsubishi,9,1144,1155.0931595459258,2.8490774382238757e-152,36,32
+Dòng trong hãng,Mooc,0,0,,,0,0
+Dòng trong hãng,Nissan,3,160,28.10834843144573,8.80251701312696e-10,3,3
+Dòng trong hãng,Omoda,0,0,,,0,0
+Dòng trong hãng,Peugeot,4,216,9.707359661129901,1.9198185435195195e-05,6,4
+Dòng trong hãng,Pontiac,0,0,,,0,0
+Dòng trong hãng,Porsche,4,408,56.68196301400342,7.116073309558649e-22,6,6
+Dòng trong hãng,RAM,0,0,,,0,0
+Dòng trong hãng,Renault,0,0,,,0,0
+Dòng trong hãng,Rolls Royce,0,0,,,0,0
+Dòng trong hãng,SYM,0,0,,,0,0
+Dòng trong hãng,Samco,0,0,,,0,0
+Dòng trong hãng,Samsung,0,0,,,0,0
+Dòng trong hãng,Scion,0,0,,,0,0
+Dòng trong hãng,Skoda,0,0,,,0,0
+Dòng trong hãng,Smart,0,0,,,0,0
+Dòng trong hãng,Ssangyong,0,0,,,0,0
+Dòng trong hãng,Subaru,1,24,,,0,0
+Dòng trong hãng,Suzuki,4,220,204.0648096545059,1.054322573156733e-38,6,5
+Dòng trong hãng,TMT,0,0,,,0,0
+Dòng trong hãng,Tata,0,0,,,0,0
+Dòng trong hãng,Teraco,0,0,,,0,0
+Dòng trong hãng,Thaco,0,0,,,0,0
+Dòng trong hãng,Toyota,20,3773,521.0952778652637,0.0,190,172
+Dòng trong hãng,Veam,0,0,,,0,0
+Dòng trong hãng,VinFast,10,1188,1934.0246305273743,8.791418712230598e-276,45,43
+Dòng trong hãng,Vinamotor,0,0,,,0,0
+Dòng trong hãng,Volkswagen,4,174,197.29052407786935,9.4391355437598e-28,6,4
+Dòng trong hãng,Volvo,2,82,8.410223778332263,0.007854301069946638,1,1
+Dòng trong hãng,Wuling,0,0,,,0,0
+Dòng trong hãng,Zotye,0,0,,,0,0
+Dòng trong hãng,Đô,0,0,,,0,0

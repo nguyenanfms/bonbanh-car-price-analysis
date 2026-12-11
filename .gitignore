@@ -14,3 +14,10 @@ __pycache__/
 !/data/bonbanh/
 /data/bonbanh/*
 !/data/bonbanh/README.md
+!/data/bonbanh/bonbanh_eda_clean.csv
+!/data/bonbanh/bonbanh_modeling.csv
+!/data/bonbanh/bonbanh_modeling_features.json
+!/data/bonbanh/dataset.csv
+!/data/bonbanh/eda/
+/data/bonbanh/eda/*
+!/data/bonbanh/eda/*.csv

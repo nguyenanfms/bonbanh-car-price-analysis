@@ -28,7 +28,7 @@ Mỗi dòng là một tin rao. [Notebook EDA](../notebooks/eda.ipynb) đọc `bo
 | `interior_color` | Văn bản | Màu nội thất. |
 | `condition` | Nhãn | `Xe mới` hoặc `Xe đã dùng`. |
 | `listing_status` | Nhãn | `listed` (đang rao), `sold` (đã bán), `unverified` (chưa xác minh). |
-| `description` | Văn bản | Mô tả nguyên văn của tin rao, đổi tên từ `mo_ta`. |
+| `description_group_id` | Số nguyên, có thể trống | Mã nội bộ cho các mô tả trùng nhau sau khi chuẩn hóa khoảng trắng và chữ hoa/thường. Dùng để nhóm tin khi chia tập; ô trống biểu thị tin thiếu mô tả. |
 | `powertrain_claim` | Nhãn | Khai báo về động cơ và hộp số, từ `may_so_khai_bao`. |
 | `accident_claim` | Nhãn | Khai báo về va chạm và tai nạn, từ `dam_dung_khai_bao`. |
 | `paint_claim` | Nhãn | Khai báo về sơn, từ `son_khai_bao`. |

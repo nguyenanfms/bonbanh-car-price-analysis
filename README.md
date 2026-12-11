@@ -1,54 +1,62 @@
-# Phân tích giá rao ô tô đã qua sử dụng trên Bonbanh
+# Phân tích giá rao ô tô trên Bonbanh
 
-Đồ án DS111.R11 tìm cách giúp người bán đặt mức giá tham khảo khi đăng tin. Nhóm so sánh giá rao của các xe tương tự về dòng xe, phiên bản, năm sản xuất và số km đã đi. Mô tả tin bổ sung các thông tin người bán khai về máy số, đâm đụng, sơn, ngập nước và bảo dưỡng.
+Đồ án DS111.R11 thu thập tin rao ô tô trên Bonbanh, phân tích các yếu tố liên quan đến giá và xây dựng mô hình ước lượng giá rao xe cũ. Bộ dữ liệu chính có 27.899 tin từ đợt 07/12/2026. Sau khi lọc xe cũ đang rao có giá hợp lệ, tập modeling có 22.305 tin.
 
-## Cấu trúc project
+## Nguồn dữ liệu
 
-| Đường dẫn | Nội dung |
+[![Trang danh sách ô tô trên Bonbanh, có bộ lọc xe mới và xe cũ](assets/bonbanh-listings.png)](https://bonbanh.com/oto)
+
+*Ảnh trang Bonbanh dùng để minh họa bộ lọc và cấu trúc tin rao. Thông tin liên hệ trên ảnh đã được che.*
+
+Trang danh sách cung cấp mã tin, liên kết, giá rao và một số thông số xe. Trang chi tiết bổ sung thông số và mô tả do người bán đăng. Giá dùng trong đồ án là **giá rao**, kể cả với tin đã bán. [Từ điển dữ liệu](outputs/bonbanh_data_dictionary.md)
+
+## Thu thập dữ liệu
+
+![Lưu đồ thu thập tin Bonbanh, từ cấu hình đợt thu đến xuất CSV 27 cột cho EDA](assets/bonbanh-collection.png)
+
+1. **Quét danh sách.** `collect_all.py` thu tin xe mới và xe cũ, đối chiếu lại phân trang khi tin dịch vị trí và lưu CSV danh sách có mã tin, URL.
+2. **Đọc từng tin.** `collect_details.py` lấy giá, thông số và mô tả, đồng thời lưu checkpoint SQLite. Nếu website yêu cầu xác minh, notebook dừng và có thể chạy tiếp với cùng `RUN_ID` khi trang truy cập được trở lại.
+3. **Hợp nhất và xuất CSV.** `export_eda_raw.py` ưu tiên dữ liệu chi tiết khớp mã tin và URL, giữ thông tin từ danh sách khi thiếu chi tiết. Mỗi mã tin có một dòng trong CSV 27 cột. Năm trường khai báo tình trạng xe được bổ sung ở bước gán nhãn.
+
+Trong [notebook thu thập](notebooks/crawl_bonbanh_xuat_raw.ipynb), đặt `RUN_ID` và `COLLECT = True` để thu đợt mới. Để xuất lại từ CSV danh sách và checkpoint đã có, đặt `COLLECT = False` và `EXPORT_RAW = True`.
+
+## Chạy phân tích
+
+Từ thư mục gốc repo, tạo môi trường Python 3.11 và cài thư viện:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Chọn kernel `.venv` trong VS Code. Mỗi notebook có cell **Đường dẫn tệp** để chọn dữ liệu.
+
+| Notebook | Công việc |
 | --- | --- |
-| [`data/bonbanh/`](data/bonbanh/README.md) | Vị trí đặt bộ EDA chính và bản đối chiếu ngày 11/11/2026. |
-| [`notebooks/eda.ipynb`](notebooks/eda.ipynb) | Notebook phân tích khám phá. |
-| [`notebooks/preprocess.ipynb`](notebooks/preprocess.ipynb) | Notebook tiền xử lý dữ liệu. |
-| [`notebooks/crawl_bonbanh_xuat_raw.ipynb`](notebooks/crawl_bonbanh_xuat_raw.ipynb) | Notebook chính để thu tin xe mới, xe cũ và xuất CSV raw cho EDA. |
-| [`notebooks/luu_tru_crawl_bonbanh_1000_xe_cu.ipynb`](notebooks/luu_tru_crawl_bonbanh_1000_xe_cu.ipynb) | Bản lưu quy trình thu 1.000 tin xe cũ của đợt đầu. |
-| [`src/bonbanh/`](src/bonbanh/) | Mã thu thập, chuẩn hóa, ghép mô tả và xem tiến độ gán nhãn. |
-| [`outputs/`](outputs/) | Kịch bản phân tích và [từ điển dữ liệu](outputs/bonbanh_data_dictionary.md). |
+| [EDA](notebooks/eda.ipynb) | Chuẩn hóa dữ liệu, phân tích phân bố và giá rao theo nhóm xe, xuất bảng tổng hợp. |
+| [Preprocess](notebooks/preprocess.ipynb) | Giữ xe cũ đang rao có giá hợp lệ, chia theo nhóm tin và điền dữ liệu thiếu từ tập train. |
+| [Modeling](notebooks/modeling.ipynb) | So sánh mô hình dự đoán giá rao, ước lượng khoảng Q25–Q75 và giải thích CatBoost bằng SHAP. |
 
-`archive/bonbanh/` chứa dữ liệu thu thập đã lưu. `tmp/` chứa tệp làm việc cục bộ của đồ án.
+Trình tự đầy đủ là **EDA → Preprocess → Modeling**. Sau khi clone, EDA tự đọc `bonbanh_eda_clean.csv` có sẵn. Bản sạch đã bỏ nội dung mô tả và giữ năm nhóm đặc trưng trích xuất. Có thể chạy thẳng Modeling với cặp CSV và schema đã tiền xử lý. [Danh mục dữ liệu](data/bonbanh/README.md) · [Gán nhãn mô tả](#gán-nhãn-mô-tả)
 
-## Chạy EDA
+## Kết quả dự đoán giá rao
 
-1. Mở thư mục gốc của đồ án trong VS Code. Tại PowerShell, chạy các lệnh từ thư mục này để tạo môi trường Python 3.11.
+| Mô hình | MAE validation | MAE test |
+| --- | ---: | ---: |
+| Random Forest | 67,10 | 77,95 |
+| XGBoost theo cấu hình Chợ Tốt | 64,44 | 77,25 |
+| XGBoost tối ưu Bonbanh | **56,08** | **71,40** |
 
-   ```powershell
-   py -3.11 -m venv .venv
-   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-   ```
-
-   Nếu đã có môi trường từ trước khi chuyển thư mục, dùng interpreter ở `..\.venv\Scripts\python.exe` trong VS Code và các lệnh bên dưới.
-
-2. Lấy `bonbanh_eda.csv` từ nhóm và đặt vào `data/bonbanh/`, hoặc dùng CSV raw của một đợt mới. Bộ chính có 27.899 tin, gồm cả tin đã bán.
-3. Mở `notebooks/eda.ipynb`, chọn kernel `.venv`, điền đường dẫn CSV đầu vào và đầu ra ở cell 2 rồi chạy **Run All**.
-
-## Thu một đợt mới
-
-Trong notebook `crawl_bonbanh_xuat_raw.ipynb`, đặt `RUN_ID` mới và `COLLECT = True`, rồi chạy các cell theo thứ tự. File raw được lưu tại `data/bonbanh/bonbanh_eda_<RUN_ID>.csv` với cùng 27 cột như bộ chính. Để xuất lại từ checkpoint đã có, chọn `COLLECT = False` và `EXPORT_RAW = True`.
-
-Phần crawl lưu mô tả và để trống năm nhãn khai báo. Insight bảo dưỡng tại hãng trong EDA chạy khi có đủ tin đã gán nhãn ở cả hai nhóm so sánh.
+MAE tính theo triệu đồng. Ba cấu hình dùng cùng bộ chia theo nhóm tin của Bonbanh. Mô hình được chọn theo MAE trên validation.
 
 ## Gán nhãn mô tả
 
-Xem tiến độ gán nhãn đã lưu trong CSV từ PowerShell.
+Nếu có CSV raw cục bộ, có thể xem tiến độ gán nhãn và chạy bước trích xuất Gemini. Đặt \`GEMINI_API_KEY\` trong tệp \`.env\` cục bộ trước khi gọi Gemini.
 
-```powershell
+\`\`\`powershell
 .\.venv\Scripts\python.exe -X utf8 src/bonbanh/show_extraction_progress.py --once
-```
-
-Nếu cần chạy phần trích xuất Gemini, đặt `GEMINI_API_KEY` trong `.env` cục bộ. Các script dưới đây gán nhãn cho `data/bonbanh/bonbanh_eda.csv` và dùng bộ tin đã gán nhãn để đánh giá. Lệnh trích xuất đọc những tin ở trạng thái `Chưa đọc` và tiếp tục từ những kết quả đã lưu trong `tmp/bonbanh_api_pilot/` khi chạy lại.
-
-```powershell
 .\.venv\Scripts\python.exe -X utf8 -u src/bonbanh/evaluate_description_api.py
 .\.venv\Scripts\python.exe -X utf8 -u src/bonbanh/extract_descriptions_api.py
-```
+\`\`\`
 
-`price_vnd` là giá rao bằng đồng Việt Nam. `listing_status` phân biệt `listed`, `sold` và `unverified`. Notebook thu thập chỉ cần mở khi muốn xem lại quy trình hoặc thu một đợt mới.
+Sau khi gán nhãn, chạy lại EDA để xuất bản sạch. [Mã nguồn thu thập và xử lý](src/bonbanh/)

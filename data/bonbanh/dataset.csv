@@ -1,0 +1,1001 @@
+﻿listing_id,price_vnd,brand,model,trim,province,year,mileage_km,origin,body_type,transmission,fuel,engine_l,drivetrain,seats,doors,exterior_color,interior_color
+7021114,475000000,Omoda,C5,Premium 1.5 Turbo,Hà Nội,2025,20000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Xám,Đen
+7007949,475000000,Omoda,C5,Premium 1.5 Turbo,Hà Nội,2024,28000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đen,Đen
+7058102,495000000,VinFast,Lux A 2.0,Premium 2.0 AT,Hà Nội,2019,68000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Nâu
+7073244,375000000,MG,ZS,Luxury 1.5 AT 2WD,Hà Nội,2022,60000,Nhập khẩu,Crossover,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7037485,3990000000,LandRover,Range Rover,HSE LWB 3.0 I6 P360,TP HCM,2022,59000,Nhập khẩu,SUV,Số tự động,hybrid,3,AWD - 4 bánh toàn thời gian,5,5,Đỏ,Đen
+7061378,383000000,Toyota,Vios,G 1.5 CVT,Quảng Ninh,2021,120000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7001969,825000000,Mazda,CX8,Luxury,Hà Nội,2024,46000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,7,5,Trắng,Nâu
+6974355,1790000000,BMW,X4,xDrive20i M Sport,Hà Nội,2021,88000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+7002553,3230000000,Mercedes Benz,GLS,450 4Matic,Hà Nội,2020,90000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,7,5,Đen,Nâu
+6987728,2488000000,Lexus,ES,250,Hà Nội,2025,9800,Nhập khẩu,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Xanh,Nâu
+6803514,2389000000,Mercedes Benz,S class,S450L Luxury,Hà Nội,2020,65000,Lắp ráp trong nước,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Đen,Kem
+7009112,1168000000,Lexus,GX,460,Hà Nội,2010,150000,Nhập khẩu,SUV,Số tự động,xăng,4.6,AWD - 4 bánh toàn thời gian,7,5,Trắng,Nâu
+6684199,335000000,Mercedes Benz,C class,C250,TP HCM,2014,92000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.8,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+7042131,3570000000,Porsche,Panamera,2.9 V6,TP HCM,2022,33000,Nhập khẩu,Sedan,Số tự động,xăng,2.9,RFD - Dẫn động cầu sau,4,4,Trắng,Kem
+7009629,3690000000,Porsche,Panamera,2.9 V6,Hà Nội,2020,70000,Nhập khẩu,Sedan,Số tự động,xăng,2.9,RFD - Dẫn động cầu sau,4,4,Trắng,Đỏ
+7062557,460000000,Hyundai,Venue,1.0 T-GDi,Hà Nội,2025,36000,Lắp ráp trong nước,SUV,Số tự động,xăng,1,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7069199,1399000000,LandRover,Range Rover Sport,HSE 3.0 P340,TP HCM,2015,80000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Đen,Kem
+7051297,375000000,Suzuki,XL7,1.5 AT,Hà Nội,2021,90000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+6968424,4199000000,Porsche,Cayenne,3.0 V6,TP HCM,2021,30333,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Đen,Đỏ
+6681179,509000000,Kia,Sedona,2.2L DATH,Hải Phòng,2017,128000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Trắng,Ghi
+6644961,215000000,Toyota,Aygo,1.0 AT,Hà Nội,2011,60000,Nhập khẩu,Hatchback,Số tự động,xăng,1,FWD - Dẫn động cầu trước,5,5,Xanh,Nhiều màu
+6594736,737000000,Kia,Sedona,2.2 DAT Luxury,Hà Nội,2021,100000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Đen,Kem
+7054044,445000000,Chevrolet,Trailblazer,LTZ 2.8L 4x4 AT,Hà Nội,2018,110000,Nhập khẩu,SUV,Số tự động,diesel,2.8,AWD - 4 bánh toàn thời gian,7,5,Xám,Đen
+7075519,320000000,Chevrolet,Trailblazer,LT 2.5L 4x2 MT,TP HCM,2018,96000,Nhập khẩu,SUV,Số tay,diesel,2.5,RFD - Dẫn động cầu sau,7,5,Trắng,Ghi
+7070531,275000000,VinFast,Fadil,1.4 AT Plus,Hà Nội,2021,50000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Xanh,Đen
+7016150,1820000000,Lexus,RX,350,Hà Nội,2016,100000,Nhập khẩu,SUV,Số tự động,xăng,3.5,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+7072065,655000000,BMW,3 Series,320i,Hà Nội,2018,89000,Nhập khẩu,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Kem
+6894796,3798000000,Porsche,Panamera,2.9 V6,TP HCM,2021,43000,Nhập khẩu,Sedan,Số tự động,xăng,2.9,RFD - Dẫn động cầu sau,4,4,Đỏ,Kem
+7036357,899000000,Toyota,Camry,2.5Q,TP HCM,2021,40000,Nhập khẩu,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7029934,2498000000,Jeep,Grand cherokee,L Summit Reserve 3.6 V6 AWD,TP HCM,2022,37000,Nhập khẩu,SUV,Số tự động,xăng,3.6,AWD - 4 bánh toàn thời gian,6,5,Xám,Nâu
+6937457,769000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2017,130000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đen,Nâu
+6894675,1998000000,Mercedes Benz,GLC,300 4Matic,TP HCM,2023,33500,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đen,Nhiều màu
+6886442,1680000000,Volkswagen,Viloran,Luxury,Hà Nội,2024,50000,Nhập khẩu,Van/Minivan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,7,5,Nâu,Kem
+6758776,3350000000,Toyota,Prado,LC250 2.4L,Hà Nội,2025,30000,Nhập khẩu,SUV,Số tự động,xăng,2.4,4WD - Dẫn động 4 bánh,7,5,Đen,Kem
+7061640,755000000,Hyundai,SantaFe,Cao cấp 2.4L HTRAC,Hà Nội,2021,43000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.4,AWD - 4 bánh toàn thời gian,7,5,Đen,Nâu
+7029100,629000000,Hyundai,Tucson,2.0 AT Đặc biệt,Hà Nội,2021,54000,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Kem
+7054183,580000000,Hyundai,Tucson,2.0 AT Đặc biệt,Lâm Đồng,2021,86000,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Đỏ,Kem
+7074324,1286000000,Lexus,LX,570,TP HCM,2009,120000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Kem
+7054672,487000000,VinFast,Lux A 2.0,Tiêu chuẩn,TP HCM,2022,26000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Xám
+6801730,499000000,MG,G50,1.5 AT Del,TP HCM,2025,32000,Nhập khẩu,Van/Minivan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,8,5,Trắng,Đen
+6252374,2630000000,BMW,4 Series,430i Convertible M Sport,Hà Nội,2023,10000,Nhập khẩu,Convertible/Cabriolet,Số tự động,xăng,2,RFD - Dẫn động cầu sau,4,2,Xanh,Nâu
+6868767,2800000000,Toyota,Land Cruiser,VX 4.6 V8,Hà Nội,2016,170000,Nhập khẩu,SUV,Số tự động,xăng,4.6,AWD - 4 bánh toàn thời gian,8,5,Đen,Kem
+6779060,2988000000,Mercedes Benz,S class,S450 4Matic Maybach,Hà Nội,2017,150000,Nhập khẩu,Sedan,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,4,4,Đen,Nâu
+6980828,1888000000,Mercedes Benz,S class,S450L Luxury,Hà Nội,2019,62000,Lắp ráp trong nước,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Đen,Kem
+7038788,255000000,Chevrolet,Cruze,LTZ 1.8 AT,Hà Nội,2015,56568,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7039360,333000000,Toyota,Corolla altis,1.8G AT,Hà Nội,2012,88888,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7038806,414000000,Honda,Jazz,RS,Hà Nội,2018,29999,Nhập khẩu,Hatchback,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7038813,268000000,VinFast,Fadil,Tiêu chuẩn 1.4 AT,Hà Nội,2022,56555,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7039005,240000000,Chevrolet,Cruze,LTZ 1.8 AT,Hà Nội,2015,50000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+6908796,1399000000,BMW,3 Series,320i M Sport,TP HCM,2024,6000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Xám,Đen
+7005105,1320000000,Kia,Carnival,Signature 2.2D,Hà Nội,2025,60000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Ghi,Cam
+6972306,379000000,MG,5,Standard 1.5 AT,Hà Nội,2024,9000,Nhập khẩu,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7069698,555000000,Mazda,3,1.5L Luxury,Hà Nội,2025,17000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đen,Đen
+7071770,919000000,Kia,Sportage,Signature 1.6T AWD,Hà Nội,2026,7000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.6,AWD - 4 bánh toàn thời gian,5,5,Xanh,Cam
+7067447,290000000,VinFast,Fadil,Nâng cao 1.4 AT,Hà Nội,2022,47000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Xám,Đen
+7056567,799000000,Hyundai,Tucson,1.6 AT Turbo HTRAC Đặc biệt,Hà Nội,2024,36000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.6,AWD - 4 bánh toàn thời gian,5,5,Đen,Đen
+7071744,999000000,Kia,Carnival,Signature 2.2D,Hà Nội,2022,46000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Trắng,Nâu
+7071428,780000000,Toyota,Corolla Cross,1.8V,Hà Nội,2025,20000,Nhập khẩu,SUV,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7069325,750000000,Honda,CRV,L,Hà Nội,2021,32000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đỏ,Đen
+7058738,699000000,Honda,Civic,RS 1.5 AT,Hà Nội,2022,56000,Nhập khẩu,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7072128,940000000,Ford,Ranger,Raptor 2.0L 4x4 AT,Hà Nội,2023,39000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Xanh,Đen
+7074612,900000000,Mazda,CX8,Premium 2.5 AT,Hà Nội,2025,22000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,7,5,Cát,Đỏ
+7062387,6198000000,Mercedes Benz,GLS,480 4Matic Maybach,Hà Nội,2022,19000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,4,5,Đen,Đỏ
+7030746,959000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2019,60000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đỏ,Kem
+6918663,5499000000,Lexus,LX,570 Super Sport,Hà Nội,2018,70000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Đỏ
+6903633,5986000000,Lexus,LX,570 Super Sport,Hà Nội,2019,80000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Đỏ
+7022158,3488000000,BMW,7 Series,735i M Sport,TP HCM,2023,19000,Nhập khẩu,Sedan,Số tự động,hybrid,3,RFD - Dẫn động cầu sau,5,4,Xám,Nâu
+6994952,2539000000,Audi,Q8,55 TFSI S-Line Quattro,Hà Nội,2021,28000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Nâu,Đen
+7032460,780000000,VinFast,VF8,Plus AWD,Hà Nội,2025,50000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Xanh,Đen
+6996243,699000000,BMW,5 Series,528i GT,TP HCM,2017,62000,Nhập khẩu,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Nâu
+7037715,589000000,Toyota,Innova,E 2.0 MT,TP HCM,2023,37529,Lắp ráp trong nước,Crossover,Số tay,xăng,2,RFD - Dẫn động cầu sau,8,5,Bạc,Nâu
+7025289,5499000000,Mercedes Benz,GLS,480 4Matic Maybach,Hà Nội,2022,90000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,4,5,Đen,Nâu
+7003353,459000000,Honda,City,G 1.5 AT,TP HCM,2025,31000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+6948252,1379000000,Mercedes Benz,C class,C200 Avantgarde,TP HCM,2025,4800,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,RFD - Dẫn động cầu sau,5,4,Trắng,Nâu
+7075498,955000000,Ford,Ranger,Stormtrak 2.0L 4x4 AT,TP HCM,2025,9500,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Xám,Đen
+7065698,5350000000,Lexus,LX,570,Hà Nội,2018,70000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Đỏ
+7066346,610000000,Mazda,CX8,Premium AWD,Hà Nội,2019,100000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,AWD - 4 bánh toàn thời gian,7,5,Đen,Đen
+7074321,1480000000,Mercedes Benz,S class,S450L,TP HCM,2017,61000,Lắp ráp trong nước,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+6762981,379000000,Mazda,6,2.0 AT,Hà Nội,2015,100000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7065740,2879000000,BMW,X6,xDrive40i M Sport,TP HCM,2021,36000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Xanh,Đỏ
+7001506,1298000000,Mercedes Benz,C class,C300 AMG,TP HCM,2021,37500,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đỏ,Nâu
+6928546,635000000,VinFast,VF6,Plus,Bình Dương,2026,1000,Lắp ráp trong nước,SUV,Số tự động,điện,,FWD - Dẫn động cầu trước,5,5,Trắng,Nâu
+7075495,570000000,Ford,Ranger,XLS 2.0L 4x2 AT,TP HCM,2023,34000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,RFD - Dẫn động cầu sau,5,4,Nâu,Đen
+7073478,345000000,MG,ZS,Standard 1.5 AT 2WD,Gia Lai,2024,80000,Nhập khẩu,Crossover,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7002441,3199000000,Mercedes Benz,S class,S450 4Matic,Hà Nội,2022,34000,Nhập khẩu,Sedan,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,4,Đen,Kem
+7065125,1339000000,Mini,Cooper,S 5 Door,Hà Nội,2023,37000,Nhập khẩu,Hatchback,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Xanh,Nhiều màu
+7041611,1680000000,Mercedes Benz,E class,E300 AMG,Hà Nội,2022,58000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Nâu
+6947412,2579000000,Porsche,Macan,2,Hà Nội,2021,27000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đỏ
+6844243,3999000000,Porsche,Cayenne,Coupe Platinum Edition,Hà Nội,2022,65000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đen
+7075484,298000000,Toyota,Fortuner,2.5G,Quảng Bình,2011,20000,Lắp ráp trong nước,SUV,Số tay,diesel,2.5,RFD - Dẫn động cầu sau,7,5,Đen,Kem
+7074767,262000000,VinFast,VF3,Plus,Hà Nội,2026,16235,Lắp ráp trong nước,Hatchback,Số tự động,điện,,RFD - Dẫn động cầu sau,4,3,Xám,Kem
+6975503,879000000,LandRover,Range Rover Sport,HSE,TP HCM,2014,62000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+6838398,699000000,Mercedes Benz,GLC,250 4Matic,Hà Nội,2017,107000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đỏ,Đen
+6832813,1989000000,LandRover,Range Rover,HSE 3.0,Hà Nội,2016,70000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đen
+6316748,2448000000,LandRover,Range Rover,Autobiography LWB 5.0,Hà Nội,2014,60000,Nhập khẩu,SUV,Số tự động,xăng,5,AWD - 4 bánh toàn thời gian,4,5,Trắng,Nâu
+7063145,598000000,Mitsubishi,Xforce,Ultimate,TP HCM,2025,50000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6957030,2699000000,Toyota,Land Cruiser,VX 4.6 V8,Hà Nội,2016,90000,Nhập khẩu,SUV,Số tự động,xăng,4.6,AWD - 4 bánh toàn thời gian,8,5,Trắng,Đen
+7071391,1398000000,BMW,3 Series,320i Sport Line,TP HCM,2025,7800,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Nâu
+7050423,536000000,Mitsubishi,Xforce,Premium,TP HCM,2024,63000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Vàng,Đen
+7058179,468000000,Nissan,X trail,2.5 SV 4WD Premium,TP HCM,2018,79000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,4WD - Dẫn động 4 bánh,7,5,Bạc,Đen
+7045902,868000000,Kia,Sportage,Signature X-Line 1.6T AWD,Hà Nội,2024,6000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.6,AWD - 4 bánh toàn thời gian,5,5,Xanh,Nâu
+6970020,399000000,Mercedes Benz,E class,E200,Hà Nội,2015,90000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+6639818,720000000,Mercedes Benz,C class,C200 Exclusive,Hà Nội,2019,88000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,RFD - Dẫn động cầu sau,5,4,Đen,Kem
+7072960,746000000,Hyundai,SantaFe,2.2L,TP HCM,2021,80500,Lắp ráp trong nước,SUV,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Đen,Đen
+7052405,260000000,Mercedes Benz,E class,E300 Elegance,Nam Định,2011,130000,Lắp ráp trong nước,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Xanh,Đen
+7022458,2150000000,Lexus,ES,300h,TP HCM,2022,60000,Nhập khẩu,Sedan,Số tự động,hybrid,2.5,FWD - Dẫn động cầu trước,5,4,Bạc,Đen
+7007551,340000000,Toyota,Innova,2.0E,TP HCM,2017,107,Lắp ráp trong nước,Crossover,Số tay,xăng,2,RFD - Dẫn động cầu sau,8,5,Nâu,Ghi
+7014276,355000000,Audi,Q5,2.0 AT,Nam Định,2013,100000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+6948450,269000000,Toyota,Vios,1.5E MT,Bình Dương,2020,85000,Lắp ráp trong nước,Sedan,Số tay,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đỏ,Đen
+7067566,6699000000,Porsche,Panamera,2.9 V6,TP HCM,2024,19000,Nhập khẩu,Sedan,Số tự động,xăng,2.9,RFD - Dẫn động cầu sau,4,4,Tím,Kem
+7027758,7779000000,Rolls Royce,Ghost,6.6 V12,TP HCM,2013,8000,Nhập khẩu,Sedan,Số tự động,xăng,6.6,AWD - 4 bánh toàn thời gian,4,4,Trắng,Đỏ
+6992045,620000000,Nissan,X trail,2.5 SV Luxury 4WD,Hà Nội,2020,17000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,4WD - Dẫn động 4 bánh,7,5,Xanh,Đen
+7066360,656000000,Ford,Tourneo,Titanium 2.0 AT,TP HCM,2021,90000,Lắp ráp trong nước,Van/Minivan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,7,5,Xám,Đen
+7053266,418000000,Hyundai,Elantra,2.0 AT,Hà Nội,2021,90000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Đỏ,Kem
+7027783,1099000000,Mercedes Benz,GLS,400 4Matic,TP HCM,2017,62000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,7,5,Đen,Kem
+7075483,535000000,Ford,Ranger,Wildtrak 2.0L 4x2 AT,TP HCM,2020,42000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2,RFD - Dẫn động cầu sau,5,4,Cam,Đen
+7075478,295000000,Audi,Q5,2.0 AT,TP HCM,2011,98900,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Nâu,Kem
+6976703,1799000000,Mercedes Benz,C class,C43 AMG 4Matic,TP HCM,2023,19700,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,4,Đen,Nhiều màu
+7066392,495000000,Kia,Seltos,Premium 1.4 AT,Hà Nội,2021,42000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Đỏ,Nhiều màu
+7042784,479000000,VinFast,Lux A 2.0,Nâng cao,Hà Nội,2022,110000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7036694,445000000,Mitsubishi,Xpander,1.5 AT,Hà Nội,2024,50000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đen,Đen
+7018653,2798000000,Porsche,Macan,2,TP HCM,2023,16000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Xanh,Kem
+7014455,699000000,Mazda,CX5,Luxury 2.0 AT,Hà Nội,2023,30000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7001271,335000000,Kia,Cerato,1.6 AT,Hải Dương,2018,120000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.6,FWD - Dẫn động cầu trước,5,4,Cát,Cát
+6577649,1240000000,Honda,CRV,e:HEV RS,TP HCM,2024,4000,Nhập khẩu,SUV,Số tự động,hybrid,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7070562,565000000,Kia,Sedona,2.2 DAT Luxury,Lâm Đồng,2020,95000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Trắng,Kem
+7071526,585000000,Toyota,Corolla altis,1.8V,Hà Nội,2022,86000,Nhập khẩu,Sedan,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7071235,1551000000,Kia,Carnival,Signature 1.6 Turbo HEV 7S,TP HCM,2026,56000,Lắp ráp trong nước,Van/Minivan,Số tự động,hybrid,1.6,FWD - Dẫn động cầu trước,7,5,Đen,Nâu
+7067774,1479000000,Mercedes Benz,GLC,300 4Matic,TP HCM,2022,65300,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đen,Đen
+7033036,1198000000,Mercedes Benz,GLC,200,Hà Nội,2022,59000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,5,Trắng,Nâu
+7011596,419000000,Honda,HRV,G,Hà Nội,2018,120000,Nhập khẩu,Crossover,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6906262,3890000000,Porsche,Macan,GTS,TP HCM,2022,7500,Nhập khẩu,SUV,Số tự động,xăng,2.9,AWD - 4 bánh toàn thời gian,5,5,Trắng,Xám
+6867958,385000000,VinFast,VF5,Plus,Hà Nội,2025,10000,Lắp ráp trong nước,SUV,Số tự động,điện,,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6740363,535000000,Mitsubishi,Xpander,Premium 1.5 AT,TP HCM,2025,33000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Bạc,Đen
+6624863,529000000,MG,HS,1.5T LUX,TP HCM,2024,25000,Nhập khẩu,Crossover,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Nhiều màu
+7071116,2038000000,Lexus,GX,460,Hà Nội,2016,120000,Nhập khẩu,SUV,Số tự động,xăng,4.6,AWD - 4 bánh toàn thời gian,7,5,Đen,Đen
+7060752,665000000,Peugeot,3008,GT,Hà Nội,2022,47000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.6,FWD - Dẫn động cầu trước,5,5,Đỏ,Nâu
+7063575,455000000,Hyundai,SantaFe,2.2L 4WD,Hà Nội,2015,160000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.2,4WD - Dẫn động 4 bánh,7,5,Đen,Đen
+7022303,739000000,Mercedes Benz,GL,500 4Matic,TP HCM,2013,101000,Nhập khẩu,SUV,Số tự động,xăng,4.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Nâu
+7013872,399000000,VinFast,Lux A 2.0,Base 2.0 AT,Hà Nội,2020,81000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+6993893,2539000000,Audi,Q8,55 TFSI S-Line Quattro,TP HCM,2021,28000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Nâu,Đen
+6954969,699000000,Mercedes Benz,C class,C300 AMG,TP HCM,2017,54000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Xanh,Kem
+7074228,1990000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2023,36000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đen,Nâu
+7075473,680000000,VinFast,VF8,Lux Plus AWD,Hà Nội,2024,32000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đen
+7032809,1080000000,Kia,Carnival,Signature 2.2D,Hà Nội,2024,35000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Xanh,Cam
+7075457,350000000,Nissan,Navara,EL 2.5 AT 2WD,Hà Nội,2017,11000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.5,RFD - Dẫn động cầu sau,5,4,Nâu,Vàng
+6892542,1198000000,Mercedes Benz,C class,C200 Avantgarde Plus,TP HCM,2022,43850,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+6966813,2250000000,Lexus,RX,300,TP HCM,2021,59000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+6966747,999000000,Mercedes Benz,GLC,200,Hà Nội,2020,72000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,5,Trắng,Kem
+6951343,979000000,Mercedes Benz,E class,E200,Hà Nội,2019,50000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+6991064,1239000000,Mercedes Benz,GLC,200 4Matic,Hà Nội,2021,40000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Kem
+7001371,235000000,Toyota,Camry,2.0E,Hải Dương,2009,200000,Nhập khẩu,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Đen,Đen
+7001431,1239000000,Mercedes Benz,E class,E200 Exclusive,Hà Nội,2021,40000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đỏ,Đen
+7002764,1499000000,Mini,Cooper,S 5 Door,Hà Nội,2023,6700,Nhập khẩu,Hatchback,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7072553,480000000,Mazda,CX5,2.0 AT,TP HCM,2018,86000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7032433,7399000000,Mercedes Benz,G class,G580 EQ,Hà Nội,2025,450,Nhập khẩu,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Đen,Nâu
+7006025,869000000,Ford,Everest,Titanium 2.0L 4x4 AT,Hà Nội,2022,68000,Nhập khẩu,SUV,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,7,5,Xanh,Đen
+7018435,6800000000,Rolls Royce,Ghost,6.6 V12,TP HCM,2011,5000,Nhập khẩu,Sedan,Số tự động,xăng,6.6,AWD - 4 bánh toàn thời gian,4,4,Đen,Kem
+7075468,519000000,Mitsubishi,Xpander,Cross 1.5 AT,Đăk Lăk,2023,22000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7073703,577000000,Subaru,Forester,2.0i-S,TP HCM,2019,56000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Xanh,Đen
+6868191,220000000,Kia,Morning,1.0 AT Sport,Hà Nội,2012,80000,Nhập khẩu,Hatchback,Số tự động,xăng,1,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7053990,409000000,Toyota,Yaris,1.5G,Hà Nội,2019,40000,Nhập khẩu,Hatchback,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Kem
+7051826,515000000,Mazda,CX5,2.5 AT 2WD,Hà Nội,2018,100000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,5,Xanh,Đen
+6983490,268000000,VinFast,Fadil,1.4 AT Plus,TP HCM,2021,67000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Nâu,Đen
+6939455,2499000000,Mercedes Benz,E class,E200 Exclusive,Đà Nẵng,2026,4000,Lắp ráp trong nước,Sedan,Số tự động,hybrid,2,RFD - Dẫn động cầu sau,5,4,Trắng,Nâu
+7064784,949000000,Porsche,Macan,2,TP HCM,2015,109000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Nâu,Kem
+7045614,3888000000,Mercedes Benz,GLS,450 4Matic,TP HCM,2022,20000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,7,5,Đen,Kem
+7064714,415000000,Toyota,Innova,2.0E,TP HCM,2020,120000,Lắp ráp trong nước,Crossover,Số tay,xăng,2,RFD - Dẫn động cầu sau,8,5,Bạc,Nâu
+6932062,1989000000,LandRover,Range Rover,Autobiography 5.0 SCV8,Hà Nội,2014,86000,Nhập khẩu,SUV,Số tự động,xăng,5,AWD - 4 bánh toàn thời gian,4,5,Đen,Nâu
+7065483,3479000000,Mercedes Benz,S class,S450 4Matic Luxury,TP HCM,2022,18000,Nhập khẩu,Sedan,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,4,Đen,Nâu
+7063453,342000000,Toyota,Fortuner,2.7V 4x4 AT,TP HCM,2011,57963,Lắp ráp trong nước,SUV,Số tự động,xăng,2.7,4WD - Dẫn động 4 bánh,7,5,Xám,Kem
+7054865,799000000,Mercedes Benz,C class,C200 Exclusive,TP HCM,2020,20000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+7050754,2198000000,Porsche,Macan,2,TP HCM,2021,51000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đỏ,Đen
+7074336,635000000,Ford,Explorer,Limited 2.3L EcoBoost,TP HCM,2015,110000,Nhập khẩu,SUV,Số tự động,xăng,2.3,AWD - 4 bánh toàn thời gian,7,5,Đen,Kem
+7032341,799000000,Toyota,Camry,2.0G,TP HCM,2022,60000,Nhập khẩu,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Đen,Đen
+7073696,1450000000,Porsche,Cayenne,3.6 V6,TP HCM,2016,69500,Nhập khẩu,SUV,Số tự động,xăng,3.6,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đen
+7062781,395000000,Toyota,Vios,E CVT,Hà Nội,2023,55000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đen,Đen
+6907948,3200000000,Lexus,RX,350 Premium,Hà Nội,2024,27000,Nhập khẩu,SUV,Số tự động,xăng,2.4,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+7070950,410000000,Toyota,Veloz,Cross 1.5 CVT,Hà Nội,2022,89000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đen,Kem
+7018405,4950000000,Porsche,Cayenne,Coupe,TP HCM,2023,33000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Đen,Đỏ
+7007055,799000000,Mercedes Benz,GLC,200,Hà Nội,2019,85000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,5,Trắng,Đen
+6941380,455000000,Toyota,Veloz,Cross Top 1.5 CVT,Hà Nội,2022,73000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7051167,293000000,Toyota,Vios,1.5G,Hà Nội,2016,125000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Bạc,Đen
+7045327,375000000,Ford,Ranger,XLS 2.2L 4x2 AT,Hà Nội,2017,120000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.2,RFD - Dẫn động cầu sau,5,4,Đỏ,Đen
+7060855,385000000,Mazda,3,1.5L Luxury,Hà Nội,2019,92000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Xanh,Đen
+7055651,369000000,Hyundai,Accent,1.4 AT,TP HCM,2023,86000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7052332,439000000,Hyundai,Accent,Đặc biệt 1.5 AT,Hà Nội,2024,37000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+6990446,2079000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2023,30000,Lắp ráp trong nước,SUV,Số tự động,hybrid,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+6580785,365000000,Mitsubishi,Attrage,Premium 1.2 CVT,TP HCM,2024,40000,Nhập khẩu,Sedan,Số tự động,xăng,1.2,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+6864051,600000000,VinFast,VF8,Eco AWD,Bình Dương,2023,54000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Đỏ,Đen
+7071209,315000000,Mitsubishi,Xpander,1.5 MT,Hà Nội,2019,100000,Nhập khẩu,SUV,Số tay,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Kem
+7066118,1096000000,Ford,Everest,Titanium 2.0L 4x2 AT,Hà Nội,2024,25000,Nhập khẩu,SUV,Số tự động,diesel,2,RFD - Dẫn động cầu sau,7,5,Đen,Đen
+7063504,3998000000,Mercedes Benz,GLS,450 4Matic,TP HCM,2022,16000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,7,5,Đen,Kem
+7056713,1179000000,Mercedes Benz,E class,E180,TP HCM,2022,42000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7053311,1199000000,Mercedes Benz,V class,V250 Luxury,TP HCM,2020,80000,Nhập khẩu,Van/Minivan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,7,5,Đen,Kem
+6980145,588000000,Nissan,X trail,2.5 SV Luxury 4WD,Hà Nội,2020,100000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,4WD - Dẫn động 4 bánh,7,5,Đen,Đen
+6963207,1799000000,Mercedes Benz,S class,S450L,TP HCM,2019,45000,Lắp ráp trong nước,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Trắng,Nâu
+7038121,998000000,Kia,Carnival,Luxury 2.2D,TP HCM,2025,28000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,8,5,Đen,Xám
+7038824,7490000000,Lexus,LX,600 Urban,TP HCM,2024,26000,Nhập khẩu,SUV,Số tự động,xăng,3.4,AWD - 4 bánh toàn thời gian,7,5,Trắng,Nâu
+7020282,425000000,Ford,Ranger,XLS 2.2L 4x2 AT,Hà Nội,2019,95000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+6909321,1539000000,Mini,Cooper,S 5 Door,TP HCM,2023,18700,Nhập khẩu,Hatchback,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Đen,Đen
+6819760,619000000,Hyundai,SantaFe,2.2L HTRAC,TP HCM,2019,62000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.2,AWD - 4 bánh toàn thời gian,7,5,Đỏ,Đen
+7052244,355000000,Ford,Focus,Titanium 1.5L,Hà Nội,2018,32179,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Kem
+7073881,360000000,Mazda,3,1.5 AT,Hà Nội,2017,110000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7060633,275000000,VinFast,Fadil,Tiêu chuẩn 1.4 AT,Hà Nội,2022,57000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Xám,Đen
+7055493,360000000,MG,5,Standard 1.5 AT,Hà Nội,2024,12000,Nhập khẩu,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đỏ,Đen
+6715750,295000000,Mitsubishi,Attrage,1.2 CVT,Hà Nội,2022,65000,Nhập khẩu,Sedan,Số tự động,xăng,1.2,FWD - Dẫn động cầu trước,5,4,Xám,Đen
+7030907,610000000,Toyota,Yaris Cross,HEV 1.5 CVT,Hà Nội,2023,40000,Nhập khẩu,SUV,Số tự động,hybrid,1.5,FWD - Dẫn động cầu trước,5,5,Đen,Đen
+6824606,789000000,Mitsubishi,Pajero Sport,2.4D 4x4 AT,Hà Nội,2020,110000,Nhập khẩu,SUV,Số tự động,diesel,2.4,4WD - Dẫn động 4 bánh,7,5,Đen,Đen
+6737368,435000000,Mazda,3,Luxury,Hà Nội,2020,25000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đỏ,Đen
+6982688,1198000000,BMW,3 Series,320i M Sport,TP HCM,2022,39600,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+6982203,475000000,Mazda,3,1.5L Luxury,TP HCM,2022,38000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đỏ,Đen
+7064850,3180000000,Toyota,Prado,LC250 2.4L,TP HCM,2025,58000,Nhập khẩu,SUV,Số tự động,xăng,2.4,4WD - Dẫn động 4 bánh,7,5,Đen,Đen
+6969329,945000000,Ford,Everest,Titanium 2.0L 4x2 AT,TP HCM,2022,39000,Nhập khẩu,SUV,Số tự động,diesel,2,RFD - Dẫn động cầu sau,7,5,Trắng,Đen
+7069762,339000000,Honda,City,1.5TOP,Đăk Lăk,2018,170000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Xanh,Đen
+6955123,899000000,Porsche,Macan,2,TP HCM,2014,64000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Xanh,Kem
+7075438,715000000,Mazda,CX5,Luxury 2.0 AT,Hà Nội,2025,20000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7041447,139000000,BMW,X3,3.0i,Hà Nội,2005,144000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Đen,Đen
+7053928,965000000,Toyota,Hilux,Trailhunter 2.8L 4x4 AT,Hà Nội,2026,8000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.8,4WD - Dẫn động 4 bánh,5,4,Cam,Đen
+7075425,575000000,Ford,Ranger,XLS 2.0L 4x2 AT,TP HCM,2023,102000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,RFD - Dẫn động cầu sau,5,4,Cam,Đen
+7070755,350000000,Ford,EcoSport,Titanium 1.5L AT,TP HCM,2019,47000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+6972735,1399000000,Mercedes Benz,V class,V250 Luxury,TP HCM,2021,60000,Nhập khẩu,Van/Minivan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,7,5,Trắng,Kem
+7003658,625000000,Ford,Ranger,XLT 2.0L 4x4 AT,Hà Nội,2022,60000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Đen,Đen
+7072166,368000000,Mazda,3,1.5 AT,Hà Nội,2018,90000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7069579,465000000,Mazda,3,1.5L Luxury,Hà Nội,2022,60000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đỏ,Đen
+7047914,369000000,Hyundai,Elantra,1.6 AT,Hà Nội,2019,50000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.6,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+6879087,679000000,Mercedes Benz,GLC,200,TP HCM,2018,66000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,5,Đen,Kem
+7074768,415000000,Hyundai,Accent,1.4 AT Đặc Biệt,Hà Nội,2022,70000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,4,Trắng,Kem
+6810767,666000000,Kia,Sedona,2.2 DAT Luxury,Hà Nội,2020,88000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Trắng,Kem
+6948344,590000000,Nissan,Terra,V 2.5 AT 4WD,TP HCM,2018,72000,Nhập khẩu,SUV,Số tự động,xăng,2.5,4WD - Dẫn động 4 bánh,7,5,Nâu,Ghi
+6881209,1599000000,Mercedes Benz,GLC,300 4Matic,TP HCM,2023,44000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đen,Nâu
+6809173,250000000,Mercedes Benz,GLK Class,300 4Matic,Hà Nội,2010,100000,Lắp ráp trong nước,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Cát,Đen
+7041450,540000000,Ford,Ranger,Wildtrak 2.0L 4x4 AT,Hà Nội,2020,88000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Đen,Đen
+7030118,357000000,Nissan,Navara,EL Premium R,Hà Nội,2018,110000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.5,RFD - Dẫn động cầu sau,5,4,Nâu,Kem
+6991376,989000000,Ford,Everest,Sport 2.0L 4x2 AT,Hà Nội,2024,50000,Nhập khẩu,SUV,Số tự động,diesel,2,RFD - Dẫn động cầu sau,7,5,Trắng,Đen
+6808592,260000000,Ford,Fiesta,S 1.0 AT Ecoboost,Hà Nội,2018,80000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7064220,465000000,Kia,Seltos,Luxury 1.4 AT,Hà Nội,2021,68000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Vàng,Nhiều màu
+6865671,1199000000,BMW,3 Series,320i Sport Line,TP HCM,2024,33000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Xanh,Nâu
+7050075,330000000,Ford,EcoSport,Titanium 1.5L AT,Bình Dương,2019,75000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Nâu,Đen
+6968618,1110000000,Ford,Everest,Titanium Plus 2.0L 4x4 AT,Lâm Đồng,2022,49000,Nhập khẩu,SUV,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,7,5,Nâu,Đen
+6768947,625000000,Mazda,CX5,Premium 2.0 AT,Lâm Đồng,2021,55000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7075404,238000000,Suzuki,Swift,1.4 AT,Hà Nội,2015,110000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Trắng,Ghi
+7051359,465000000,Hyundai,Kona,Đặc Biệt 2.0 AT,Hà Nội,2021,51000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6956825,355000000,Toyota,Corolla altis,2.0V,Hà Nội,2013,57000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+6955772,785000000,Hyundai,Custin,Cao Cấp 2.0T,Hà Nội,2024,35000,Lắp ráp trong nước,Van/Minivan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7043455,465000000,Hyundai,Creta,Tiêu chuẩn 1.5 AT,Hà Nội,2022,54000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7075416,118000000,Dongben,SRM X30,V2S,TP HCM,2022,22000,Lắp ráp trong nước,Van/Minivan,Số tay,xăng,1.5,FWD - Dẫn động cầu trước,2,5,Trắng,Màu khác
+6919116,929000000,Hyundai,SantaFe,Cao cấp 2.5L HTRAC,Hà Nội,2022,62000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,AWD - 4 bánh toàn thời gian,7,5,Trắng,Nâu
+6936510,629000000,Mazda,CX5,Luxury 2.0 AT,Hà Nội,2022,51000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7072616,925000000,Hyundai,SantaFe,Cao cấp 2.5L HTRAC,Hà Nội,2022,70000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,AWD - 4 bánh toàn thời gian,7,5,Đen,Nâu
+7058023,725000000,Ford,Territory,Titanium X 1.5 AT,Hà Nội,2024,37000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Xanh
+7069228,1120000000,Hyundai,SantaFe,Calligraphy 2.5L Turbo HTRAC,Hà Nội,2024,20000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,AWD - 4 bánh toàn thời gian,6,5,Trắng,Đen
+7041445,285000000,Ford,EcoSport,Titanium 1.5L AT,Hà Nội,2017,70000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7057729,1230000000,Ford,Everest,Titanium 2.0L 4x2 AT,Hà Nội,2026,30000,Nhập khẩu,SUV,Số tự động,diesel,2,RFD - Dẫn động cầu sau,7,5,Trắng,Đen
+6984870,585000000,Lynk & Co,6,Hyper Pro 1.5 Turbo,Hà Nội,2024,26000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Hồng,Kem
+6843848,290000000,VinFast,Fadil,Nâng cao 1.4 AT,Hà Nội,2022,50000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Xám,Đen
+6638956,720000000,Mercedes Benz,C class,C200 Exclusive,Hà Nội,2019,80000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,RFD - Dẫn động cầu sau,5,4,Đen,Kem
+7054623,685000000,VinFast,VF7,Plus,Hà Nội,2025,16000,Lắp ráp trong nước,SUV,Số tự động,điện,,FWD - Dẫn động cầu trước,5,5,Trắng,Nâu
+7054611,705000000,Hyundai,Tucson,2.0 AT Tiêu chuẩn,Hà Nội,2026,7000,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Đen,Đen
+7043518,1020000000,Hyundai,SantaFe,Cao cấp 2.5L HTRAC,Hà Nội,2023,44000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,AWD - 4 bánh toàn thời gian,7,5,Trắng,Nâu
+7003632,825000000,Mazda,CX8,Luxury,Hà Nội,2024,45000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,7,5,Trắng,Nâu
+7065985,610000000,Hyundai,Creta,Đặc biệt 1.5 AT,Hà Nội,2026,10000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7028406,630000000,Hyundai,Tucson,2.0 AT Đặc biệt,Hà Nội,2021,54000,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Kem
+6993872,775000000,Lynk & Co,1,Hyper Pro,Hà Nội,2025,8000,Nhập khẩu,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7061993,299000000,Toyota,Vios,E 1.5 MT,Cần Thơ,2021,70000,Lắp ráp trong nước,Sedan,Số tay,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Cát,Đen
+7057794,279000000,Toyota,Vios,1.5E MT,Cần Thơ,2019,81000,Lắp ráp trong nước,Sedan,Số tay,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Cát,Kem
+7064176,970000000,Ford,Ranger,Raptor 2.0L 4x4 AT,TP HCM,2023,90000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Trắng,Đen
+6860401,365000000,MG,5,1.5 AT Delux,Hà Nội,2023,41000,Nhập khẩu,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7060488,990000000,Kia,Carnival,Signature 2.2D,Cần Thơ,2022,50000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Xám,Nâu
+7060476,550000000,Kia,Carens,1.5G Luxury,Cần Thơ,2024,40000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7057772,209000000,Mazda,2,1.5 AT,Cần Thơ,2012,100000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7062009,399000000,Toyota,Vios,E 1.5 MT,Cần Thơ,2026,8619,Lắp ráp trong nước,Sedan,Số tay,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đỏ,Đen
+7042960,448000000,Toyota,Raize,G 1.0 CVT,Bình Dương,2023,19000,Nhập khẩu,SUV,Số tự động,xăng,1,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7071306,799000000,Kia,Carnival,Premium 2.2D,TP HCM,2022,70000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Xanh,Nâu
+7069297,565000000,Toyota,Yaris Cross,1.5 D-CVT,TP HCM,2024,58600,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7034274,1650000000,Ford,Explorer,Limited 2.3L EcoBoost,Hà Nội,2023,20000,Nhập khẩu,SUV,Số tự động,xăng,2.3,AWD - 4 bánh toàn thời gian,7,5,Đen,Đen
+7022063,1298000000,Mercedes Benz,C class,C300 AMG,TP HCM,2021,37500,Nhập khẩu,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đỏ,Nâu
+7002598,575000000,Mercedes Benz,C class,C250 Exclusive,Hà Nội,2016,96000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+6997143,570000000,Ford,Ranger,XLS 2.0L 4x2 AT,Hà Nội,2023,50000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,RFD - Dẫn động cầu sau,5,4,Trắng,Cam
+6864730,785000000,Mercedes Benz,GLC,250 4Matic,Hà Nội,2018,99000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+6697748,635000000,Mazda,CX5,Premium 2.0 AT,Lâm Đồng,2021,60000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7075399,489000000,Mazda,3,1.5L Luxury,Hà Nội,2022,99000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7075407,309000000,Toyota,Vios,1.5E CVT,TP HCM,2021,76000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Bạc,Kem
+7042953,479000000,Kia,Seltos,Deluxe 1.4 AT,Bình Dương,2021,17000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7046835,645000000,Mazda,CX5,2.5 Signature Premium 2WD,Hà Nội,2020,88000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7045121,369000000,Kia,Cerato,1.6 AT,Hà Nội,2018,69000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.6,FWD - Dẫn động cầu trước,5,4,Xanh,Kem
+7027802,759000000,Mercedes Benz,ML Class,ML400 4Matic,TP HCM,2015,72000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Trắng,Kem
+7026636,445000000,Mazda,2,Luxury,Hà Nội,2024,17000,Nhập khẩu,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7014493,535000000,Mitsubishi,Triton,Athlete 4x2 AT Mivec,Hà Nội,2021,78000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,5,4,Cam,Nhiều màu
+7064232,636000000,Hyundai,Elantra,N-Line 1.6 Turbo AT,Hà Nội,2024,40000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.6,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7061467,448000000,Kia,Cerato,2.0 AT Premium,Hà Nội,2021,67000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Xám,Nhiều màu
+6741435,395000000,Toyota,Camry,2.0E,Hà Nội,2013,120000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7053842,475000000,Mazda,3,1.5L Luxury,Hà Nội,2021,69000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đen,Đen
+7012823,588000000,Toyota,Corolla altis,1.8V,Hà Nội,2022,47000,Nhập khẩu,Sedan,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,4,Trắng,Kem
+7043542,528000000,Hyundai,Elantra,2.0 AT Cao cấp,Hà Nội,2022,34000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Đen,Đen
+7013906,509000000,Mazda,3,1.5L Luxury,Hà Nội,2023,70000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Xanh,Đen
+7052682,530000000,Mazda,CX 30,Luxury 2.0 AT,TP HCM,2023,94000,Nhập khẩu,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Xanh,Đen
+7047783,1159000000,Mercedes Benz,V class,V250 Luxury,TP HCM,2020,78000,Nhập khẩu,Van/Minivan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,7,5,Đen,Đen
+6651456,225000000,Ford,Fiesta,S 1.0AT Ecoboost,Hà Nội,2016,72000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7075394,510000000,VinFast,Lux A 2.0,Base 2.0 AT,Hà Nội,2021,4000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Xanh,Nâu
+6647903,560000000,Hyundai,Tucson,1.6 AT Turbo,Lâm Đồng,2019,78000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.6,FWD - Dẫn động cầu trước,5,5,Cát,Kem
+7066057,3479000000,Mercedes Benz,AMG GT,53 4Matic,TP HCM,2022,12000,Nhập khẩu,Coupe,Số tự động,hybrid,3,AWD - 4 bánh toàn thời gian,5,4,Trắng,Đen
+7029728,1099000000,Kia,Carnival,Signature 2.2D,TP HCM,2024,40000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Đen,Nâu
+7070098,255000000,Ford,Transit,SVP,Hưng Yên,2018,165000,Lắp ráp trong nước,Van/Minivan,Số tay,diesel,2.4,RFD - Dẫn động cầu sau,16,4,Bạc,Kem
+7067015,859000000,Toyota,Camry,2.5Q,TP HCM,2021,55000,Nhập khẩu,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7047717,38000000,Suzuki,Super Carry Truck,1.0 MT,Hà Nội,2003,1000000,Lắp ráp trong nước,Truck,Số tay,xăng,1,RFD - Dẫn động cầu sau,2,2,Trắng,Bạc
+7036113,535000000,Mitsubishi,Xpander,Premium 1.5 AT,TP HCM,2025,8000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7031332,2539000000,Lexus,RX,300 F Sport,TP HCM,2021,52800,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đỏ
+6907960,3550000000,Lexus,RX,350h Premium,Hà Nội,2025,13000,Nhập khẩu,SUV,Số tự động,hybrid,2.5,AWD - 4 bánh toàn thời gian,5,5,Xanh,Nâu
+7020108,475000000,Ford,Ranger,XLS 2.2L 4x2 AT,TP HCM,2021,89000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+6832359,907000000,Hyundai,SantaFe,Cao cấp 2.2L HTRAC,Hà Nội,2022,62318,Lắp ráp trong nước,SUV,Số tự động,diesel,2.2,AWD - 4 bánh toàn thời gian,7,5,Đỏ,Nâu
+6915919,238000000,Mercedes Benz,E class,E250,Hà Nội,2010,170000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.8,RFD - Dẫn động cầu sau,5,4,Xám,Đen
+7055027,485000000,Hyundai,Elantra,1.6 AT Tiêu chuẩn,Bình Dương,2023,20000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.6,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+6425744,165000000,Hyundai,i10,1.1 AT,Gia Lai,2009,40000,Nhập khẩu,Hatchback,Số tự động,xăng,1.1,FWD - Dẫn động cầu trước,5,5,Bạc,Nhiều màu
+6992776,639000000,Toyota,Hilux,2.4L 4x2 AT,Hà Nội,2024,30000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+7075378,195000000,Toyota,Innova,G,Lạng Sơn,2010,445000,Lắp ráp trong nước,Crossover,Số tay,xăng,2,RFD - Dẫn động cầu sau,8,5,Bạc,Bạc
+7060906,508000000,Ford,Ranger,XLS 2.2L 4x2 AT,Bình Dương,2022,20000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2.2,RFD - Dẫn động cầu sau,5,4,Nâu,Đen
+6762556,389000000,Mazda,3,1.5L Luxury,Hà Nội,2019,11800,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Xanh,Đen
+7075368,620000000,Toyota,Corolla altis,1.8HEV,Hà Nội,2022,100000,Nhập khẩu,Sedan,Số tự động,hybrid,1.8,FWD - Dẫn động cầu trước,5,4,Trắng,Kem
+6880428,505000000,Toyota,Fortuner,2.4G 4x2 MT,Hà Nội,2017,110000,Nhập khẩu,SUV,Số tay,diesel,2.4,RFD - Dẫn động cầu sau,7,5,Bạc,Kem
+6841458,240000000,Honda,Civic,1.8 AT,Hà Nội,2012,100000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,4,Bạc,Kem
+7074481,560000000,Hyundai,Tucson,1.6 AT Turbo,Hà Nội,2019,76000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.6,FWD - Dẫn động cầu trước,5,5,Đen,Kem
+7055023,357000000,Hyundai,Accent,1.4 ATH,Bình Dương,2020,56000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,4,Nâu,Kem
+7075381,1339000000,BMW,3 Series,320i M Sport,TP HCM,2024,40000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+7075359,615000000,Hyundai,SantaFe,2.2L HTRAC,Đà Nẵng,2019,70000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.2,AWD - 4 bánh toàn thời gian,7,5,Xanh,Xanh
+7073261,179000000,VinFast,VF3,Plus,Hà Nội,2024,34567,Lắp ráp trong nước,Hatchback,Số tự động,điện,,RFD - Dẫn động cầu sau,4,3,Hồng,Xám
+7034204,320000000,Honda,Jazz,RS,TP HCM,2019,98000,Nhập khẩu,Hatchback,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+6999676,480000000,Toyota,Innova,2.0 Venturer,TP HCM,2018,111000,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,RFD - Dẫn động cầu sau,8,5,Đỏ,Đen
+7075371,348000000,Toyota,Vios,E CVT,Hải Phòng,2022,81000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7065479,610000000,Ford,Ranger,XLS 2.0L 4x2 AT,Hà Nội,2024,60000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+7075365,4789000000,Lexus,GX,460 Luxury,Hải Phòng,2019,2600,Nhập khẩu,SUV,Số tự động,xăng,4.6,AWD - 4 bánh toàn thời gian,7,5,Trắng,Nâu
+7030473,485000000,Toyota,Raize,G 1.0 CVT,Bình Dương,2025,5800,Nhập khẩu,SUV,Số tự động,xăng,1,FWD - Dẫn động cầu trước,5,5,Đen,Đen
+7036267,735000000,Ford,Ranger,Wildtrak 2.0L 4x4 AT,Hà Nội,2023,66000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Vàng,Đen
+7026783,465000000,Hyundai,Creta,Tiêu chuẩn 1.5 AT,Hà Nội,2023,75000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7018131,385000000,Hyundai,Elantra,Sport 1.6 AT,Hà Nội,2018,90000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.6,FWD - Dẫn động cầu trước,5,4,Đỏ,Đen
+6967566,855000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2018,33000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đen,Nâu
+7075345,425000000,Geely,Coolray,Standard,Thanh Hóa,2025,26000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Xám,Đen
+7075342,445000000,Mazda,CX3,1.5 AT,Nam Định,2024,38000,Nhập khẩu,Crossover,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7021739,599000000,Toyota,Yaris Cross,1.5 D-CVT,Bình Dương,2025,20000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7054154,545000000,Toyota,Highlander,SE 2.7,Hà Nội,2011,100000,Nhập khẩu,SUV,Số tự động,xăng,2.7,FWD - Dẫn động cầu trước,7,5,Trắng,Ghi
+6983955,1179000000,BMW,3 Series,320i Sport Line,TP HCM,2024,42000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+7069069,215000000,Hyundai,i10,Grand 1.2 MT,Hà Nội,2018,14000,Lắp ráp trong nước,Hatchback,Số tay,xăng,1.2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6878500,310000000,Ford,EcoSport,Titanium 1.5L AT,Hà Nội,2018,98000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7068992,550000000,Mitsubishi,Triton,GLX 2WD AT,Hà Nội,2025,9000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,5,4,Trắng,Ghi
+7072072,525000000,Mitsubishi,Triton,Athlete 4x2 AT Mivec,Hà Nội,2021,70000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,5,4,Trắng,Nhiều màu
+7043126,620000000,Toyota,Yaris Cross,1.5 D-CVT,Hà Nội,2025,11000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7069082,345000000,Mitsubishi,Xpander,1.5 MT,Hà Nội,2020,120000,Nhập khẩu,SUV,Số tay,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7021747,486000000,Honda,CRV,2.0 AT,Bình Dương,2017,75000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Kem
+6966861,650000000,Kia,Sedona,2.2 DAT Luxury,TP HCM,2021,95000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Đen,Kem
+7053868,939000000,Hyundai,SantaFe,Cao cấp 2.5L HTRAC,Hà Nội,2022,46000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,AWD - 4 bánh toàn thời gian,7,5,Đỏ,Nâu
+7014662,698000000,Mazda,CX8,Luxury,Hà Nội,2021,39000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,7,5,Xám,Nâu
+7075351,1070000000,Kia,Carnival,Signature 2.2D,Hà Nội,2024,30000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Xanh,Nâu
+7074219,3250000000,Lexus,GX,460,TP HCM,2020,260000,Nhập khẩu,SUV,Số tự động,xăng,4.6,AWD - 4 bánh toàn thời gian,7,5,Trắng,Kem
+7068840,348000000,Kia,Morning,GT-Line,Hà Nội,2023,44000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.25,FWD - Dẫn động cầu trước,5,5,Trắng,Nhiều màu
+7031612,339000000,Lexus,RX,350 AWD,TP HCM,2007,200000,Nhập khẩu,SUV,Số tự động,xăng,3.5,AWD - 4 bánh toàn thời gian,5,5,Đen,Ghi
+7075346,3199000000,Mercedes Benz,S class,S450,TP HCM,2022,30000,Nhập khẩu,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Trắng,Nâu
+7075336,788000000,Mazda,CX5,Premium Exclusive 2.0 AT,Hà Nội,2025,10000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Đỏ,Nâu
+6833022,1169000000,Mercedes Benz,S class,S400L,TP HCM,2017,62000,Lắp ráp trong nước,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Nâu,Nâu
+7034099,595000000,Toyota,Corolla Cross,1.8V,Hà Nội,2021,55000,Nhập khẩu,SUV,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,5,Đỏ,Đỏ
+7059185,515000000,Ford,Ranger,Wildtrak 2.0L 4x2 AT,TP HCM,2019,48000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+6926867,738000000,Hyundai,Custin,Cao Cấp 2.0T,Bình Dương,2023,58000,Lắp ráp trong nước,Van/Minivan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,7,5,Đen,Đen
+7041690,498000000,Hyundai,SantaFe,2.2L,TP HCM,2016,105000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+6924417,320000000,Hyundai,Grand Starex,Van 2.5 MT,TP HCM,2015,108000,Nhập khẩu,Van/Minivan,Số tay,diesel,2.5,RFD - Dẫn động cầu sau,3,4,Bạc,Xám
+7019580,505000000,Ford,Ranger,Wildtrak 2.0L 4x4 AT,Hà Nội,2019,110000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Cam,Đen
+7075339,930000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2019,90000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đen,Nâu
+7075061,409000000,Mitsubishi,Xpander,1.5 AT,Hà Nội,2021,53935,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đen,Đen
+7030584,1580000000,Toyota,Prado,VX 2.7L,Hà Nội,2018,140000,Nhập khẩu,SUV,Số tự động,xăng,2.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Đen
+7074719,415000000,Lexus,IS,250,Hà Nội,2009,160000,Nhập khẩu,Sedan,Số tự động,xăng,2.5,RFD - Dẫn động cầu sau,5,4,Đỏ,Đỏ
+6970967,1139000000,BMW,7 Series,730Li,TP HCM,2016,70000,Nhập khẩu,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7075333,1430000000,Mercedes Benz,S class,S450L,Hà Nội,2017,50000,Lắp ráp trong nước,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7065497,2499000000,BMW,Z4,sDrive20i M Sport,TP HCM,2023,3500,Nhập khẩu,Convertible/Cabriolet,Số tự động,xăng,2,RFD - Dẫn động cầu sau,2,2,Đen,Đỏ
+7075332,368000000,Toyota,Vios,1.5G,Hà Nội,2020,34000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Kem
+6976364,466000000,Hyundai,Accent,Đặc biệt 1.5 AT,Bình Dương,2024,28000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7046190,585000000,Ford,Ranger,XLS 2.0L 4x2 AT,Hà Nội,2024,80000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+7065703,5350000000,Lexus,LX,570,Hà Nội,2018,70000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Đỏ
+7030915,495000000,Toyota,Veloz,Cross Top 1.5 CVT,Hà Nội,2024,55000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Bạc,Đen
+6954139,4139000000,Lexus,LX,570 Super Sport,Hà Nội,2016,140000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Kem
+6918647,5339000000,Lexus,LX,570 Super Sport,Hà Nội,2018,70000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Đỏ
+6975453,2480000000,Lexus,LX,570,Hà Nội,2014,180000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Nâu
+7057211,7850000000,Lexus,LX,600 Urban,Hà Nội,2025,30000,Nhập khẩu,SUV,Số tự động,xăng,3.4,AWD - 4 bánh toàn thời gian,7,5,Đen,Đỏ
+7057283,8250000000,Lexus,LX,600 Urban,Hà Nội,2026,30000,Nhập khẩu,SUV,Số tự động,xăng,3.4,AWD - 4 bánh toàn thời gian,7,5,Đen,Nâu
+6676806,165000000,Mercedes Benz,E class,E200,TP HCM,2008,160000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.8,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+7075193,665000000,Mazda,CX8,Premium AWD,Gia Lai,2020,131000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,AWD - 4 bánh toàn thời gian,7,5,Xanh,Đen
+7075327,715000000,Toyota,Fortuner,2.4G 4x2 AT,TP HCM,2020,84352,Lắp ráp trong nước,SUV,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,7,5,Bạc,Nâu
+7048026,320000000,Mazda,3,2.0 AT,Hà Nội,2015,100000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7055281,450000000,Mercedes Benz,GL,450 4Matic,Hà Nội,2011,15000,Nhập khẩu,SUV,Số tự động,xăng,4.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Đen
+7071840,590000000,Hyundai,Tucson,2.0 ATH,Hà Nội,2020,90000,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Kem
+7075320,439000000,Hyundai,Kona,1.6 Turbo,TP HCM,2020,84000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.6,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7067240,546000000,Kia,Seltos,Premium 1.4 AT,Bình Dương,2022,17000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Trắng,Kem
+7075319,399000000,Mazda,3,1.5L Luxury,Hà Nội,2019,81000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Xanh,Đen
+7048107,145000000,Chevrolet,Spark,LTZ 1.0 AT,TP HCM,2013,100000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7026943,810000000,Toyota,Camry,2.5Q,Hà Nội,2020,80000,Nhập khẩu,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7075314,535000000,Hyundai,Tucson,2.0 AT,Hải Phòng,2020,110000,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7045767,455000000,Mazda,CX5,2.5 AT 2WD,Hà Nội,2017,90000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,5,Xanh,Đen
+7075313,1769000000,Volkswagen,Viloran,Luxury,Hà Nội,2024,29000,Nhập khẩu,Van/Minivan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,7,5,Đồng,Nâu
+7075301,595000000,Mazda,CX 30,Luxury 2.0 AT,Hà Nội,2024,26000,Nhập khẩu,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Xanh,Đen
+6857636,480000000,Mitsubishi,Xpander,Premium 1.5 AT,Hà Nội,2022,40000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Bạc,Đen
+6749379,725000000,Mitsubishi,Pajero Sport,2.4D 4x2 AT,TP HCM,2021,80000,Nhập khẩu,SUV,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,7,5,Trắng,Đen
+7050066,565000000,Mazda,3,1.5L Luxury,Phú Thọ,2024,37000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7061443,429000000,Honda,City,RS 1.5 AT,Hà Nội,2022,87000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Xanh,Đen
+7055015,1988000000,Mercedes Benz,GLC,300 4Matic,TP HCM,2023,19000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đen
+7029005,448000000,Hyundai,Accent,Đặc biệt 1.5 AT,Hà Nội,2024,22000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đỏ,Đen
+7034694,448000000,Hyundai,Accent,Đặc biệt 1.5 AT,Hà Nội,2024,45000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7032808,875000000,Toyota,Camry,2.5Q,TP HCM,2020,20000,Nhập khẩu,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7075312,385000000,Mitsubishi,Xpander,1.5 AT,Hải Phòng,2019,60000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Nâu
+6947296,3798000000,Mercedes Benz,S class,S450 4Matic Luxury,TP HCM,2023,27500,Nhập khẩu,Sedan,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,4,Trắng,Nâu
+7075311,1769000000,Volkswagen,Viloran,Luxury,Hà Nội,2024,29000,Nhập khẩu,Van/Minivan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,7,5,Đồng,Nâu
+7075297,429000000,Toyota,Vios,E CVT,Hải Phòng,2025,15000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đỏ,Đen
+6937072,459000000,Hyundai,Accent,1.5 AT,Hà Nội,2025,20000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Xám
+6993761,725000000,Hyundai,Custin,Đặc Biệt 1.5T,Hà Nội,2023,30000,Lắp ráp trong nước,Van/Minivan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7075308,695000000,Ford,Territory,Titanium X 1.5 AT,Hải Phòng,2024,42000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đen,Nhiều màu
+7075307,815000000,Mazda,CX5,Premium Sport 2.0 AT,Hà Nội,2026,4000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7075305,815000000,Mazda,CX5,Premium Sport 2.0 AT,Hà Nội,2026,4000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7075296,625000000,Mercedes Benz,C class,C200,Hà Nội,2019,90000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+7075295,620000000,Honda,CRV,L,Hà Nội,2018,84000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+6956104,869000000,Mazda,CX8,Premium,Hà Nội,2024,51000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,7,5,Trắng,Nâu
+7060589,428000000,Hyundai,Venue,1.0 T-GDi Đặc Biệt,Bình Dương,2024,34000,Lắp ráp trong nước,SUV,Số tự động,xăng,1,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7055510,688000000,Mazda,6,Premium 2.0 AT,Hà Nội,2023,60000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Đỏ,Đen
+6996938,555000000,Hyundai,Elantra,1.6 AT Đặc biệt,Hà Nội,2024,42000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.6,FWD - Dẫn động cầu trước,5,4,Đen,Đen
+7075291,710000000,Toyota,Fortuner,2.4G 4x2 AT,TP HCM,2020,84352,Lắp ráp trong nước,SUV,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,7,5,Bạc,Nâu
+6911957,755000000,Ford,Everest,Titanium 2.0L 4x2 AT,Hà Nội,2019,80000,Nhập khẩu,SUV,Số tự động,diesel,2,RFD - Dẫn động cầu sau,7,5,Đen,Đen
+7005839,3999000000,Porsche,Panamera,4,Hà Nội,2021,31313,Nhập khẩu,Sedan,Số tự động,xăng,2.9,RFD - Dẫn động cầu sau,4,4,Trắng,Đỏ
+6879545,2999000000,Mercedes Benz,S class,S450 4Matic,Hà Nội,2022,16875,Nhập khẩu,Sedan,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,4,Xanh,Kem
+7075290,715000000,Toyota,Fortuner,2.4G 4x2 AT,TP HCM,2020,84000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,7,5,Bạc,Nâu
+7075298,625000000,Mercedes Benz,C class,C200,Hà Nội,2019,90000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+7075284,265000000,Kia,Rio,1.4 AT,Hải Phòng,2015,100000,Nhập khẩu,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Trắng,Kem
+6962086,1499000000,Mini,Cooper,S 5 Door,TP HCM,2023,18000,Nhập khẩu,Hatchback,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Đen,Đen
+6821621,569000000,VinFast,Limo Green,AT,Hà Nội,2026,4000,Lắp ráp trong nước,SUV,Số tự động,điện,,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+6945073,4199000000,Porsche,Cayenne,3.0 V6,TP HCM,2021,27000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Đen,Đỏ
+6823923,1119000000,Mercedes Benz,C class,C300 AMG,TP HCM,2022,32000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7071821,375000000,Mazda,CX5,2.0 AT,Hà Nội,2015,130000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7075283,1990000000,Volkswagen,Viloran,Luxury,Hà Nội,2025,2700,Nhập khẩu,Van/Minivan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,7,5,Trắng,Kem
+7047950,568000000,Mitsubishi,Xpander,Premium 1.5 AT,TP HCM,2025,8000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đen,Đen
+7072721,4499000000,Toyota,Land Cruiser,3.5 V6,TP HCM,2023,40000,Nhập khẩu,SUV,Số tự động,xăng,3.4,AWD - 4 bánh toàn thời gian,7,5,Đen,Đen
+7075282,1700000000,Lexus,RX,350,Hà Nội,2016,100000,Nhập khẩu,SUV,Số tự động,xăng,3.5,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đen
+7048346,2179000000,Mercedes Benz,S class,S450L Luxury,Hà Nội,2020,45686,Lắp ráp trong nước,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+6828342,415000000,Toyota,Fortuner,2.5G,TP HCM,2016,115000,Lắp ráp trong nước,SUV,Số tay,diesel,2.5,RFD - Dẫn động cầu sau,7,5,Trắng,Đen
+7050556,3379000000,Porsche,Cayenne,Coupe,Hà Nội,2020,60000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đỏ
+7057819,1990000000,Lexus,LX,570,Hà Nội,2010,28000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Trắng,Kem
+7075278,4000000000,Toyota,Land Cruiser,3.5 V6,Hà Nội,2025,28000,Nhập khẩu,SUV,Số tự động,xăng,3.4,AWD - 4 bánh toàn thời gian,7,5,Đen,Đen
+7032487,645000000,Kia,K5,Premium 2.0 AT,Hà Nội,2022,33000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7003508,569000000,Honda,Civic,RS 1.5 AT,Hà Nội,2020,69000,Nhập khẩu,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đỏ,Đen
+7060965,738000000,Mazda,CX5,Premium 2.0 AT,Hà Nội,2024,33000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7010668,748000000,Kia,Sportage,Premium 2.0G,Hà Nội,2025,21000,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Đen,Đen
+7058230,585000000,Toyota,Fortuner,2.7V 4x2 AT,Hà Nội,2017,110000,Nhập khẩu,SUV,Số tự động,xăng,2.7,RFD - Dẫn động cầu sau,7,5,Trắng,Nâu
+7031397,689000000,Mercedes Benz,GLC,300 4Matic,TP HCM,2016,90000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đen,Nâu
+7026592,3550000000,Toyota,Land Cruiser,4.6 V8,Hà Nội,2020,129000,Nhập khẩu,SUV,Số tự động,xăng,4.6,AWD - 4 bánh toàn thời gian,8,5,Trắng,Đen
+7017999,758000000,Toyota,Innova,Cross 2.0V CVT,Bình Dương,2025,22000,Nhập khẩu,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,8,5,Trắng,Nhiều màu
+7025515,4979000000,Porsche,Cayenne,3.0 V6,TP HCM,2023,7000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Xám,Đỏ
+7075275,5500000000,Lexus,LX,570,Hà Nội,2019,70000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Đỏ
+7075287,1990000000,Volkswagen,Viloran,Luxury,Hà Nội,2025,2000,Nhập khẩu,Van/Minivan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,7,5,Trắng,Nâu
+7075269,739000000,Honda,CRV,G,Hà Nội,2022,35000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đỏ,Đen
+7071331,345000000,Mazda,3,1.5 AT,Hà Nội,2016,90000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7075268,255000000,Suzuki,Grand vitara,2.0 AT,Hà Nội,2014,160000,Nhập khẩu,SUV,Số tự động,xăng,2,4WD - Dẫn động 4 bánh,5,5,Nâu,Đen
+7071807,390000000,Mazda,3,1.5 AT,Hà Nội,2018,97000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7075267,515000000,Isuzu,MU-X,1.9 4X2 AT,Hà Nội,2019,77000,Nhập khẩu,SUV,Số tự động,diesel,1.9,RFD - Dẫn động cầu sau,7,5,Trắng,Kem
+6956016,2578000000,Porsche,Macan,2,TP HCM,2021,16000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đỏ
+7075258,490000000,Hyundai,Creta,Đặc biệt 1.5 AT,Hà Nội,2022,40000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7073542,193000000,VinFast,VF3,Plus,Hà Nội,2024,14891,Lắp ráp trong nước,Hatchback,Số tự động,điện,,RFD - Dẫn động cầu sau,4,3,Xanh,Ghi
+7075011,395000000,Toyota,Camry,2.5G,Hà Nội,2014,125000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7049268,675000000,Ford,Everest,Titanium 2.0L 4x2 AT,Đăk Lăk,2020,100212,Nhập khẩu,SUV,Số tự động,diesel,2,RFD - Dẫn động cầu sau,7,5,Cát,Đen
+6973442,625000000,Honda,Civic,G 1.5 AT,TP HCM,2023,38000,Nhập khẩu,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+6962051,879000000,BMW,5 Series,520i,TP HCM,2019,54000,Nhập khẩu,Sedan,Số tự động,xăng,1.6,RFD - Dẫn động cầu sau,5,4,Trắng,Kem
+6851370,676000000,VinFast,VF8,Plus AWD,Hà Nội,2023,37000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Đỏ,Đen
+7071330,2599000000,BMW,X5,xDrive40i M Sport,Hà Nội,2022,36000,Lắp ráp trong nước,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Xanh,Kem
+7017994,1199000000,Ford,Everest,Titanium 2.0L 4x2 AT,Bình Dương,2025,11000,Nhập khẩu,SUV,Số tự động,diesel,2,RFD - Dẫn động cầu sau,7,5,Đen,Đen
+7075259,245000000,Ford,EcoSport,Titanium 1.5L AT,Lâm Đồng,2016,126000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Xám,Đen
+6910101,690000000,Toyota,Fortuner,2.4G 4x2 AT,Hà Nội,2019,80000,Nhập khẩu,SUV,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,7,5,Bạc,Nâu
+7075257,1210000000,Kia,Carnival,Premium 2.2D 7S,Hà Nội,2024,60000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Trắng,Nâu
+7010354,676000000,Hyundai,Tucson,2.0 AT Đặc biệt,Hà Nội,2024,45000,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Nâu,Đen
+6947320,3199000000,Mercedes Benz,EQS,500 4Matic,TP HCM,2023,19800,Nhập khẩu,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Xanh,Kem
+7071440,695000000,Toyota,Fortuner,2.4G 4x2 AT,Hà Nội,2019,120000,Nhập khẩu,SUV,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,7,5,Đen,Nâu
+7042174,515000000,Kia,Sonet,Premium 1.5 AT,Đăk Lăk,2024,25966,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Kem
+6970685,3568000000,Mercedes Benz,S class,S450 4Matic Maybach,TP HCM,2019,25000,Nhập khẩu,Sedan,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,4,4,Trắng,Nâu
+6838842,735000000,Mercedes Benz,C class,C300 AMG,Hà Nội,2018,76000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đỏ,Cam
+7007634,5900000000,Lexus,LX,570 Super Sport,Hà Nội,2020,110000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Đỏ
+6964365,2999000000,Mercedes Benz,S class,S450 4Matic Maybach,TP HCM,2018,36000,Nhập khẩu,Sedan,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,4,4,Xanh,Nâu
+6942629,480000000,Hyundai,Creta,Tiêu chuẩn 1.5 AT,Long An,2022,35000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Xanh,Đen
+7055456,600000000,Mercedes Benz,C class,C250 Exclusive,Hà Nội,2017,50000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Kem
+6870814,1525000000,Kia,Carnival,Signature 2.2D,Hà Nội,2025,11000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Trắng,Nâu
+7046160,2536000000,Jeep,Wrangler,Rubicon 2 Door 2.0 4x4 AT,TP HCM,2023,24000,Nhập khẩu,SUV,Số tự động,xăng,2,4WD - Dẫn động 4 bánh,5,5,Xanh,Đen
+7052381,839000000,Toyota,Camry,2.5Q,TP HCM,2019,40000,Nhập khẩu,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Trắng,Kem
+7044902,3290000000,Toyota,Prado,LC250 2.4L,Hà Nội,2025,29000,Nhập khẩu,SUV,Số tự động,xăng,2.4,4WD - Dẫn động 4 bánh,7,5,Trắng,Kem
+7026545,3200000000,Lexus,RX,350 Luxury,Hà Nội,2023,7800,Nhập khẩu,SUV,Số tự động,xăng,2.4,AWD - 4 bánh toàn thời gian,5,5,Cát,Nâu
+6956088,1250000000,Audi,A6,45 TFSI,Hà Nội,2021,67000,Nhập khẩu,Sedan,Số tự động,hybrid,2,FWD - Dẫn động cầu trước,5,4,Đen,Nâu
+7067475,969000000,Volvo,XC60,T6 AWD Inscription,Hà Nội,2020,140000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+7074510,465000000,Kia,Seltos,Premium 1.4 AT,Hà Nội,2022,50000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Trắng,Kem
+6838801,760000000,Kia,Sportage,Signature 2.0D,Quảng Ninh,2022,70000,Lắp ráp trong nước,Crossover,Số tự động,diesel,2,FWD - Dẫn động cầu trước,5,5,Đỏ,Nâu
+7063802,578000000,Mazda,6,Premium 2.0 AT,Bình Dương,2022,58000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Đen,Đen
+7004522,458000000,Toyota,Raize,G 1.0 CVT,TP HCM,2024,13000,Nhập khẩu,SUV,Số tự động,xăng,1,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7053978,1360000000,Mercedes Benz,C class,C300 AMG,Hà Nội,2022,40000,Nhập khẩu,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Nâu
+7067671,1499000000,Mercedes Benz,C class,C300 AMG,TP HCM,2022,9600,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7052837,770000000,Mazda,CX8,Luxury,Hà Nội,2023,43000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7052450,340000000,Honda,Accord,3.5 AT,Hà Nội,2012,67000,Nhập khẩu,Sedan,Số tự động,xăng,3.5,FWD - Dẫn động cầu trước,5,4,Xám,Đen
+7048009,1690000000,Mercedes Benz,S class,S450L,TP HCM,2019,70000,Lắp ráp trong nước,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7040334,759000000,Hyundai,Tucson,1.6 AT Turbo HTRAC Đặc biệt,Hà Nội,2023,22000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.6,AWD - 4 bánh toàn thời gian,5,5,Đỏ,Đen
+6868081,1250000000,Mercedes Benz,E class,E350 AMG,Hà Nội,2018,70000,Lắp ráp trong nước,Sedan,Số tự động,hybrid,2,RFD - Dẫn động cầu sau,5,4,Xanh,Đen
+7071327,4500000000,Lexus,RX,500h F Sport Performance,Hà Nội,2025,13000,Nhập khẩu,SUV,Số tự động,hybrid,2.4,AWD - 4 bánh toàn thời gian,5,5,Đen,Đen
+7033109,425000000,Mitsubishi,Xpander,1.5 AT,Hà Nội,2021,60000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7019793,3198000000,Porsche,Macan,2,TP HCM,2023,19000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đen,Đỏ
+7075248,565000000,Hyundai,Tucson,1.6 AT Turbo,Lâm Đồng,2020,112000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.6,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7068878,7100000000,LandRover,Range Rover,Autobiography LWB 3.0 I6 P360,Hà Nội,2022,48000,Nhập khẩu,SUV,Số tự động,hybrid,3,AWD - 4 bánh toàn thời gian,5,5,Xanh,Nâu
+7063107,4799000000,BMW,X7,xDrive40i M Sport,TP HCM,2025,16000,Nhập khẩu,SUV,Số tự động,hybrid,3,AWD - 4 bánh toàn thời gian,7,5,Trắng,Nâu
+7034415,630000000,Mercedes Benz,C class,C300 AMG,Hà Nội,2017,74000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+6912237,1790000000,Mercedes Benz,EQB,250+,Bình Dương,2025,11000,Nhập khẩu,SUV,Số tự động,điện,,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7049261,447000000,Hyundai,Accent,1.4 AT Đặc Biệt,Đăk Lăk,2024,23190,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,4,Đỏ,Kem
+7043674,650000000,VinFast,VF8,Eco AWD,Hà Nội,2024,42000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Đỏ,Đen
+6978230,530000000,Toyota,Camry,2.5Q,Hà Nội,2015,113786,Lắp ráp trong nước,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Đen,Nâu
+6934393,6678000000,Porsche,911,Carrera,TP HCM,2022,18000,Nhập khẩu,Coupe,Số tự động,xăng,3,RFD - Dẫn động cầu sau,4,2,Vàng,Đen
+6852287,1180000000,Mercedes Benz,GLC,200 4Matic,Hà Nội,2021,48000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đen
+7074906,690000000,Mitsubishi,Destinator,Premium,TP HCM,2025,29000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7034234,460000000,Mitsubishi,Outlander,2.0 CVT Premium,Hà Nội,2018,98000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,7,5,Đen,Ghi
+7052092,588000000,Honda,HRV,G,Hà Nội,2024,60000,Nhập khẩu,Crossover,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7055220,899000000,Kia,Sportage,Signature 2.0G,TP HCM,2026,1700,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Nâu
+7049081,745000000,Hyundai,Tucson,2.0 AT Đặc biệt,Hà Nội,2024,18000,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6987456,660000000,Toyota,Yaris Cross,HEV 1.5 CVT,Hà Nội,2025,48000,Nhập khẩu,SUV,Số tự động,hybrid,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6916920,639000000,VinFast,VF8,Eco AWD,Vĩnh Phúc,2023,59000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Xám,Đen
+6918602,930000000,VinFast,VF9,Plus 7S,Phú Thọ,2023,30000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,7,5,Xanh,Nâu
+7063815,599000000,VinFast,Limo Green,AT,Long An,2026,40000,Lắp ráp trong nước,SUV,Số tự động,điện,,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7033896,999000000,Mercedes Benz,C class,C300 AMG,Hà Nội,2021,20000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7008040,4979000000,LandRover,Range Rover,Autobiography LWB 5.0 SCV8,Hà Nội,2019,56000,Nhập khẩu,SUV,Số tự động,xăng,5,AWD - 4 bánh toàn thời gian,4,5,Đen,Nâu
+6895834,729000000,Honda,CRV,L,Hà Nội,2020,70000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đỏ,Đen
+7046294,389000000,Nissan,Navara,VL 2.5 AT 4WD,Hà Nội,2017,120000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.5,4WD - Dẫn động 4 bánh,5,4,Đen,Đen
+6996949,3790000000,BMW,7 Series,735i Pure Excellence,Hà Nội,2023,40000,Nhập khẩu,Sedan,Số tự động,hybrid,3,RFD - Dẫn động cầu sau,5,4,Đen,Kem
+6988695,268000000,Toyota,Wigo,1.2G AT,Hà Nội,2019,110000,Nhập khẩu,Hatchback,Số tự động,xăng,1.2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6981407,1890000000,Mercedes Benz,C class,C43 AMG 4Matic,TP HCM,2023,5555,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,4,Trắng,Nâu
+7074362,670000000,Kia,K5,Premium 2.0 AT,Hà Nội,2022,60000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7072030,1055000000,VinFast,VF9,Plus 7S,Hà Nội,2024,50000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,7,5,Xanh,Nâu
+6985087,2890000000,Lexus,RX,350 Premium,Hà Nội,2024,60000,Nhập khẩu,SUV,Số tự động,xăng,2.4,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+7049223,548000000,Toyota,Veloz,Cross Top 1.5 CVT,TP HCM,2025,10000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đỏ,Đen
+7001284,920000000,Toyota,Fortuner,2.4L 4x2 AT,TP HCM,2024,63000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,7,5,Bạc,Đen
+7031585,1219000000,Ford,Everest,Titanium 2.0L 4x2 AT,Hà Nội,2025,7800,Nhập khẩu,SUV,Số tự động,diesel,2,RFD - Dẫn động cầu sau,7,5,Đen,Đen
+6929626,2169000000,Lexus,ES,250 F Sport,Hà Nội,2022,39000,Nhập khẩu,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đỏ
+7067345,2390000000,Porsche,Cayenne,3.0 V6,Hà Nội,2018,128000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Đen,Nâu
+7053310,480000000,Toyota,Camry,2.0E,TP HCM,2016,84000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7048002,4250000000,Toyota,Land Cruiser,3.5 V6,Hà Nội,2023,80000,Nhập khẩu,SUV,Số tự động,xăng,3.4,AWD - 4 bánh toàn thời gian,7,5,Đen,Kem
+7034155,2580000000,Lexus,LX,570,Hà Nội,2013,180000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Trắng,Nâu
+7010347,1179000000,Lexus,GX,460,Hà Nội,2010,150000,Nhập khẩu,SUV,Số tự động,xăng,4.6,AWD - 4 bánh toàn thời gian,7,5,Trắng,Nâu
+7061869,939000000,Mercedes Benz,C class,C200 Exclusive,TP HCM,2021,29000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Kem
+7038482,650000000,Toyota,Fortuner,2.7V 4x2 AT,Hà Nội,2018,99000,Nhập khẩu,SUV,Số tự động,xăng,2.7,RFD - Dẫn động cầu sau,7,5,Nâu,Đen
+6907869,495000000,Kia,Seltos,Luxury 1.4 AT,Hải Phòng,2020,63000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Trắng,Kem
+6902039,445000000,Kia,Sorento,GAT,TP HCM,2018,101000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.4,FWD - Dẫn động cầu trước,7,5,Đỏ,Kem
+6922676,830000000,Ford,Everest,Titanium 2.0L 4x2 AT,Hà Nội,2022,60000,Nhập khẩu,SUV,Số tự động,diesel,2,RFD - Dẫn động cầu sau,7,5,Trắng,Đen
+7063798,995000000,Mercedes Benz,GLC,200,Hà Nội,2020,80000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,5,Trắng,Kem
+7042166,730000000,Toyota,Camry,2.0G,Đăk Lăk,2021,67000,Nhập khẩu,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+6940466,6300000000,Mercedes Benz,GLS,480 4Matic Maybach,TP HCM,2023,12000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,4,5,Trắng,Nâu
+6978597,1219000000,Ford,Everest,Titanium 2.0L 4x2 AT,Hà Nội,2025,15000,Nhập khẩu,SUV,Số tự động,diesel,2,RFD - Dẫn động cầu sau,7,5,Đen,Đen
+7074870,1045000000,Ford,Everest,Sport 2.0L 4x2 AT,TP HCM,2024,27000,Nhập khẩu,SUV,Số tự động,diesel,2,RFD - Dẫn động cầu sau,7,5,Xám,Đen
+7035506,3479000000,Mercedes Benz,AMG GT,53 4Matic,TP HCM,2022,7777,Nhập khẩu,Coupe,Số tự động,hybrid,3,AWD - 4 bánh toàn thời gian,5,4,Trắng,Đen
+7018004,519000000,Mitsubishi,Xpander,Premium 1.5 AT,Bình Dương,2024,32000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7075241,895000000,Hyundai,SantaFe,Cao cấp 2.2L HTRAC,Hà Nội,2022,65000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.2,AWD - 4 bánh toàn thời gian,7,5,Trắng,Nâu
+6898854,579000000,Kia,Sedona,2.2 DAT Luxury,Hà Nội,2019,86000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Trắng,Kem
+7067925,330000000,Hyundai,Elantra,1.6 AT,Hà Nội,2016,100000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.6,FWD - Dẫn động cầu trước,5,4,Xanh,Ghi
+7067342,829000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2018,128000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đen,Đen
+7052074,120000000,Mercedes Benz,R class,R350 4Matic,TP HCM,2007,138000,Nhập khẩu,Crossover,Số tự động,xăng,3.5,AWD - 4 bánh toàn thời gian,7,5,Cát,Kem
+6876790,1180000000,Lexus,ES,250,Hà Nội,2017,80000,Nhập khẩu,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Trắng,Nâu
+6851784,499000000,Kia,Seltos,Premium 1.4 AT,Hà Nội,2020,70000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Trắng,Kem
+7065191,440000000,Mazda,CX5,2.5 AT 2WD,Hà Nội,2017,85000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7071907,455000000,Mazda,3,1.5L Luxury,Đà Nẵng,2022,95000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Xám,Đen
+7045905,503000000,Hyundai,Creta,Đặc biệt 1.5 AT,Hà Nội,2022,78000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7032658,1039000000,Mercedes Benz,GLC,200,Hà Nội,2021,60000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,5,Trắng,Kem
+7029357,1199000000,Mercedes Benz,E class,E180,Hà Nội,2022,6000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,RFD - Dẫn động cầu sau,5,4,Trắng,Nâu
+6880378,1850000000,LandRover,Range Rover,Autobiography 5.0 SCV8,Hà Nội,2014,60000,Nhập khẩu,SUV,Số tự động,xăng,5,AWD - 4 bánh toàn thời gian,4,5,Trắng,Đỏ
+7071591,520000000,VinFast,Lux A 2.0,Nâng cao,Hà Nội,2022,80000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+7058176,310000000,Mazda,BT50,3.2L 4x4 AT,Hà Nội,2016,160000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,3.2,4WD - Dẫn động 4 bánh,5,4,Trắng,Màu khác
+7055049,2399000000,Lexus,LX,570,Hà Nội,2013,64000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Trắng,Nâu
+6833711,315000000,Toyota,Land Cruiser,4.5 MT,Hà Nội,1999,285000,Nhập khẩu,SUV,Số tay,xăng,4.5,4WD - Dẫn động 4 bánh,7,5,Kem,Nhiều màu
+7066527,660000000,Toyota,Innova,Venturer 2.0 AT,TP HCM,2022,40711,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,RFD - Dẫn động cầu sau,8,5,Trắng,Nâu
+7035548,1290000000,Audi,Q7,2.0 TFSI Quattro,Hà Nội,2018,111000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,7,5,Trắng,Đen
+6843200,365000000,Lexus,RX,350 AWD,TP HCM,2008,115000,Nhập khẩu,SUV,Số tự động,xăng,3.5,AWD - 4 bánh toàn thời gian,5,5,Đen,Kem
+6916737,239000000,Kia,Morning,1.0 AT Sport,Hà Nội,2012,89000,Nhập khẩu,Hatchback,Số tự động,xăng,1,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7038923,420000000,Honda,City,RS 1.5 AT,Hà Nội,2023,80000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7044959,435000000,Mitsubishi,Xpander,Premium 1.5 AT,Hà Nội,2022,80000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Nâu,Đen
+7069591,419000000,Honda,City,RS 1.5 AT,Hà Nội,2022,33000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đen,Đen
+7069603,525000000,Mitsubishi,Xforce,Premium,Hà Nội,2024,39000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Xám,Xanh
+6956177,3380000000,Mercedes Benz,S class,S450 4Matic Maybach,Hà Nội,2019,70000,Nhập khẩu,Sedan,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,4,4,Đen,Nâu
+7058223,1380000000,Lexus,ES,250,Hà Nội,2018,106000,Nhập khẩu,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Xanh,Kem
+7012255,499000000,Mazda,3,1.5L Luxury,TP HCM,2022,28000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đỏ,Đen
+6810906,2590000000,Toyota,Alphard,Luxury Executive Lounge,Hà Nội,2020,120000,Nhập khẩu,Van/Minivan,Số tự động,xăng,3.5,FWD - Dẫn động cầu trước,7,5,Đen,Kem
+7066353,695000000,Mazda,CX5,Premium 2.0 AT,Hà Nội,2023,60000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7050140,4179000000,Porsche,718,Cayman 2.0 AT,TP HCM,2025,888,Nhập khẩu,Coupe,Số tự động,xăng,2,RFD - Dẫn động cầu sau,2,2,Hồng,Đen
+7033030,1688000000,Toyota,Prado,VX 2.7L,Hà Nội,2019,110000,Nhập khẩu,SUV,Số tự động,xăng,2.7,AWD - 4 bánh toàn thời gian,7,5,Trắng,Đen
+7075240,499000000,VinFast,Lux A 2.0,Base 2.0 AT,Hà Nội,2020,11000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+7067469,298000000,VinFast,Fadil,Tiêu chuẩn 1.4 AT,Hà Nội,2022,30000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7011283,1155000000,Toyota,Camry,2.5HV,Hà Nội,2023,45000,Nhập khẩu,Sedan,Số tự động,hybrid,2.5,FWD - Dẫn động cầu trước,5,4,Trắng,Kem
+7074502,345000000,VinFast,VF5,Plus,Hà Nội,2025,80000,Lắp ráp trong nước,SUV,Số tự động,điện,,FWD - Dẫn động cầu trước,5,5,Xám,Đen
+7037035,3460000000,Lexus,RX,350h Premium,Hà Nội,2025,800,Nhập khẩu,SUV,Số tự động,hybrid,2.5,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+7025126,889000000,Toyota,Camry,2.5Q,TP HCM,2020,30000,Nhập khẩu,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Trắng,Kem
+7018105,1355000000,Mercedes Benz,E class,E300 AMG,Hà Nội,2021,57000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+7075234,1799000000,Toyota,Prado,VX 2.7L,Hà Nội,2019,88000,Nhập khẩu,SUV,Số tự động,xăng,2.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Đen
+6835539,1250000000,Ford,Everest,Titanium Plus 2.0L 4x4 AT,Quảng Ninh,2024,60000,Nhập khẩu,SUV,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,7,5,Đen,Đen
+7065580,979000000,Audi,TT,2.0 TFSI,TP HCM,2017,25000,Nhập khẩu,Coupe,Số tự động,xăng,2,FWD - Dẫn động cầu trước,4,2,Xanh,Đen
+7049246,600000000,Toyota,Yaris Cross,1.5 D-CVT,Đăk Lăk,2025,18691,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7016298,705000000,Toyota,Fortuner,2.7V 4x2 AT,Hà Nội,2020,83000,Nhập khẩu,SUV,Số tự động,xăng,2.7,RFD - Dẫn động cầu sau,7,5,Nâu,Nâu
+6852307,355000000,Hyundai,i10,1.2 AT,Long An,2024,52000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.2,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7075237,1799000000,Toyota,Prado,VX 2.7L,Hà Nội,2019,80000,Nhập khẩu,SUV,Số tự động,xăng,2.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Đen
+7053972,1140000000,Mercedes Benz,E class,E300 AMG,Hà Nội,2019,60000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+7056643,590000000,Toyota,Yaris Cross,1.5 D-CVT,Hà Nội,2024,14000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đen,Đen
+7052443,1095000000,Toyota,Prado,TXL 2.7L,Hà Nội,2016,150000,Nhập khẩu,SUV,Số tự động,xăng,2.7,AWD - 4 bánh toàn thời gian,7,5,Xám,Đen
+7039017,899000000,Mercedes Benz,C class,C200 Exclusive,TP HCM,2020,60000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+6978013,4379000000,Porsche,Cayenne,Coupe,TP HCM,2022,27000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Đỏ,Nâu
+6707373,472000000,Hyundai,Accent,Cao cấp 1.5 AT,Hà Nội,2024,26000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7021755,730000000,Mercedes Benz,GLC,250 4Matic,Hà Nội,2016,38000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đỏ,Đen
+7038541,1150000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2019,120000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đen
+7028932,4978000000,Porsche,Cayenne,3.0 V6,TP HCM,2023,6789,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Xám,Đỏ
+7011431,1330000000,Kia,Carnival,Signature 2.2D,Bình Dương,2024,16000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Xám,Nhiều màu
+7006930,986000000,Mercedes Benz,C class,C300 AMG,Hà Nội,2021,42000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+7064621,6388000000,Mercedes Benz,GLS,480 4Matic Maybach,TP HCM,2022,6666,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,4,5,Trắng,Nâu
+6852281,1620000000,LandRover,Range Rover Evoque,R-Dynamic SE,Hà Nội,2019,40000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Bạc,Kem
+6969600,225000000,VinFast,VF3,Plus,Hà Nội,2024,17000,Lắp ráp trong nước,Hatchback,Số tự động,điện,,RFD - Dẫn động cầu sau,4,3,Vàng,Nâu
+7013873,580000000,Ford,Ranger,XLT 2.0L 4x4 AT,Hà Nội,2022,70000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Đỏ,Đen
+6982002,729000000,Honda,CRV,G,Hà Nội,2021,70000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đen,Đen
+7056658,229000000,Toyota,Camry,2.4G,Hà Nội,2009,120000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2.4,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7053452,480000000,Mercedes Benz,C class,C250 Exclusive,Hà Nội,2016,180000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+7051855,570000000,Kia,Seltos,Premium 1.4 AT,Hà Nội,2023,62000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Trắng,Kem
+7029184,515000000,VinFast,Lux SA 2.0,Base 2.0 AT,Hà Nội,2021,90000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,RFD - Dẫn động cầu sau,7,5,Trắng,Nâu
+7026046,2790000000,Toyota,Land Cruiser,VX 4.6 V8,Hà Nội,2016,139000,Nhập khẩu,SUV,Số tự động,xăng,4.6,AWD - 4 bánh toàn thời gian,8,5,Đen,Đen
+7050731,368000000,Toyota,Corolla altis,1.8G AT,Bình Dương,2016,130000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+6992689,735000000,Ford,Explorer,Limited 2.3L EcoBoost,Hà Nội,2017,96000,Nhập khẩu,SUV,Số tự động,xăng,2.3,AWD - 4 bánh toàn thời gian,7,5,Trắng,Kem
+6882754,799000000,VinFast,President,6.2 V8,TP HCM,2020,62000,Lắp ráp trong nước,SUV,Số tự động,xăng,6.2,AWD - 4 bánh toàn thời gian,7,5,Xám,Nâu
+6872437,4150000000,Lexus,GX,460,TP HCM,2020,41000,Nhập khẩu,SUV,Số tự động,xăng,4.6,AWD - 4 bánh toàn thời gian,7,5,Đen,Vàng
+6812956,285000000,Mitsubishi,Pajero Sport,G 4x2 AT,TP HCM,2012,98000,Lắp ráp trong nước,SUV,Số tự động,xăng,3,RFD - Dẫn động cầu sau,7,5,Trắng,Đen
+7019551,395000000,Hyundai,Elantra,2.0 AT,Bình Thuận,2020,130,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7075231,675000000,Toyota,Fortuner,2.7V 4x2 AT,Hà Nội,2019,90000,Nhập khẩu,SUV,Số tự động,xăng,2.7,RFD - Dẫn động cầu sau,7,5,Đen,Đen
+7066318,610000000,Hyundai,Creta,Đặc biệt 1.5 AT,Hà Nội,2026,14000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7030556,3799000000,Toyota,Land Cruiser,4.6 V8,Hà Nội,2020,58000,Nhập khẩu,SUV,Số tự động,xăng,4.6,AWD - 4 bánh toàn thời gian,8,5,Trắng,Nâu
+7018417,255000000,Hyundai,SantaFe,SLX 2.0 AT,Hà Nội,2006,190000,Nhập khẩu,SUV,Số tự động,diesel,2,FWD - Dẫn động cầu trước,7,5,Đen,Đen
+6952654,1568000000,Mercedes Benz,GLE Class,GLE 400 4Matic Coupe,Hà Nội,2018,80000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,4,Trắng,Nâu
+7066247,585000000,Toyota,Corolla altis,1.8V,Hà Nội,2022,45000,Nhập khẩu,Sedan,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7065581,4199000000,Porsche,Cayenne,Coupe,TP HCM,2022,27000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Đen,Đỏ
+7037371,495000000,Ford,Ranger,XLS 2.2L 4x2 AT,Hà Nội,2022,36000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2.2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+7031512,525000000,BMW,7 Series,730Li,Bình Dương,2011,129000,Nhập khẩu,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+6975108,148000000,Chevrolet,Aveo,LTZ 1.5 AT,Hà Nội,2013,100000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7065460,1498000000,Porsche,Cayenne,3.6 V6,TP HCM,2015,83333,Nhập khẩu,SUV,Số tự động,xăng,3.6,AWD - 4 bánh toàn thời gian,5,5,Xanh,Nâu
+6982148,1879000000,Porsche,Macan,S,TP HCM,2019,61000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Vàng,Kem
+7043804,465000000,Toyota,Veloz,Cross Top 1.5 CVT,TP HCM,2023,73000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Ghi,Nhiều màu
+6990583,525000000,Toyota,Innova,E 2.0 MT,TP HCM,2023,78000,Lắp ráp trong nước,Crossover,Số tay,xăng,2,RFD - Dẫn động cầu sau,8,5,Bạc,Nâu
+6975488,498000000,Ford,Transit,Tiêu chuẩn,TP HCM,2023,117000,Lắp ráp trong nước,Van/Minivan,Số tay,diesel,2.2,RFD - Dẫn động cầu sau,16,4,Bạc,Ghi
+7034794,1150000000,Ford,Everest,Titanium Plus 2.0L 4x4 AT,Hà Nội,2023,57000,Nhập khẩu,SUV,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,7,5,Cam,Kem
+7014751,3799000000,BMW,7 Series,735i Pure Excellence,Hà Nội,2023,40000,Nhập khẩu,Sedan,Số tự động,hybrid,3,RFD - Dẫn động cầu sau,5,4,Đen,Kem
+7031143,985000000,Ford,Ranger,Raptor 2.0L 4x4 AT,TP HCM,2023,43000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Xám,Đen
+7036239,569000000,Ford,Ranger,XLS 2.0L 4x2 AT,TP HCM,2022,32000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+7031096,760000000,Ford,Ranger,Raptor 2.0L 4x4 AT,TP HCM,2019,111000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Xanh,Đen
+6987054,195000000,Ford,Everest,2.5L 4x2 AT,TP HCM,2008,113000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.5,RFD - Dẫn động cầu sau,7,5,Đen,Kem
+7071878,1139000000,Volkswagen,Teramont,2.0 AT,Hà Nội,2021,100000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,7,5,Xanh,Nâu
+7041456,369000000,Ford,EcoSport,Titanium 1.5L AT,Bình Dương,2020,68000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7065811,540000000,Mazda,CX5,2.5 AT AWD,Hà Nội,2018,110000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đen
+7019310,322000000,Suzuki,Ertiga,Hybrid 1.5 MT,Hà Nội,2022,83000,Nhập khẩu,SUV,Số tay,hybrid,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Nhiều màu
+6940598,860000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2017,80000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+6805417,1299000000,Toyota,Sienna,Limited 3.5,TP HCM,2015,124470,Nhập khẩu,Van/Minivan,Số tự động,xăng,3.5,FWD - Dẫn động cầu trước,7,5,Vàng,Nâu
+7073038,385000000,Hyundai,Accent,1.4 AT,Gia Lai,2022,46000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,4,Đỏ,Kem
+7063080,285000000,Toyota,Wigo,1.2 AT,TP HCM,2021,74000,Nhập khẩu,Hatchback,Số tự động,xăng,1.2,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7041926,635000000,Mitsubishi,Xforce,Ultimate,Hà Nội,2025,16000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7034244,560000000,Toyota,Corolla Cross,1.8G,Đăk Lăk,2020,44110,Nhập khẩu,SUV,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,5,Trắng,Đỏ
+7075208,295000000,Chevrolet,Captiva,Revv LTZ 2.4 AT,Hà Nội,2017,120000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.4,FWD - Dẫn động cầu trước,7,5,Nâu,Đen
+7026793,595000000,Ford,Ranger,XLS 2.0L 4x2 AT,Hà Nội,2024,50000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,RFD - Dẫn động cầu sau,5,4,Đỏ,Đen
+7062577,555000000,Kia,Sedona,Luxury,Hà Nội,2018,83000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Đen,Kem
+6995838,485000000,Mercedes Benz,C class,C250 Exclusive,Hải Phòng,2015,130000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+6933893,255000000,Toyota,Zace,Surf,Hà Nội,2005,89000,Lắp ráp trong nước,SUV,Số tay,xăng,1.8,RFD - Dẫn động cầu sau,8,5,Vàng,Xám
+7064485,3999000000,Porsche,Cayenne,Coupe Platinum Edition,TP HCM,2022,39000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+7012937,5800000000,LandRover,Range Rover,SVAutobiography LWB 3.0 I6 P400,Hà Nội,2020,39000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,4,5,Trắng,Nâu
+7012826,485000000,VinFast,Lux A 2.0,Base 2.0 AT,Hà Nội,2021,27000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+6971011,531000000,Toyota,Veloz,Cross 1.5 CVT,Hải Phòng,2025,40000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đen,Đen
+7040733,485000000,Toyota,Innova,E 2.0 MT,Bình Phước,2022,76000,Lắp ráp trong nước,Crossover,Số tay,xăng,2,RFD - Dẫn động cầu sau,8,5,Trắng,Nâu
+7016423,125000000,Toyota,Corolla altis,1.8G MT,Phú Thọ,2004,188000,Lắp ráp trong nước,Sedan,Số tay,xăng,1.8,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+6892577,615000000,LandRover,Range Rover Evoque,Dynamic,Hà Nội,2015,110000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Nâu,Đen
+6969599,555000000,Mercedes Benz,C class,C250 AMG,Hà Nội,2015,96000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+6929823,1379000000,Mercedes Benz,C class,C200 Avantgarde,TP HCM,2025,4800,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,RFD - Dẫn động cầu sau,5,4,Trắng,Nâu
+6931801,278000000,VinFast,Fadil,1.4 AT,Bình Dương,2021,51000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Xanh,Đen
+7032167,685000000,Ford,Ranger,XLS 2.0L 4x4 AT,TP HCM,2024,39000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Đỏ,Đen
+7050133,465000000,Kia,Sonet,Premium 1.5 AT,Nghệ An,2023,73000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Xanh,Đen
+7003532,3568000000,Mercedes Benz,S class,S450 4Matic Maybach,Hà Nội,2019,40000,Nhập khẩu,Sedan,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,4,4,Trắng,Nâu
+7074543,1236000000,Kia,Carnival,Signature 2.2D,Hà Nội,2024,30000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Đen,Nâu
+7075217,1240000000,Ford,Everest,Titanium 2.0L 4x2 AT,TP HCM,2025,14000,Nhập khẩu,SUV,Số tự động,diesel,2,RFD - Dẫn động cầu sau,7,5,Trắng,Đen
+7016035,495000000,Nissan,Kicks,e-Power E,TP HCM,2022,75000,Nhập khẩu,SUV,Số tự động,hybrid,1.2,FWD - Dẫn động cầu trước,5,5,Xám,Đen
+7003627,445000000,Mazda,CX3,Premium 1.5 AT,Hà Nội,2022,80000,Nhập khẩu,Crossover,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6932220,448000000,Hyundai,Stargazer,X 1.5 AT,TP HCM,2024,20000,Nhập khẩu,Van/Minivan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đen,Đen
+6918789,660000000,VinFast,VF8,Eco AWD,Vĩnh Phúc,2023,33000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Đen,Đen
+7071893,1298000000,Mercedes Benz,GLC,200 4Matic,TP HCM,2022,31600,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đen
+7063795,1890000000,Mercedes Benz,S class,S450L Luxury,Hà Nội,2019,96000,Lắp ráp trong nước,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Trắng,Kem
+7009344,819000000,Mazda,CX8,Luxury,Hà Nội,2024,47000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+6940023,6300000000,Mercedes Benz,GLS,480 4Matic Maybach,TP HCM,2023,12000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,4,5,Trắng,Nâu
+6932026,1599000000,Mercedes Benz,GLC,300 4Matic,TP HCM,2022,40000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đen
+6631448,389000000,BMW,3 Series,320i,Hà Nội,2015,89000,Nhập khẩu,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Ghi,Kem
+7055035,855000000,Toyota,Fortuner,2.4L 4x2 AT,Hà Nội,2022,70000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,7,5,Trắng,Đen
+6918546,830000000,VinFast,VF9,Eco,Phú Thọ,2024,110000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,7,5,Trắng,Đen
+7033895,690000000,BMW,5 Series,520i,Hà Nội,2016,84000,Nhập khẩu,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7056571,459000000,Nissan,Terra,E 2.5 AT 2WD,Hà Nội,2018,90000,Nhập khẩu,SUV,Số tự động,xăng,2.5,RFD - Dẫn động cầu sau,7,5,Vàng,Kem
+6902002,1069000000,BMW,X3,xDrive20i,Hà Nội,2020,68000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Kem
+7075221,625000000,Mitsubishi,Triton,Athlete 4x4 AT,Hà Tĩnh,2022,87000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.4,4WD - Dẫn động 4 bánh,5,4,Đen,Nhiều màu
+7043582,4879000000,BMW,X7,xDrive40i M Sport,Hà Nội,2025,25000,Nhập khẩu,SUV,Số tự động,hybrid,3,AWD - 4 bánh toàn thời gian,7,5,Trắng,Nâu
+7075220,1260000000,Ford,Explorer,Limited 2.3L EcoBoost,Hà Nội,2021,70000,Nhập khẩu,SUV,Số tự động,xăng,2.3,AWD - 4 bánh toàn thời gian,7,5,Đen,Đen
+6867060,1430000000,Mercedes Benz,S class,S450L,Hà Nội,2017,80000,Lắp ráp trong nước,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7069462,1399000000,Porsche,Macan,GTS,Hà Nội,2016,120000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Xám,Đen
+6902082,1595000000,Volkswagen,Teramont X,Platinum 2.0 AT,Hà Nội,2024,39000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Xám,Kem
+7071289,355000000,Toyota,Vios,1.5G,Hà Nội,2020,80000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Kem
+7010626,615000000,Kia,Carens,1.4T Signature 7S,Đăk Lăk,2024,15500,Lắp ráp trong nước,SUV,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7060952,780000000,VinFast,VF8,Plus AWD,Hà Nội,2025,50000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Xanh,Đen
+7031027,2680000000,BMW,7 Series,740Li,TP HCM,2021,60000,Nhập khẩu,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7074358,770000000,Kia,K5,Premium 2.0 AT,Hà Nội,2024,40000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+6865026,789000000,Toyota,Camry,2.0G,Hà Nội,2022,46000,Nhập khẩu,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Đen,Đen
+6860165,255000000,MG,5,1.5 MT,Hà Nội,2024,48000,Nhập khẩu,Sedan,Số tay,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đen,Đen
+7073325,1250000000,Mercedes Benz,S class,S400L,TP HCM,2016,80000,Lắp ráp trong nước,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Đỏ,Nâu
+7050870,225000000,Kia,Morning,Si AT,Hà Nội,2016,90000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.25,FWD - Dẫn động cầu trước,5,5,Trắng,Ghi
+7041831,575000000,Toyota,Corolla Cross,1.8V,TP HCM,2021,90000,Nhập khẩu,SUV,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,5,Xanh,Nâu
+7053364,855000000,Ford,Everest,Sport 2.0L 4x2 AT,Hà Nội,2022,70000,Nhập khẩu,SUV,Số tự động,diesel,2,RFD - Dẫn động cầu sau,7,5,Xám,Đen
+7040962,900000000,Toyota,Fortuner,2.4L 4x2 AT,TP HCM,2024,72000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,7,5,Đen,Đen
+6896113,536000000,Volkswagen,Tiguan,2.0 AT,Hà Nội,2016,74000,Nhập khẩu,SUV,Số tự động,xăng,2,4WD - Dẫn động 4 bánh,5,5,Trắng,Nâu
+7023924,555000000,Ford,Ranger,XLS 2.0L 4x2 AT,Hà Nội,2023,64000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,RFD - Dẫn động cầu sau,5,4,Nâu,Đen
+7075209,699000000,Hyundai,SantaFe,2.2L,TP HCM,2020,89000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Vàng,Đen
+6996845,1125000000,Hyundai,Palisade,Prestige 2.2 AT HTRAC,Long An,2023,47000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.2,AWD - 4 bánh toàn thời gian,6,5,Đen,Đỏ
+6950346,3380000000,Porsche,718,Cayman 2.0 AT,Hà Nội,2021,21000,Nhập khẩu,Coupe,Số tự động,xăng,2,RFD - Dẫn động cầu sau,2,2,Vàng,Đen
+7034145,4690000000,Lexus,LM,300h Royal Lounge,Hà Nội,2020,32000,Nhập khẩu,Van/Minivan,Số tự động,hybrid,2.5,AWD - 4 bánh toàn thời gian,4,5,Trắng,Kem
+7075204,879000000,Toyota,Fortuner,Legender 2.4L 4x2 AT,Hà Nội,2022,79000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,7,5,Nâu,Đen
+7033627,1550000000,Lexus,LX,570,Hà Nội,2008,260000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,5,5,Đen,Nâu
+6916135,3495000000,Toyota,Prado,LC250 2.4L,Hà Nội,2025,30000,Nhập khẩu,SUV,Số tự động,xăng,2.4,4WD - Dẫn động 4 bánh,7,5,Đen,Kem
+7040649,580000000,Toyota,Camry,2.5Q,TP HCM,2017,70000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Nâu,Đen
+6940957,1099000000,Mercedes Benz,GLC,200,TP HCM,2022,45000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,5,Đen,Kem
+7034714,745000000,Mercedes Benz,E class,E200,Hà Nội,2017,80000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+6919027,235000000,Ford,Escape,XLS 2.3L 4x2 AT,TP HCM,2008,131000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.3,FWD - Dẫn động cầu trước,5,5,Vàng,Đen
+6851959,516000000,Kia,Sonet,Luxury 1.5 AT,Hà Nội,2025,6100,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6762419,495000000,Ford,Transit,Tiêu chuẩn,Thái Bình,2022,100000,Lắp ráp trong nước,Van/Minivan,Số tay,diesel,2.2,RFD - Dẫn động cầu sau,16,4,Vàng,Xám
+7063548,159000000,Mitsubishi,Grandis,2.4 AT,TP HCM,2006,150000,Lắp ráp trong nước,Crossover,Số tự động,xăng,2.4,FWD - Dẫn động cầu trước,7,5,Bạc,Ghi
+7048048,1370000000,Mercedes Benz,C class,C300 AMG,Hà Nội,2022,50000,Nhập khẩu,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Nhiều màu
+7055624,565000000,Honda,CRV,L,Hà Nội,2018,87000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đỏ,Đen
+7041573,539000000,VinFast,VF6,Plus,Hà Nội,2025,17000,Lắp ráp trong nước,SUV,Số tự động,điện,,FWD - Dẫn động cầu trước,5,5,Xám,Đen
+6754638,680000000,VinFast,VF8,Plus AWD,Hà Nội,2023,42000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Trắng,Kem
+6864761,56000000,Kia,Pride,CD5,TP HCM,2003,150000,Lắp ráp trong nước,Hatchback,Số tay,xăng,1.1,FWD - Dẫn động cầu trước,5,5,Đỏ,Xám
+7019457,555000000,Nissan,Navara,VL 2.5 AT 2WD Cao Cấp,Hà Nội,2021,82000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.5,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+7044377,599000000,Mercedes Benz,C class,C250 Exclusive,TP HCM,2018,92000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+7030428,140000000,Mercedes Benz,E class,E200K,Nghệ An,2006,15000,Nhập khẩu,Sedan,Số tự động,xăng,1.8,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+7037098,140000000,Hyundai,i10,Grand 1.0 MT,Đăk Lăk,2015,99000,Nhập khẩu,Hatchback,Số tay,xăng,1,FWD - Dẫn động cầu trước,5,5,Bạc,Đen
+6961410,215000000,Chevrolet,Aveo,LTZ 1.4 AT,Đăk Lăk,2018,50000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,4,Trắng,Trắng
+6962186,455000000,Toyota,Innova,2.0G,TP HCM,2017,84000,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,RFD - Dẫn động cầu sau,8,5,Trắng,Nâu
+7064597,520000000,Toyota,Veloz,Cross Top 1.5 CVT,Hà Nội,2025,42000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đỏ,Đen
+6894573,3799000000,Porsche,Panamera,2.9 V6,TP HCM,2021,39000,Nhập khẩu,Sedan,Số tự động,xăng,2.9,RFD - Dẫn động cầu sau,4,4,Đen,Nâu
+7075216,490000000,VinFast,Lux A 2.0,Base 2.0 AT,Hà Nội,2020,11000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Nâu
+7060726,369000000,Hyundai,Accent,1.4 AT Đặc Biệt,Hải Phòng,2020,60000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,4,Trắng,Kem
+7032102,3290000000,Porsche,Panamera,4 Executive,TP HCM,2018,60000,Nhập khẩu,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,4,4,Đen,Đỏ
+7052433,555000000,MG,G50,1.5 AT Lux 8S,Hà Nội,2025,17000,Nhập khẩu,Van/Minivan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,8,5,Xanh,Đen
+7075203,276000000,Honda,City,1.5TOP,TP HCM,2019,43000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+6884624,150000000,Toyota,Hiace,2.7,Bình Dương,2008,79000,Lắp ráp trong nước,Van/Minivan,Số tay,xăng,2.7,RFD - Dẫn động cầu sau,11,4,Xanh,Xám
+6945086,230000000,Mitsubishi,Attrage,1.2 MT,Thừa Thiên Huế,2022,70000,Nhập khẩu,Sedan,Số tay,xăng,1.2,FWD - Dẫn động cầu trước,5,4,Bạc,Nhiều màu
+6940556,590000000,VinFast,Limo Green,AT,Hà Nội,2025,67000,Lắp ráp trong nước,SUV,Số tự động,điện,,FWD - Dẫn động cầu trước,7,5,Trắng,Xám
+7034835,515000000,Kia,Sonet,Premium 1.5 AT,Hà Nội,2024,30128,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7073320,285000000,Mazda,2,Sport Luxury,Đăk Lăk,2018,93000,Nhập khẩu,Hatchback,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+6945171,379000000,Ford,Ranger,XLS 2.2L 4x2 AT,Đồng Nai,2017,90000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.2,RFD - Dẫn động cầu sau,5,4,Xanh,Đen
+7017983,1188000000,Toyota,Fortuner,Legender 2.4L 4x2 AT,Bình Dương,2025,10000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,7,5,Trắng,Đen
+7075213,1499000000,Ford,Explorer,Limited 2.3L EcoBoost,Hà Nội,2022,60000,Nhập khẩu,SUV,Số tự động,xăng,2.3,AWD - 4 bánh toàn thời gian,7,5,Trắng,Đen
+7056161,920000000,Ford,Transit,Premium+,TP HCM,2025,22300,Lắp ráp trong nước,Van/Minivan,Số tay,diesel,2.3,RFD - Dẫn động cầu sau,18,4,Cát,Nâu
+7070116,495000000,Nissan,Navara,VL A-IVI 2.5 AT 4WD,TP HCM,2020,50000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.5,4WD - Dẫn động 4 bánh,5,4,Đen,Đen
+7069633,295000000,Isuzu,Dmax,LS 3.0 4x4 AT,TP HCM,2013,250,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,3,4WD - Dẫn động 4 bánh,5,4,Bạc,Nâu
+7063270,275000000,Toyota,Innova,2.0G,TP HCM,2013,150,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,RFD - Dẫn động cầu sau,8,5,Bạc,Kem
+7056342,220000000,Toyota,Vios,1.5G,TP HCM,2011,200000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Nâu
+6976800,399000000,Hyundai,Accent,1.4 AT Đặc Biệt,TP HCM,2022,50000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,4,Trắng,Kem
+7046123,779000000,Toyota,Corolla Cross,1.8V,Hà Nội,2025,9000,Nhập khẩu,SUV,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,5,Xám,Đen
+7067662,899000000,Mini,Cooper,S 5Dr,TP HCM,2019,73000,Nhập khẩu,Hatchback,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6865505,775000000,Mercedes Benz,GLC,250 4Matic,TP HCM,2017,64000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+7061229,865000000,Toyota,Innova,Cross HEV 2.0 CVT,Hà Nội,2024,26000,Nhập khẩu,Crossover,Số tự động,hybrid,2,FWD - Dẫn động cầu trước,7,5,Trắng,Nhiều màu
+6919702,330000000,Toyota,Fortuner,2.5G,TP HCM,2010,190000,Lắp ráp trong nước,SUV,Số tay,diesel,2.5,RFD - Dẫn động cầu sau,7,5,Xám,Kem
+7038010,910000000,Ford,Transit,Premium+,Tây Ninh,2025,27000,Lắp ráp trong nước,Van/Minivan,Số tay,diesel,2.3,RFD - Dẫn động cầu sau,18,4,Trắng,Xám
+7065415,495000000,Hyundai,Creta,Tiêu chuẩn 1.5 AT,Nam Định,2023,60000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7009612,188000000,Hyundai,i10,Grand 1.2 MT Base,TP HCM,2020,86000,Lắp ráp trong nước,Sedan,Số tay,xăng,1.2,FWD - Dẫn động cầu trước,5,4,Trắng,Nhiều màu
+6928728,980000000,Lexus,GX,460,Hà Nội,2010,188000,Nhập khẩu,SUV,Số tự động,xăng,4.6,AWD - 4 bánh toàn thời gian,7,5,Đen,Cam
+7009218,915000000,Toyota,Innova,Cross HEV 2.0 CVT,TP HCM,2026,24000,Nhập khẩu,Crossover,Số tự động,hybrid,2,FWD - Dẫn động cầu trước,7,5,Trắng,Nhiều màu
+7026426,3230000000,Toyota,Prado,LC250 2.4L,Gia Lai,2025,39000,Nhập khẩu,SUV,Số tự động,xăng,2.4,4WD - Dẫn động 4 bánh,7,5,Đen,Đen
+6863380,1068000000,Hyundai,SantaFe,Cao cấp 2.2L HTRAC,Hà Nội,2022,100000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.2,AWD - 4 bánh toàn thời gian,7,5,Đen,Nâu
+7075202,410000000,Hyundai,i10,1.2 AT,Hà Tĩnh,2026,2800,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7053487,3350000000,Lexus,RX,350h Premium,Hà Nội,2025,38000,Nhập khẩu,SUV,Số tự động,hybrid,2.5,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+7045314,1155000000,Lexus,RX,350 AWD,Hà Nội,2013,83000,Nhập khẩu,SUV,Số tự động,xăng,3.5,AWD - 4 bánh toàn thời gian,5,5,Đỏ,Đen
+7074507,245000000,MG,5,1.5 MT,Hà Nội,2024,30000,Nhập khẩu,Sedan,Số tay,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Bạc,Đen
+6971137,325000000,Mazda,2,1.5 AT,Bình Phước,2022,48000,Nhập khẩu,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Xám,Đen
+7043713,2399000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2025,39,Lắp ráp trong nước,SUV,Số tự động,hybrid,2,AWD - 4 bánh toàn thời gian,5,5,Đen,Nhiều màu
+6987910,560000000,Mitsubishi,Xpander,Premium 1.5 AT,TP HCM,2025,2000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đen,Đen
+7015102,368000000,Toyota,Innova,2.0E,Hà Nội,2018,120000,Lắp ráp trong nước,Crossover,Số tay,xăng,2,RFD - Dẫn động cầu sau,8,5,Bạc,Cam
+7071238,1499000000,Porsche,Cayenne,3.6 V6,TP HCM,2015,50000,Nhập khẩu,SUV,Số tự động,xăng,3.6,AWD - 4 bánh toàn thời gian,5,5,Đen,Nâu
+7062311,765000000,Hyundai,Custin,Cao Cấp 2.0T,Hà Nội,2023,28000,Lắp ráp trong nước,Van/Minivan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+6987343,345000000,Ford,EcoSport,Titanium 1.5L AT,Hà Nội,2019,76000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7044466,768000000,VinFast,VF7,Plus AWD,Hà Nội,2026,8888,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+7063779,3199000000,Mercedes Benz,S class,S450,TP HCM,2022,18000,Nhập khẩu,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Trắng,Nâu
+7074545,1226000000,Kia,Carnival,Signature 2.2D,Hà Nội,2024,50000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Xám,Nâu
+7029626,1050000000,Honda,CRV,L AWD,Quảng Ninh,2025,60000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,AWD - 4 bánh toàn thời gian,7,5,Xanh,Đen
+7053971,635000000,Hyundai,Tucson,2.0 AT Đặc biệt,Hà Nội,2021,70000,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Kem
+7003425,2299000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2025,7900,Lắp ráp trong nước,SUV,Số tự động,hybrid,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+6920202,310000000,Toyota,Vios,1.5E MT,Đồng Nai,2020,84000,Lắp ráp trong nước,Sedan,Số tay,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7036774,279000000,Mazda,BT50,3.2L 4x4 AT,Hà Nội,2013,180000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,3.2,4WD - Dẫn động 4 bánh,5,4,Ghi,Đen
+7026623,840000000,Ford,Everest,Titanium 2.0L 4x4 AT,Hà Nội,2021,57000,Nhập khẩu,SUV,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,7,5,Trắng,Đen
+7068879,1279000000,Lexus,LX,570,Hà Nội,2008,256000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Xám
+7056920,495000000,Hyundai,Stargazer,X Cao cấp 1.5 AT,Hà Nội,2025,19000,Nhập khẩu,Van/Minivan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Xám,Đen
+7075207,770000000,Toyota,Innova,Cross 2.0V CVT,TP HCM,2025,20000,Nhập khẩu,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,8,5,Trắng,Nâu
+7038377,315000000,Nissan,Navara,EL 2.5 AT 2WD,Hà Nội,2017,130000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.5,RFD - Dẫn động cầu sau,5,4,Xám,Kem
+7023891,610000000,Ford,Ranger,XL 2.0L 4x4 MT,Hà Nội,2025,40000,Lắp ráp trong nước,Bán tải / Pickup,Số tay,diesel,2,4WD - Dẫn động 4 bánh,5,4,Đen,Đen
+6930124,450000000,Toyota,Raize,G 1.0 CVT,Hà Nội,2024,39000,Nhập khẩu,SUV,Số tự động,xăng,1,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+6973026,1650000000,Ford,Explorer,Limited 2.3L EcoBoost,Hà Nội,2023,8000,Nhập khẩu,SUV,Số tự động,xăng,2.3,AWD - 4 bánh toàn thời gian,7,5,Trắng,Đen
+7033005,335000000,Toyota,Innova,2.0G,TP HCM,2014,106000,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,RFD - Dẫn động cầu sau,8,5,Nâu,Nâu
+7033624,1125000000,Toyota,Prado,TXL 2.7L,Hà Nội,2016,15,Nhập khẩu,SUV,Số tự động,xăng,2.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Kem
+7046542,435000000,Mazda,3,1.5L Luxury,Bình Dương,2021,115000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+6843151,279000000,VinFast,Fadil,Nâng cao 1.4 AT,Hà Nội,2022,50000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Xám,Đen
+6999146,548000000,Hyundai,Tucson,2.0 AT,Hà Nội,2020,60000,Lắp ráp trong nước,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Kem
+7061159,1099000000,Mercedes Benz,GLC,200,TP HCM,2022,65000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,5,Đen,Đen
+6986217,535000000,BMW,5 Series,520i,Bà Rịa Vũng Tàu,2016,105000,Nhập khẩu,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Đỏ
+7056716,790000000,Ford,Ranger,Wildtrak 2.0L 4x4 AT,Đà Nẵng,2023,70000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Đen,Đen
+7073629,198000000,Ford,Escape,XLS 2.3L 4x2 AT,Đăk Lăk,2012,150000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.3,FWD - Dẫn động cầu trước,5,5,Cát,Đen
+6934164,1068000000,Audi,TT,2.0 TFSI,TP HCM,2016,25000,Nhập khẩu,Coupe,Số tự động,xăng,2,FWD - Dẫn động cầu trước,4,2,Xanh,Nâu
+7073533,290000000,Audi,A1,1.4 TFSI,Hà Nội,2012,80000,Nhập khẩu,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Cam,Đen
+7008565,539000000,Mitsubishi,Xpander,Premium 1.5 AT,Hải Phòng,2025,40000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+6986877,680000000,Toyota,Fortuner,2.4G 4x2 AT,Hà Nội,2018,16000,Nhập khẩu,SUV,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,7,5,Trắng,Nâu
+7062718,768000000,Toyota,Corolla Cross,1.8V,Bắc Ninh,2025,56556,Nhập khẩu,SUV,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,5,Trắng,Đỏ
+7062869,568000000,Kia,Sedona,Platinum G,TP HCM,2018,52000,Lắp ráp trong nước,Van/Minivan,Số tự động,xăng,3.3,FWD - Dẫn động cầu trước,7,5,Bạc,Vàng
+7061226,439000000,BMW,5 Series,520i,Hà Nội,2013,140000,Nhập khẩu,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+6847788,445000000,Kia,Sportage,GT Line,Hà Nội,2015,97000,Nhập khẩu,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Bạc,Vàng
+7006387,670000000,Toyota,Corolla Cross,1.8V,Đăk Lăk,2023,40800,Nhập khẩu,SUV,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,5,Trắng,Cam
+6990286,1698000000,Volkswagen,Viloran,Luxury,Hà Nội,2024,40000,Nhập khẩu,Van/Minivan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,7,5,Đen,Nâu
+7057133,260000000,Chevrolet,Cruze,LTZ 1.8 AT,TP HCM,2016,19000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,4,Bạc,Đen
+7061259,740000000,Toyota,Corolla Cross,1.8V,Hà Nội,2024,52000,Nhập khẩu,SUV,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6952744,288000000,VinFast,Fadil,Tiêu chuẩn 1.4 AT,Quảng Ninh,2022,68000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Xám,Ghi
+7073406,627000000,Mazda,CX5,Premium 2.0 AT,TP HCM,2022,63000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7056829,339000000,Hyundai,Elantra,1.6 MT,TP HCM,2019,55000,Lắp ráp trong nước,Sedan,Số tay,xăng,1.6,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7014592,9860000000,LandRover,Range Rover,Autobiography LWB 3.0 I6 P360,Hà Nội,2024,24000,Nhập khẩu,SUV,Số tự động,hybrid,3,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+7072015,1390000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2022,70000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đen
+6991063,939000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2019,60000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Kem
+7039712,469000000,Toyota,Camry,2.0E,Hà Nội,2015,130000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Cát,Kem
+7063057,785000000,Mazda,CX5,Premium 2.0 AT,Hải Phòng,2026,2500,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7023602,759000000,Hyundai,SantaFe,Premium 2.4L HTRAC,Bình Dương,2020,75000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.4,AWD - 4 bánh toàn thời gian,7,5,Trắng,Nâu
+7071277,285000000,VinFast,Fadil,Nâng cao 1.4 AT,Hà Nội,2022,47000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Xám,Đen
+6922703,755000000,Mazda,CX5,Premium 2.0 AT,Bình Dương,2025,23000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Xanh,Đen
+6894163,600000000,VinFast,VF8,Plus AWD,Hà Nội,2023,35000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Xám,Đen
+6958586,748000000,Toyota,Corolla Cross,1.8V,Hà Nội,2024,20000,Nhập khẩu,SUV,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,5,Đen,Đỏ
+7034707,3379000000,Porsche,718,Cayman 2.0 AT,TP HCM,2022,10000,Nhập khẩu,Coupe,Số tự động,xăng,2,RFD - Dẫn động cầu sau,2,2,Xám,Đen
+6839214,180000000,Ford,Everest,2.5L 4x2 MT,Hải Dương,2008,18000,Lắp ráp trong nước,SUV,Số tay,diesel,2.5,RFD - Dẫn động cầu sau,7,5,Đen,Kem
+6998823,1530000000,Mercedes Benz,C class,C300 AMG,TP HCM,2022,17500,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7065585,1499000000,Porsche,Cayenne,3.6 V6,TP HCM,2016,50000,Nhập khẩu,SUV,Số tự động,xăng,3.6,AWD - 4 bánh toàn thời gian,5,5,Đen,Nâu
+7069231,815000000,Hyundai,Custin,Cao Cấp 2.0T,TP HCM,2024,10000,Lắp ráp trong nước,Van/Minivan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7034514,265000000,Chevrolet,Colorado,LTZ 2.8L 4x4 MT,Lâm Đồng,2015,180000,Nhập khẩu,Bán tải / Pickup,Số tay,diesel,2.8,4WD - Dẫn động 4 bánh,5,4,Xám,Nhiều màu
+7041979,840000000,Ford,Ranger,Raptor 2.0L 4x4 AT,Đồng Nai,2021,106000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Trắng,Đen
+7066179,5350000000,Lexus,LX,570,Hà Nội,2019,70000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Đen,Đỏ
+6762350,1315000000,Ford,Everest,Titanium Plus 2.0L 4x4 AT,TP HCM,2024,51000,Nhập khẩu,SUV,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,7,5,Trắng,Xám
+7053265,335000000,Kia,Sorento,GATH,Hà Nội,2015,140000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.4,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7064614,685000000,Toyota,Fortuner,2.7V 4x2 AT,Hà Nội,2019,140000,Nhập khẩu,SUV,Số tự động,xăng,2.7,RFD - Dẫn động cầu sau,7,5,Trắng,Nâu
+7063097,1290000000,Mercedes Benz,GLB,35 4Matic,TP HCM,2022,40000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,7,5,Đen,Màu khác
+7049876,470000000,Mazda,CX5,2.0 AT,Hà Nội,2018,80000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Nâu,Đen
+7023529,410000000,Kia,Sonet,Luxury 1.5 AT,Hà Nội,2021,70000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Cam,Đen
+7075196,1360000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2022,53000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đỏ,Đen
+7052081,305000000,Toyota,Camry,2.4G,Hà Nội,2010,100000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2.4,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7032574,199000000,VinFast,VF3,Plus,Hà Nội,2024,13000,Lắp ráp trong nước,Hatchback,Số tự động,điện,,RFD - Dẫn động cầu sau,4,3,Hồng,Đen
+6923550,285000000,VinFast,Fadil,1.4 AT Plus,TP HCM,2021,69000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Xanh,Đen
+6999640,1598000000,Audi,Q5,Sline 45 TFSI Quattro,TP HCM,2022,43000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đen,Đen
+6986332,225000000,Ford,Focus,Titanium 2.0 AT,TP HCM,2014,68000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Bạc,Kem
+6934409,2388000000,BMW,7 Series,730Li M Sport,TP HCM,2021,25000,Nhập khẩu,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Xanh,Nâu
+7062182,555000000,Kia,Sedona,3.3 GAT Premium,Thái Bình,2020,80000,Lắp ráp trong nước,Van/Minivan,Số tự động,xăng,3.3,FWD - Dẫn động cầu trước,7,5,Trắng,Kem
+7055412,1138000000,BMW,3 Series,320i M Sport,TP HCM,2022,49000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đen
+7061223,555000000,VinFast,VF6,Plus,Hà Nội,2025,50000,Lắp ráp trong nước,SUV,Số tự động,điện,,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7075176,450000000,Toyota,Rush,1.5S AT,Hà Nội,2021,80000,Nhập khẩu,SUV,Số tự động,xăng,1.5,RFD - Dẫn động cầu sau,7,5,Đen,Đen
+7026349,219000000,Ford,EcoSport,Titanium 1.5L AT,Hà Nội,2016,110000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Xanh,Ghi
+7068760,899000000,Mini,Cooper,S 5Dr,TP HCM,2019,70000,Nhập khẩu,Hatchback,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6978503,285000000,Ford,Transit,Van,TP HCM,2017,127000,Lắp ráp trong nước,Van/Minivan,Số tay,diesel,2.4,RFD - Dẫn động cầu sau,6,4,Bạc,Nhiều màu
+7071373,675000000,Ford,Territory,Trend 1.5 AT,TP HCM,2025,21000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7008444,789000000,VinFast,VF9,Eco,Hà Nội,2024,109000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,7,5,Trắng,Ghi
+6958543,1160000000,Ford,Everest,Wildtrak 2.0L 4x4 AT,Hưng Yên,2023,48000,Nhập khẩu,SUV,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,7,5,Trắng,Đen
+7047711,328000000,Nissan,Patrol,4.5 MT,Hà Nội,2004,158000,Nhập khẩu,SUV,Số tay,xăng,4.5,4WD - Dẫn động 4 bánh,7,5,Trắng,Nhiều màu
+6915936,345000000,Ford,EcoSport,Titanium 1.0 EcoBoost,Bà Rịa Vũng Tàu,2018,68000,Lắp ráp trong nước,SUV,Số tự động,xăng,1,FWD - Dẫn động cầu trước,5,5,Cam,Đen
+7002757,1150000000,Honda,CRV,e:HEV RS,Đà Nẵng,2024,28000,Nhập khẩu,SUV,Số tự động,hybrid,2,FWD - Dẫn động cầu trước,5,5,Đen,Đen
+7044531,420000000,Toyota,Camry,2.5G,Hà Nội,2014,90000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7065529,1226000000,Kia,Carnival,Signature 2.2D,Hà Nội,2024,42000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Xám,Nâu
+7049487,410000000,Hyundai,Accent,1.5 AT,Hà Nội,2024,29000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7039495,899000000,Hyundai,SantaFe,Cao cấp 2.2L HTRAC,Hà Nội,2021,60000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.2,AWD - 4 bánh toàn thời gian,7,5,Đen,Nâu
+6965826,249000000,Audi,A4,2.0T Quattro,Hà Nội,2010,150000,Nhập khẩu,Sedan,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,4,Trắng,Đen
+7075172,610000000,Ford,Ranger,XLS 2.0L 4x2 AT,Quảng Ninh,2025,20000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+7072995,655000000,Ford,Tourneo,Titanium 2.0 AT,TP HCM,2021,90500,Lắp ráp trong nước,Van/Minivan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,7,5,Xám,Đen
+7042346,1050000000,Toyota,Camry,2.5HV,Hà Nội,2021,56000,Nhập khẩu,Sedan,Số tự động,hybrid,2.5,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7061422,1095000000,Toyota,Fortuner,Legender 2.7L 4x2 AT,TP HCM,2024,10000,Nhập khẩu,SUV,Số tự động,xăng,2.7,RFD - Dẫn động cầu sau,7,5,Trắng,Nhiều màu
+7068626,252000000,Ford,Mondeo,2.3 AT,TP HCM,2011,69000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2.3,FWD - Dẫn động cầu trước,5,4,Đen,Kem
+7030370,2355000000,Porsche,Macan,S,Hà Nội,2020,48000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Trắng,Kem
+7003470,769000000,VinFast,VF8,Plus AWD,Hà Nội,2024,50000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đen
+7074991,1075000000,Ford,Ranger,Raptor 2.0L 4x4 AT,TP HCM,2024,46000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Xám,Đen
+6998462,2199000000,Mercedes Benz,GLC,300 4Matic,TP HCM,2024,15000,Lắp ráp trong nước,SUV,Số tự động,hybrid,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+7053167,980000000,Ford,Ranger,Raptor 2.0L 4x4 AT,Đăk Lăk,2023,81000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Xám,Đen
+6999545,765000000,Mazda,CX5,Premium 2.0 AT,Hà Nội,2024,20000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7073818,2888000000,Mercedes Benz,S class,S450 4Matic,TP HCM,2022,66800,Nhập khẩu,Sedan,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,4,Đen,Đen
+7069278,366000000,Kia,Soluto,1.4 AT Luxury,Bình Dương,2024,6000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,4,Trắng,Ghi
+7051094,1099000000,VinFast,VF9,Plus 6S,Hà Nội,2025,41000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,6,5,Xám,Ghi
+7073815,1011000000,Mercedes Benz,GL,500 4Matic,TP HCM,2015,80500,Nhập khẩu,SUV,Số tự động,xăng,4.7,AWD - 4 bánh toàn thời gian,7,5,Nâu,Đen
+6970840,499000000,VinFast,Lux SA 2.0,Base 2.0 AT,Hà Nội,2020,84000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,RFD - Dẫn động cầu sau,7,5,Đỏ,Đen
+7062810,1188000000,VinFast,VF9,Plus 6S,Hà Nội,2026,15000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,6,5,Đen,Nâu
+7066466,1066000000,VinFast,VF9,Plus 7S,Hà Nội,2024,33000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,7,5,Xám,Nâu
+7007085,540000000,Mitsubishi,Xpander,Cross 1.5 AT,An Giang,2024,65339,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Xám,Đen
+7011194,515000000,Toyota,Veloz,Cross 1.5 CVT,Gia Lai,2024,49000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Bạc,Đen
+7069446,1250000000,Porsche,Macan,2,Hà Nội,2017,100000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đỏ,Đen
+7043358,410000000,Mitsubishi,Xpander,1.5 AT,Bình Dương,2020,27000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Nâu,Đen
+7060852,5000000000,Lexus,LX,570,TP HCM,2018,59000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Trắng,Kem
+6939334,270000000,Ford,Focus,S 2.0 AT,Lâm Đồng,2015,95000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Đỏ,Xám
+7063789,3290000000,Audi,Q8,55 TFSI S-Line Quattro,Hà Nội,2024,8866,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Đen,Nâu
+7046949,599000000,Toyota,Yaris Cross,1.5 D-CVT,Hà Nội,2025,14000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7035697,595000000,Ford,Ranger,XLS 2.0L 4x4 AT,Hà Nội,2022,67000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Trắng,Đen
+6991993,555000000,VinFast,Lux A 2.0,Tiêu chuẩn,Hà Nội,2022,27000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Đen
+6904312,1050000000,VinFast,President,6.2 V8,Hà Nội,2021,10000,Lắp ráp trong nước,SUV,Số tự động,xăng,6.2,AWD - 4 bánh toàn thời gian,7,5,Cam,Nâu
+7065663,505000000,VinFast,VF8,Eco AWD,Hà Nội,2022,58000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Cam,Ghi
+7050453,399000000,VinFast,VF e34,AT,Hà Nội,2022,68000,Lắp ráp trong nước,Crossover,Số tự động,điện,,FWD - Dẫn động cầu trước,5,5,Trắng,Kem
+7075181,668000000,Honda,CRV,G,Hà Nội,2020,100000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7072794,2595000000,Porsche,Macan,2,TP HCM,2022,45200,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Xám,Đỏ
+7010386,839000000,Mercedes Benz,S class,S400L,TP HCM,2014,105000,Lắp ráp trong nước,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Đen,Kem
+7063790,599000000,VinFast,Limo Green,AT,Long An,2026,4000,Lắp ráp trong nước,SUV,Số tự động,điện,,FWD - Dẫn động cầu trước,7,5,Bạc,Đen
+7075185,699000000,VinFast,VF7,Plus,Hà Nội,2026,20000,Lắp ráp trong nước,SUV,Số tự động,điện,,FWD - Dẫn động cầu trước,5,5,Đen,Nâu
+7048046,2150000000,Lexus,ES,250,Hà Nội,2023,23000,Nhập khẩu,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Trắng,Nâu
+7075178,699000000,Honda,CRV,G,Hà Nội,2020,63000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đỏ,Đen
+7074538,1299000000,Kia,Carnival,Signature 2.2D,Hà Nội,2025,30000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Trắng,Nâu
+7073710,2000000000,Mercedes Benz,S class,S400 Maybach,TP HCM,2017,70800,Nhập khẩu,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,4,4,Trắng,Nâu
+7013728,1290000000,Audi,Q7,2.0 TFSI Quattro,Hà Nội,2018,111000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,7,5,Trắng,Đen
+6978154,1229000000,Kia,Carnival,Signature 2.2D,Hà Nội,2024,39000,Lắp ráp trong nước,Van/Minivan,Số tự động,diesel,2.2,FWD - Dẫn động cầu trước,7,5,Xám,Nâu
+7052856,330000000,Hyundai,i10,1.2 AT,Hà Nội,2022,62000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.2,FWD - Dẫn động cầu trước,5,5,Xanh,Đen
+7044429,1590000000,Mercedes Benz,C class,C300 AMG,Đăk Lăk,2023,3700,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Xám,Nâu
+6807382,400000000,Toyota,Camry,2.0E,TP HCM,2014,93000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Cát,Kem
+6819849,3299000000,Mercedes Benz,S class,S450 4Matic Luxury,Hà Nội,2022,30000,Nhập khẩu,Sedan,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,4,Đen,Đen
+7010586,285000000,Kia,Sportage,2.0 AT,Hà Nội,2010,100000,Nhập khẩu,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Bạc,Đen
+7032627,839000000,Mercedes Benz,E class,E250,Hà Nội,2018,80000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Nâu
+7040072,775000000,Toyota,Camry,2.5Q,Hà Nội,2019,70000,Nhập khẩu,Sedan,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7075184,570000000,Hyundai,Creta,Đặc biệt 1.5 AT,Hà Nội,2025,20000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6975384,779000000,Hyundai,SantaFe,Tiêu chuẩn 2.5L,Hà Nội,2021,50000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,7,5,Trắng,Nâu
+7064575,695000000,Hyundai,SantaFe,2.4L HTRAC,Hà Nội,2020,86000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.4,AWD - 4 bánh toàn thời gian,7,5,Trắng,Đen
+7071482,1151000000,Mercedes Benz,GLE Class,GLE 400 4Matic Coupe,TP HCM,2017,96000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,4,Nâu,Nâu
+7028028,385000000,Toyota,Fortuner,2.5G,Hà Nội,2014,130000,Lắp ráp trong nước,SUV,Số tay,diesel,2.5,RFD - Dẫn động cầu sau,7,5,Bạc,Kem
+7019734,355000000,Toyota,Innova,2.0E,TP HCM,2016,76000,Lắp ráp trong nước,Crossover,Số tay,xăng,2,RFD - Dẫn động cầu sau,8,5,Đồng,Nâu
+7069281,805000000,Ford,Ranger,Raptor 2.0L 4x4 AT,Đà Nẵng,2021,72000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Xanh,Đen
+7065591,1670000000,Lexus,LX,570,TP HCM,2008,121000,Nhập khẩu,SUV,Số tự động,xăng,5.7,AWD - 4 bánh toàn thời gian,7,5,Xám,Nâu
+6863677,2360000000,BMW,5 Series,520i Premium,Hà Nội,2025,5600,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+6890835,839000000,Hyundai,SantaFe,Premium 2.4L HTRAC,Hà Nội,2020,29000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.4,AWD - 4 bánh toàn thời gian,7,5,Trắng,Nâu
+6830654,1890000000,LandRover,Range Rover,Vogue 3.0,Hà Nội,2014,50000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Đen,Kem
+7026130,695000000,Ford,Ranger,XLS 2.0L 4x4 AT,Bình Phước,2025,29000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Xám,Đen
+6978541,228000000,Ford,Focus,1.8 AT,Hà Nội,2010,15000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,5,Xám,Xám
+7053853,455000000,Mitsubishi,Triton,4x2 AT Mivec Premium,Hà Nội,2019,135000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,5,4,Bạc,Đen
+7001155,285000000,Chevrolet,Captiva,Revv LTZ 2.4 AT,Hà Nội,2016,110000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.4,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7029849,2179000000,BMW,4 Series,430i Convertible M Sport,Hà Nội,2021,10000,Nhập khẩu,Convertible/Cabriolet,Số tự động,xăng,2,RFD - Dẫn động cầu sau,4,2,Trắng,Nâu
+6880372,3360000000,Toyota,Prado,LC250 2.4L,Hà Nội,2025,30000,Nhập khẩu,SUV,Số tự động,xăng,2.4,4WD - Dẫn động 4 bánh,7,5,Đen,Nâu
+7062216,780000000,Toyota,Camry,2.0G,TP HCM,2021,32297,Nhập khẩu,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Trắng,Đen
+7062738,389000000,Toyota,Sienna,LE 3.5,Hà Nội,2009,176000,Nhập khẩu,Van/Minivan,Số tự động,xăng,3.5,FWD - Dẫn động cầu trước,7,5,Trắng,Xám
+6858574,899000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2018,96000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đen
+7063674,599000000,Mitsubishi,Xforce,Premium,Thái Bình,2025,5000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Xám
+6882724,415000000,BMW,5 Series,535i GT,TP HCM,2011,98600,Nhập khẩu,Sedan,Số tự động,xăng,3,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7036139,1990000000,LandRover,Range Rover,Autobiography 3.0 SCV6,Hà Nội,2014,135000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+6833135,829000000,VinFast,VF8,Plus AWD,Hà Nội,2024,100,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Đỏ,Đỏ
+7033755,485000000,Mitsubishi,Xpander,Premium 1.5 AT,Đà Nẵng,2024,79000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7034801,819000000,Ford,Everest,Titanium 2.0L 4x4 AT,TP HCM,2021,72000,Nhập khẩu,SUV,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,7,5,Đen,Đen
+7027732,650000000,VinFast,VF8,Plus AWD,Hà Nội,2023,70000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,5,5,Trắng,Xanh
+7056593,630000000,Mazda,CX8,Premium,TP HCM,2020,100000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,7,5,Ghi,Nâu
+7021342,955000000,Ford,Ranger,Stormtrak 2.0L 4x4 AT,TP HCM,2025,24000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Trắng,Đen
+7033101,2680000000,Mercedes Benz,S class,S600 Maybach,Hà Nội,2015,90000,Nhập khẩu,Sedan,Số tự động,xăng,6,RFD - Dẫn động cầu sau,4,4,Đen,Kem
+7030745,799000000,Toyota,Camry,2.0G,TP HCM,2020,8000,Nhập khẩu,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Đỏ,Kem
+7048786,930000000,Hyundai,SantaFe,Cao cấp 2.2L HTRAC,Nghệ An,2022,54000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.2,AWD - 4 bánh toàn thời gian,7,5,Đỏ,Nâu
+6962364,370000000,Honda,City,L 1.5 AT,TP HCM,2021,72000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Xám,Ghi
+7075177,489000000,Ford,Ranger,XLS 2.2L 4x2 AT,Hà Nội,2022,80000,Lắp ráp trong nước,Bán tải / Pickup,Số tự động,diesel,2.2,RFD - Dẫn động cầu sau,5,4,Bạc,Đen
+7015721,730000000,Mazda,CX8,Premium AWD,Hà Nội,2020,80000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,AWD - 4 bánh toàn thời gian,7,5,Trắng,Đen
+6972142,3960000000,Lexus,GX,460,Hà Nội,2021,63000,Nhập khẩu,SUV,Số tự động,xăng,4.6,AWD - 4 bánh toàn thời gian,7,5,Đen,Nâu
+7024714,1086000000,Ford,Ranger,Raptor 2.0L 4x4 AT,TP HCM,2024,28000,Nhập khẩu,Bán tải / Pickup,Số tự động,diesel,2,4WD - Dẫn động 4 bánh,5,4,Đỏ,Đen
+7074974,1185000000,Ford,Everest,Titanium 2.0L 4x2 AT,TP HCM,2024,12000,Nhập khẩu,SUV,Số tự động,diesel,2,RFD - Dẫn động cầu sau,7,5,Đen,Đen
+7033022,1245000000,Mercedes Benz,GLC,300 4Matic,Hà Nội,2020,64000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đen,Đen
+7069277,395000000,VinFast,Lux A 2.0,Base 2.0 AT,Bình Dương,2020,100000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7075175,460000000,Hyundai,Kona,Đặc Biệt 2.0 AT,Hà Tĩnh,2021,50000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7062682,975000000,Mazda,CX8,Premium 2.5 AT,Hà Nội,2026,10000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,7,5,Trắng,Nâu
+7018093,755000000,Mercedes Benz,GLC,250 4Matic,Hà Nội,2016,38000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đỏ,Đen
+6834651,485000000,Mitsubishi,Xpander,Premium 1.5 AT,TP HCM,2024,38000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7075169,495000000,Mitsubishi,Xpander,Premium 1.5 AT,Hà Nội,2024,59000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7066244,1680000000,Lexus,RX,350,Hà Nội,2016,90000,Nhập khẩu,SUV,Số tự động,xăng,3.5,AWD - 4 bánh toàn thời gian,5,5,Trắng,Kem
+7064299,799000000,Mazda,CX8,Luxury,TP HCM,2023,32000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.5,FWD - Dẫn động cầu trước,7,5,Đen,Nâu
+6989610,715000000,Mitsubishi,Pajero Sport,2.4D 4x2 AT,Hà Nội,2021,110000,Nhập khẩu,SUV,Số tự động,diesel,2.4,RFD - Dẫn động cầu sau,7,5,Trắng,Đen
+6917014,227000000,VinFast,VF3,Plus,Vĩnh Phúc,2025,34000,Lắp ráp trong nước,Hatchback,Số tự động,điện,,RFD - Dẫn động cầu sau,4,3,Xanh,Nhiều màu
+6918486,970000000,VinFast,VF9,Plus 6S,Phú Thọ,2023,8000,Lắp ráp trong nước,SUV,Số tự động,điện,,AWD - 4 bánh toàn thời gian,6,5,Bạc,Xanh
+7034107,590000000,Toyota,Corolla Cross,1.8V,Hà Nội,2022,55000,Nhập khẩu,SUV,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7033891,1039000000,Mercedes Benz,E class,E200 Sport,Hà Nội,2019,6000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Nâu
+7054970,979000000,Hyundai,SantaFe,Cao cấp 2.2L HTRAC,Hà Nội,2023,56000,Lắp ráp trong nước,SUV,Số tự động,diesel,2.2,AWD - 4 bánh toàn thời gian,7,5,Đỏ,Nâu
+7044423,675000000,Mazda,CX 30,Premium 2.0 AT,Đăk Lăk,2025,8548,Nhập khẩu,Crossover,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6875228,1199000000,Mercedes Benz,C class,C200 Avantgarde,Hà Nội,2023,20000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+6998368,2590000000,BMW,4 Series,430i Convertible M Sport,Hà Nội,2023,12000,Nhập khẩu,Convertible/Cabriolet,Số tự động,xăng,2,RFD - Dẫn động cầu sau,4,2,Xanh,Nâu
+7052246,455000000,Toyota,Fortuner,2.5G,Gia Lai,2015,152000,Lắp ráp trong nước,SUV,Số tay,diesel,2.5,RFD - Dẫn động cầu sau,7,5,Bạc,Đen
+7075163,645000000,Toyota,Fortuner,2.7V 4x2 AT TRD,TP HCM,2019,73000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.7,RFD - Dẫn động cầu sau,7,5,Trắng,Nâu
+6815267,2080000000,Lexus,RX,350,Hà Nội,2018,85000,Nhập khẩu,SUV,Số tự động,xăng,3.5,AWD - 4 bánh toàn thời gian,5,5,Trắng,Đen
+6811724,785000000,Ford,Territory,Titanium X 1.5 AT,Quảng Ninh,2025,10000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+7061343,699000000,Mercedes Benz,GLC,250 4Matic,Hà Nội,2017,110000,Lắp ráp trong nước,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+6875253,1199000000,Mercedes Benz,C class,C200 Avantgarde,Hà Nội,2023,20000,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7072940,668000000,Toyota,Camry,2.0G,TP HCM,2019,50000,Nhập khẩu,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Đỏ,Đen
+6926738,655000000,Audi,A4,2.0 TFSI,Hà Nội,2017,79000,Nhập khẩu,Sedan,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,4,Trắng,Nâu
+7030699,470000000,Mitsubishi,Xpander,Cross 1.5 AT,Hà Nội,2023,50000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Xám,Đen
+7032976,777000000,Peugeot,3008,GT,TP HCM,2023,29000,Lắp ráp trong nước,Crossover,Số tự động,xăng,1.6,FWD - Dẫn động cầu trước,5,5,Trắng,Nâu
+7053966,740000000,Honda,CRV,L,Hà Nội,2020,70000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Trắng,Đen
+7067686,688000000,Mazda,CX5,Deluxe 2.0 AT,Hà Nội,2026,700,Lắp ráp trong nước,SUV,Số tự động,xăng,2,FWD - Dẫn động cầu trước,5,5,Xanh,Đen
+7007933,250000000,VinFast,Fadil,Tiêu chuẩn 1.4 AT,Đà Nẵng,2022,40000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.4,FWD - Dẫn động cầu trước,5,5,Xanh,Đen
+7045463,595000000,Ford,Everest,Titanium 2.2L 4x2 AT,Đà Nẵng,2017,100000,Nhập khẩu,SUV,Số tự động,diesel,2.2,RFD - Dẫn động cầu sau,7,5,Đen,Đen
+7064722,770000000,Toyota,Corolla Cross,1.8V,Đà Nẵng,2025,7000,Nhập khẩu,SUV,Số tự động,xăng,1.8,FWD - Dẫn động cầu trước,5,5,Trắng,Đỏ
+7064641,999000000,BMW,X3,xDrive30i M Sport,Đà Nẵng,2019,80000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Đen,Nâu
+7069472,339000000,Honda,CRV,2.4 AT,Đà Nẵng,2014,135000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.4,FWD - Dẫn động cầu trước,5,5,Xanh,Đen
+7013146,220000000,Mazda,2,S,Đà Nẵng,2013,110000,Lắp ráp trong nước,Hatchback,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Đỏ,Đen
+7053846,669000000,Honda,CRV,L,Hà Nội,2019,70000,Nhập khẩu,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,7,5,Đen,Đen
+6863542,380000000,MG,5,Standard 1.5 AT,Long An,2024,28000,Nhập khẩu,Sedan,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,4,Đỏ,Xám
+7007728,1699000000,Lexus,NX,300,Hà Nội,2020,42000,Nhập khẩu,SUV,Số tự động,xăng,2,AWD - 4 bánh toàn thời gian,5,5,Trắng,Nâu
+6956362,2700000000,Lexus,RX,350 Premium,TP HCM,2023,46000,Nhập khẩu,SUV,Số tự động,xăng,2.4,AWD - 4 bánh toàn thời gian,5,5,Đồng,Nâu
+7072873,450000000,Toyota,Fortuner,TRD Sportivo 4x2 AT,Hà Nội,2015,75000,Lắp ráp trong nước,SUV,Số tự động,xăng,2.7,RFD - Dẫn động cầu sau,7,5,Trắng,Kem
+6835430,3669000000,Mercedes Benz,S class,S450 4Matic Maybach,Hà Nội,2019,59000,Nhập khẩu,Sedan,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,4,4,Nâu,Kem
+7063783,6199000000,Mercedes Benz,GLS,480 4Matic Maybach,Hà Nội,2022,19000,Nhập khẩu,SUV,Số tự động,xăng,3,AWD - 4 bánh toàn thời gian,4,5,Đen,Nâu
+6872574,710000000,Ford,Territory,Titanium X 1.5 AT,Hà Nội,2024,21000,Lắp ráp trong nước,SUV,Số tự động,xăng,1.5,FWD - Dẫn động cầu trước,5,5,Trắng,Đen
+6940304,1299000000,Mercedes Benz,C class,C200 Avantgarde,TP HCM,2025,900,Lắp ráp trong nước,Sedan,Số tự động,xăng,1.5,RFD - Dẫn động cầu sau,5,4,Đen,Nâu
+7073803,565000000,Mercedes Benz,C class,C300 AMG,Hà Nội,2016,80000,Lắp ráp trong nước,Sedan,Số tự động,xăng,2,RFD - Dẫn động cầu sau,5,4,Trắng,Đỏ
