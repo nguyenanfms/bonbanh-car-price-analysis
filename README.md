@@ -9,8 +9,8 @@
 | [`data/bonbanh/`](data/bonbanh/README.md) | Vị trí đặt bộ EDA chính và bản đối chiếu ngày 11/11/2026. |
 | [`notebooks/eda.ipynb`](notebooks/eda.ipynb) | Notebook phân tích khám phá. |
 | [`notebooks/preprocess.ipynb`](notebooks/preprocess.ipynb) | Notebook tiền xử lý dữ liệu. |
-| [`notebooks/00_crawl_bonbanh_all.ipynb`](notebooks/00_crawl_bonbanh_all.ipynb) | Notebook thu thập 1.000 tin xe cũ do nhóm sử dụng cho đợt đầu. |
-| [`notebooks/01_crawl_bonbanh_toan_bo.ipynb`](notebooks/01_crawl_bonbanh_toan_bo.ipynb) | Thu danh sách, đọc chi tiết và xuất CSV raw cho EDA. |
+| [`notebooks/crawl_bonbanh_xuat_raw.ipynb`](notebooks/crawl_bonbanh_xuat_raw.ipynb) | Notebook chính để thu tin xe mới, xe cũ và xuất CSV raw cho EDA. |
+| [`notebooks/luu_tru_crawl_bonbanh_1000_xe_cu.ipynb`](notebooks/luu_tru_crawl_bonbanh_1000_xe_cu.ipynb) | Bản lưu quy trình thu 1.000 tin xe cũ của đợt đầu. |
 | [`src/bonbanh/`](src/bonbanh/) | Mã thu thập, chuẩn hóa, ghép mô tả và xem tiến độ gán nhãn. |
 | [`outputs/`](outputs/) | Kịch bản phân tích và [từ điển dữ liệu](outputs/bonbanh_data_dictionary.md). |
 
@@ -32,7 +32,7 @@
 
 ## Thu một đợt mới
 
-Trong notebook `01_crawl_bonbanh_toan_bo.ipynb`, đặt `RUN_ID` mới và `COLLECT = True`, rồi chạy các cell theo thứ tự. File raw được lưu tại `data/bonbanh/bonbanh_eda_<RUN_ID>.csv` với cùng 27 cột như bộ chính. Để xuất lại từ checkpoint đã có, chọn `COLLECT = False` và `EXPORT_RAW = True`.
+Trong notebook `crawl_bonbanh_xuat_raw.ipynb`, đặt `RUN_ID` mới và `COLLECT = True`, rồi chạy các cell theo thứ tự. File raw được lưu tại `data/bonbanh/bonbanh_eda_<RUN_ID>.csv` với cùng 27 cột như bộ chính. Để xuất lại từ checkpoint đã có, chọn `COLLECT = False` và `EXPORT_RAW = True`.
 
 Phần crawl lưu mô tả và để trống năm nhãn khai báo. Insight bảo dưỡng tại hãng trong EDA chạy khi có đủ tin đã gán nhãn ở cả hai nhóm so sánh.
 
