@@ -2,6 +2,8 @@
 
 Đồ án DS111.R11 thu thập tin rao ô tô trên Bonbanh, phân tích các yếu tố liên quan đến giá và xây dựng mô hình ước lượng giá rao xe cũ. Bộ dữ liệu chính có 27.899 tin từ đợt 07/12/2026. Sau khi lọc xe cũ đang rao có giá hợp lệ, tập modeling có 22.305 tin.
 
+[Xem sơ đồ thu thập dữ liệu](#thu-thập-dữ-liệu)
+
 ## Nguồn dữ liệu
 
 [![Trang danh sách ô tô trên Bonbanh, có bộ lọc xe mới và xe cũ](assets/bonbanh-listings.png)](https://bonbanh.com/oto)
@@ -12,7 +14,7 @@ Trang danh sách cung cấp mã tin, liên kết, giá rao và một số thông
 
 ## Thu thập dữ liệu
 
-![Lưu đồ thu thập tin Bonbanh, từ HTTP GET và đọc HTML tới ghép theo mã tin và xuất CSV 27 cột](assets/bonbanh-collection.png)
+![Lưu đồ thu thập tin Bonbanh, từ HTTP GET và đọc HTML tới ghép theo mã tin và xuất CSV 27 cột](assets/bonbanh-collection-overview.png)
 
 1. **Lấy danh sách.** [`collect_all.py`](src/bonbanh/collect_all.py) gọi HTTP GET bằng `urllib.request`. BeautifulSoup đọc từng `li.car-item` để lấy URL, mã tin, giá rao và tỉnh. Script đối chiếu phân trang và khử trùng mã tin.
 2. **Đọc chi tiết.** [`collect_details.py`](src/bonbanh/collect_details.py) kiểm tra `input#car_id`, lấy giá từ tiêu đề, thông số từ `#sgg` và mô tả từ `.des_txt`.
