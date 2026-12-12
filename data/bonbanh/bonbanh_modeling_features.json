@@ -3,7 +3,6 @@
   "base_features": [
     "vehicle_age",
     "mileage_km",
-    "engine_l",
     "seats",
     "doors",
     "brand",
@@ -35,7 +34,6 @@
   "numeric_features": [
     "vehicle_age",
     "mileage_km",
-    "engine_l",
     "seats",
     "doors",
     "mileage_km_is_missing",
@@ -67,7 +65,6 @@
   "train_medians": {
     "vehicle_age": 6.0,
     "mileage_km": 60000.0,
-    "engine_l": 2.0,
     "seats": 5.0,
     "doors": 5.0
   },

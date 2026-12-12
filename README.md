@@ -23,7 +23,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Select the `.venv` kernel and run [EDA](notebooks/eda.ipynb), [Preprocess](notebooks/preprocess.ipynb), then [Modeling](notebooks/modeling.ipynb). EDA uses the published clean CSV if the raw file is unavailable. To reproduce the model results directly, run Modeling with the included modeling CSV and feature schema.
+Select the `.venv` kernel and run [EDA](notebooks/eda.ipynb), [Preprocess](notebooks/preprocess.ipynb), then [Modeling](notebooks/modeling.ipynb). EDA uses the published clean CSV if the raw file is unavailable. Preprocess prefers a local raw export and can reuse the published split when only the clean CSV is available. To reproduce the model results directly, run Modeling with the included modeling CSV and feature schema.
 
 The clean CSV keeps five features extracted from seller descriptions. Raw descriptions stay local. [Data files](data/bonbanh/README.md) · [Data dictionary](outputs/bonbanh_data_dictionary.md) · [Description labeling](#description-labeling)
 
@@ -31,11 +31,12 @@ The clean CSV keeps five features extracted from seller descriptions. Raw descri
 
 | Model | Validation MAE | Test MAE |
 | --- | ---: | ---: |
-| Random Forest | 67.10 | 77.95 |
-| XGBoost with the Cho Tot study settings | 64.44 | 77.25 |
-| XGBoost tuned on Bonbanh | **56.08** | **71.40** |
+| Grouped median baseline | 115.42 | 110.54 |
+| Random Forest | 84.51 | 91.62 |
+| XGBoost with the Cho Tot study settings | 70.29 | 83.29 |
+| XGBoost tuned on Bonbanh | **64.13** | **72.11** |
 
-MAE is in millions of VND. All three models use the same grouped split, and model selection uses validation MAE. The modeling notebook also reports a Q25–Q75 price interval and SHAP results for CatBoost.
+MAE is in millions of VND. The models and the train-only grouped median baseline use the same grouped split. Bold marks the model selected by validation MAE. The modeling notebook also reports a Q25–Q75 price interval and SHAP results for CatBoost.
 
 ## Description labeling
 
