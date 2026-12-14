@@ -1,15 +1,15 @@
 # Dữ liệu Bonbanh
 
-Đầu ra modeling và các bảng tổng hợp EDA có trong repo. CSV raw của đợt 07/12/2026 được lưu cục bộ và dùng làm đầu vào của notebook.
+CSV raw để tái lập đợt 07/12/2026 có sẵn cùng đầu ra Modeling và các bảng tổng hợp EDA.
 
 | Tệp | Nội dung |
 | --- | --- |
-| `bonbanh_raw.csv` | Bản raw cục bộ gồm 27.899 tin × 27 cột. EDA và Preprocess đọc tệp này. Git bỏ qua tệp vì có mô tả gốc. |
+| `bonbanh_raw.csv` | Bản raw phát hành gồm 27.899 tin × 27 cột. Cột `mo_ta` chứa mã nhóm cho tin có mô tả. Crawl, EDA và Preprocess dùng tệp này. |
 | `bonbanh_modeling.csv` | 22.305 xe cũ đang rao có giá hợp lệ, kèm nhãn train, validation và test. Bộ biến cơ bản loại dung tích. Ba cột `engine_l`, `engine_l_is_missing` và `engine_l_is_electric` dùng trong cấu hình XGBoost bổ sung dung tích được so trên cả validation và test. |
 | `bonbanh_modeling_features.json` | Danh sách biến, kiểu biến, số liệu điền thiếu từ train và seed dùng trong Modeling. |
 | [`eda/`](eda/) | Các bảng tổng hợp lưu từ đợt phân tích trước. Bảng đối chiếu theo khai báo dùng cột “Tin không đề cập” theo quy ước cũ. Xem EDA người bán để lấy tỷ lệ khai báo và tỷ lệ thiếu hiện tại. |
 
-`bonbanh_raw.csv` được đổi tên từ bản xuất `bonbanh_eda.csv` của đợt 07/12. Mô tả có thể chứa thông tin liên hệ. Khi tạo bản sạch, notebook EDA của repo gốc thay nội dung mô tả bằng `description_group_id`. Mã này chỉ ghi nhận các mô tả giống nhau trong cùng bộ dữ liệu để giữ cách chia nhóm của Preprocess. [Từ điển dữ liệu](../../outputs/bonbanh_data_dictionary.md)
+`bonbanh_raw.csv` giữ số dòng, mã tin, nhãn khai báo, trạng thái trích xuất và các cột khác của đợt 07/12. Giá trị giống nhau sau chuẩn hóa mô tả nhận cùng một mã, còn mô tả thiếu vẫn để trống. Cách này giữ nguyên `description_group_id` khi chạy notebook. Dùng bản nội bộ có mô tả gốc nếu cần đọc hoặc gán lại nhãn. [Từ điển dữ liệu](../../outputs/bonbanh_data_dictionary.md)
 
 Khi đọc được trang chi tiết đúng mã tin và URL, CSV raw ưu tiên giá và thông số của trang chi tiết. Số km của xe đã dùng ngoài khoảng 1–1.000.000 km được để trống.
 

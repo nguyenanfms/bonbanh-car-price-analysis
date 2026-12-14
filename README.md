@@ -23,9 +23,9 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Chọn kernel `.venv` và chạy từ gốc repo hoặc thư mục `notebooks/`. Để tái lập đợt 07/12, đặt bản raw của nhóm tại `data/bonbanh/bonbanh_raw.csv`, rồi chạy [Crawl](notebooks/crawl.ipynb) → [Preprocess](notebooks/preprocess.ipynb) → [EDA người bán](notebooks/eda_nguoi_ban.ipynb) → [Modeling](notebooks/modeling.ipynb). Crawl mặc định đọc dữ liệu đã có với cả ba cờ thu thập, xuất raw và gán nhãn đều tắt. Modeling có thể chạy riêng với CSV và schema đã phát hành trong `data/bonbanh/`.
+Chọn kernel `.venv` và chạy từ gốc repo hoặc thư mục `notebooks/`. Bản raw để tái lập đợt 07/12 đã có tại `data/bonbanh/bonbanh_raw.csv`. Chạy [Crawl](notebooks/crawl.ipynb) → [Preprocess](notebooks/preprocess.ipynb) → [EDA người bán](notebooks/eda_nguoi_ban.ipynb) → [Modeling](notebooks/modeling.ipynb). Crawl mặc định đọc dữ liệu đã có với cả ba cờ thu thập, xuất raw và gán nhãn đều tắt. Modeling có thể chạy riêng với CSV và schema đã phát hành trong `data/bonbanh/`.
 
-The modeling dataset keeps five features extracted from seller descriptions. The CSV with original descriptions is Git-ignored and stays local. [Data files](data/bonbanh/README.md) · [Data dictionary](outputs/bonbanh_data_dictionary.md) · [Description labeling](#description-labeling)
+The modeling dataset keeps five features extracted from seller descriptions. Bản raw trên GitHub dùng mã nhóm thay cho nội dung mô tả gốc. Các mã giữ nguyên nhóm tin trùng mô tả để tái lập EDA và cách chia tập. Dùng bản nội bộ có văn bản gốc khi cần trích xuất lại nhãn. [Data files](data/bonbanh/README.md) · [Data dictionary](outputs/bonbanh_data_dictionary.md) · [Description labeling](#description-labeling)
 
 ## Power BI
 
