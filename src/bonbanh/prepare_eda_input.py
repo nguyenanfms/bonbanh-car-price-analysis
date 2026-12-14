@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from claim_columns import CLAIM_COLUMNS, resolve_claim_columns
+from claim_columns import CLAIM_COLUMNS, CLAIM_MISSING_PATTERN, resolve_claim_columns
 
 TRIM_ALIASES = {
     ("Mazda", "CX5"): {
@@ -85,8 +85,8 @@ def prepare_raw_input(data):
     for column, patterns in CLAIM_PATTERNS.items():
         values = cleaned[column].astype("string").str.normalize("NFC").str.casefold().str.strip()
         values = values.str.replace(r"\s+", " ", regex=True)
+        values = values.mask(values.str.fullmatch(CLAIM_MISSING_PATTERN, na=False))
         labels = values.where(values.isna(), "other")
-        labels = labels.mask(values.str.fullmatch(r"không đề cập[.!]?", na=False), "not_mention")
         for label, pattern in patterns.items():
             matches = values.str.contains(pattern, regex=True, na=False)
             labels = labels.mask(labels.eq("other") & matches, label)
@@ -96,3 +96,22 @@ def prepare_raw_input(data):
     codes, _ = pd.factorize(descriptions.mask(descriptions.eq("")))
     cleaned["description_group_id"] = pd.Series(codes, index=cleaned.index, dtype="Int64").mask(codes == -1)
     return cleaned
+
+
+def normalize_vehicle_fields(data):
+    """Apply the shared EDA and modeling rules to vehicle fields in place."""
+    mileage = pd.to_numeric(data["mileage_km"], errors="coerce")
+    data["mileage_km"] = mileage.where(mileage.between(1, 1_000_000))
+
+    data["fuel"] = data["fuel"].astype("string").str.strip().replace({"dầu": "diesel"})
+    for column in ("origin", "transmission", "drivetrain"):
+        values = data[column].astype("string").str.strip().str.casefold()
+        data[column] = values.replace("", pd.NA)
+
+    for column in ("seats", "doors"):
+        values = pd.to_numeric(data[column], errors="coerce")
+        data[column] = values.where(values.gt(0) & values.lt(float("inf")))
+
+    engine = pd.to_numeric(data["engine_l"], errors="coerce")
+    has_engine = data["fuel"].ne("điện").fillna(True)
+    data["engine_l"] = engine.where(engine.gt(0) & engine.lt(float("inf")) & has_engine)

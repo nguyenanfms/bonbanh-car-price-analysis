@@ -16,7 +16,7 @@ from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from claim_columns import resolve_claim_columns
+from claim_columns import raw_claim_value, resolve_claim_columns
 from evaluate_description_api import EDA, OUTPUT, check_key, generate, log, protection, read_keys
 
 
@@ -38,7 +38,9 @@ def read_eda():
         columns = reader.fieldnames
     if not columns or not {'listing_id', 'mo_ta', STATUS}.issubset(columns):
         raise ValueError('CSV thiếu cột cần thiết.')
-    resolve_claim_columns(columns)
+    claim_columns = resolve_claim_columns(columns)
+    if any(row[col] is None for row in rows for col in claim_columns.values()):
+        raise ValueError('CSV có dòng thiếu cột nhãn.')
     if len({row['listing_id'] for row in rows}) != len(rows):
         raise ValueError('Mã tin trong CSV bị trùng.')
     return columns, rows
@@ -63,7 +65,7 @@ def save_eda(checkpoint):
         digest, values = result
         if digest != fingerprint(row['mo_ta']):
             continue
-        row.update({col: values[field] for field, col in claim_columns.items()})
+        row.update({col: raw_claim_value(values[field]) for field, col in claim_columns.items()})
         row[STATUS] = API_DONE
         changed += 1
     if changed:
@@ -288,12 +290,12 @@ def verify():
     counts = Counter(row[STATUS] for row in rows)
     pending = counts[PENDING]
     invalid = sum(
-        (row[STATUS] in ('Đã đọc', API_DONE) and (not row['mo_ta'] or not all(row[col] for col in claim_columns)))
-        or (row[STATUS] == 'Thiếu mô tả' and (row['mo_ta'] or any(row[col] for col in claim_columns)))
+        (row[STATUS] in ('Đã đọc', API_DONE) and not row['mo_ta'])
+        or (row[STATUS] == 'Thiếu mô tả' and (row['mo_ta'] or any(raw_claim_value(row[col]) for col in claim_columns)))
         for row in rows
     )
     unexpected = counts.keys() - {'Đã đọc', API_DONE, PENDING, 'Thiếu mô tả'}
-    log(f'Kiểm tra CSV: {len(rows)} dòng, {pending} chưa đọc, {invalid} dòng sai trạng thái hoặc thiếu nhãn.')
+    log(f'Kiểm tra CSV: {len(rows)} dòng, {pending} chưa đọc, {invalid} dòng có trạng thái không khớp với mô tả hoặc nhãn.')
     return int(bool(pending or invalid or unexpected))
 
 

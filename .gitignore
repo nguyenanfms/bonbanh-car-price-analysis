@@ -21,3 +21,6 @@ __pycache__/
 !/data/bonbanh/eda/
 /data/bonbanh/eda/*
 !/data/bonbanh/eda/*.csv
+
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

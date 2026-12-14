@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-EDA = ROOT / 'data/bonbanh/bonbanh_eda.csv'
+EDA = ROOT / 'data/bonbanh/bonbanh_raw.csv'
 API_LOG = ROOT / 'tmp/bonbanh_api_pilot/progress.log'
 RUN_START = ' | Bắt đầu xử lý '
 CSV_PROGRESS = re.compile(r'^(\d{2}:\d{2}:\d{2}) \| CSV: (\d+) bằng API')

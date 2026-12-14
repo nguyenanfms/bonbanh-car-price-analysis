@@ -1,0 +1,520 @@
+{
+  "name": "GiaRao",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "vi-VN",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "CsvPath",
+        "kind": "m",
+        "expression": "\"D:\\UIT\\DS111\\Final_Project\\powerbi\\tin_rao.csv\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "tables": [
+      {
+        "name": "Xe",
+        "columns": [
+          {
+            "name": "listing_id",
+            "dataType": "string",
+            "sourceColumn": "listing_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gia",
+            "dataType": "double",
+            "sourceColumn": "gia",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "brand",
+            "dataType": "string",
+            "sourceColumn": "brand",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "model",
+            "dataType": "string",
+            "sourceColumn": "model",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dong_xe",
+            "dataType": "string",
+            "sourceColumn": "dong_xe",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "trim",
+            "dataType": "string",
+            "sourceColumn": "trim",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "province",
+            "dataType": "string",
+            "sourceColumn": "province",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mileage_km",
+            "dataType": "int64",
+            "sourceColumn": "mileage_km",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fuel",
+            "dataType": "string",
+            "sourceColumn": "fuel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "description_group_id",
+            "dataType": "int64",
+            "sourceColumn": "description_group_id",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Xe",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvPath), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Types = Table.TransformColumnTypes(Headers, {{\"listing_id\", type text}, {\"gia\", type number}, {\"brand\", type text}, {\"model\", type text}, {\"dong_xe\", type text}, {\"trim\", type text}, {\"year\", Int64.Type}, {\"province\", type text}, {\"mileage_km\", Int64.Type}, {\"fuel\", type text}, {\"description_group_id\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Số tin",
+            "expression": [
+              "COUNTROWS(Xe)"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Trung vị giá",
+            "expression": [
+              "MEDIAN(Xe[gia])"
+            ],
+            "formatString": "#,0.##"
+          },
+          {
+            "name": "Q1 giá",
+            "expression": [
+              "PERCENTILE.INC(Xe[gia], 0.25)"
+            ],
+            "formatString": "#,0.##"
+          },
+          {
+            "name": "Q3 giá",
+            "expression": [
+              "PERCENTILE.INC(Xe[gia], 0.75)"
+            ],
+            "formatString": "#,0.##"
+          },
+          {
+            "name": "Tỷ lệ có số km",
+            "expression": [
+              "DIVIDE(COUNT(Xe[mileage_km]), [Số tin])"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Mã xem",
+            "expression": [
+              "IF(ISFILTERED(TinXem[listing_id]), SELECTEDVALUE(TinXem[listing_id]), \"7060662\")"
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "Giá tin mẫu",
+            "expression": [
+              "VAR IdTin = [Mã xem]",
+              "RETURN LOOKUPVALUE(TinXem[gia], TinXem[listing_id], IdTin)"
+            ],
+            "formatString": "#,0.##"
+          },
+          {
+            "name": "Số tin so sánh",
+            "expression": [
+              "VAR IdTin = [Mã xem]",
+              "VAR Dong = LOOKUPVALUE(TinXem[dong_xe], TinXem[listing_id], IdTin)",
+              "VAR PhienBan = LOOKUPVALUE(TinXem[trim], TinXem[listing_id], IdTin)",
+              "VAR NamSX = LOOKUPVALUE(TinXem[year], TinXem[listing_id], IdTin)",
+              "VAR Tinh = LOOKUPVALUE(TinXem[province], TinXem[listing_id], IdTin)",
+              "VAR KmXe = LOOKUPVALUE(TinXem[mileage_km], TinXem[listing_id], IdTin)",
+              "VAR BienKm = SELECTEDVALUE(CachSo[BienKm], 15000)",
+              "VAR GiuTinh = SELECTEDVALUE(CachSo[GiuTinh], TRUE())",
+              "VAR XetKm = BienKm >= 0 && NOT ISBLANK(KmXe)",
+              "VAR Nhom =",
+              "    FILTER(Xe,",
+              "        Xe[listing_id] <> IdTin && Xe[dong_xe] = Dong && Xe[year] = NamSX",
+              "        && (ISBLANK(PhienBan) || Xe[trim] = PhienBan)",
+              "        && (NOT GiuTinh || ISBLANK(Tinh) || Xe[province] = Tinh)",
+              "        && (NOT XetKm || (NOT ISBLANK(Xe[mileage_km]) && ABS(Xe[mileage_km] - KmXe) <= BienKm))",
+              "    )",
+              "RETURN IF(NOT ISBLANK(IdTin) && NOT ISBLANK(Dong), COALESCE(COUNTROWS(Nhom), 0))"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Q1 nhóm",
+            "expression": [
+              "VAR IdTin = [Mã xem]",
+              "VAR Dong = LOOKUPVALUE(TinXem[dong_xe], TinXem[listing_id], IdTin)",
+              "VAR PhienBan = LOOKUPVALUE(TinXem[trim], TinXem[listing_id], IdTin)",
+              "VAR NamSX = LOOKUPVALUE(TinXem[year], TinXem[listing_id], IdTin)",
+              "VAR Tinh = LOOKUPVALUE(TinXem[province], TinXem[listing_id], IdTin)",
+              "VAR KmXe = LOOKUPVALUE(TinXem[mileage_km], TinXem[listing_id], IdTin)",
+              "VAR BienKm = SELECTEDVALUE(CachSo[BienKm], 15000)",
+              "VAR GiuTinh = SELECTEDVALUE(CachSo[GiuTinh], TRUE())",
+              "VAR XetKm = BienKm >= 0 && NOT ISBLANK(KmXe)",
+              "VAR Nhom =",
+              "    FILTER(Xe,",
+              "        Xe[listing_id] <> IdTin && Xe[dong_xe] = Dong && Xe[year] = NamSX",
+              "        && (ISBLANK(PhienBan) || Xe[trim] = PhienBan)",
+              "        && (NOT GiuTinh || ISBLANK(Tinh) || Xe[province] = Tinh)",
+              "        && (NOT XetKm || (NOT ISBLANK(Xe[mileage_km]) && ABS(Xe[mileage_km] - KmXe) <= BienKm))",
+              "    )",
+              "RETURN IF(NOT ISBLANK(IdTin) && NOT ISBLANK(Dong), IF([Nhóm mô tả] >= 10, PERCENTILEX.INC(Nhom, Xe[gia], 0.25)))"
+            ],
+            "formatString": "#,0.##"
+          },
+          {
+            "name": "Trung vị nhóm",
+            "expression": [
+              "VAR IdTin = [Mã xem]",
+              "VAR Dong = LOOKUPVALUE(TinXem[dong_xe], TinXem[listing_id], IdTin)",
+              "VAR PhienBan = LOOKUPVALUE(TinXem[trim], TinXem[listing_id], IdTin)",
+              "VAR NamSX = LOOKUPVALUE(TinXem[year], TinXem[listing_id], IdTin)",
+              "VAR Tinh = LOOKUPVALUE(TinXem[province], TinXem[listing_id], IdTin)",
+              "VAR KmXe = LOOKUPVALUE(TinXem[mileage_km], TinXem[listing_id], IdTin)",
+              "VAR BienKm = SELECTEDVALUE(CachSo[BienKm], 15000)",
+              "VAR GiuTinh = SELECTEDVALUE(CachSo[GiuTinh], TRUE())",
+              "VAR XetKm = BienKm >= 0 && NOT ISBLANK(KmXe)",
+              "VAR Nhom =",
+              "    FILTER(Xe,",
+              "        Xe[listing_id] <> IdTin && Xe[dong_xe] = Dong && Xe[year] = NamSX",
+              "        && (ISBLANK(PhienBan) || Xe[trim] = PhienBan)",
+              "        && (NOT GiuTinh || ISBLANK(Tinh) || Xe[province] = Tinh)",
+              "        && (NOT XetKm || (NOT ISBLANK(Xe[mileage_km]) && ABS(Xe[mileage_km] - KmXe) <= BienKm))",
+              "    )",
+              "RETURN IF(NOT ISBLANK(IdTin) && NOT ISBLANK(Dong), IF([Nhóm mô tả] >= 10, MEDIANX(Nhom, Xe[gia])))"
+            ],
+            "formatString": "#,0.##"
+          },
+          {
+            "name": "Q3 nhóm",
+            "expression": [
+              "VAR IdTin = [Mã xem]",
+              "VAR Dong = LOOKUPVALUE(TinXem[dong_xe], TinXem[listing_id], IdTin)",
+              "VAR PhienBan = LOOKUPVALUE(TinXem[trim], TinXem[listing_id], IdTin)",
+              "VAR NamSX = LOOKUPVALUE(TinXem[year], TinXem[listing_id], IdTin)",
+              "VAR Tinh = LOOKUPVALUE(TinXem[province], TinXem[listing_id], IdTin)",
+              "VAR KmXe = LOOKUPVALUE(TinXem[mileage_km], TinXem[listing_id], IdTin)",
+              "VAR BienKm = SELECTEDVALUE(CachSo[BienKm], 15000)",
+              "VAR GiuTinh = SELECTEDVALUE(CachSo[GiuTinh], TRUE())",
+              "VAR XetKm = BienKm >= 0 && NOT ISBLANK(KmXe)",
+              "VAR Nhom =",
+              "    FILTER(Xe,",
+              "        Xe[listing_id] <> IdTin && Xe[dong_xe] = Dong && Xe[year] = NamSX",
+              "        && (ISBLANK(PhienBan) || Xe[trim] = PhienBan)",
+              "        && (NOT GiuTinh || ISBLANK(Tinh) || Xe[province] = Tinh)",
+              "        && (NOT XetKm || (NOT ISBLANK(Xe[mileage_km]) && ABS(Xe[mileage_km] - KmXe) <= BienKm))",
+              "    )",
+              "RETURN IF(NOT ISBLANK(IdTin) && NOT ISBLANK(Dong), IF([Nhóm mô tả] >= 10, PERCENTILEX.INC(Nhom, Xe[gia], 0.75)))"
+            ],
+            "formatString": "#,0.##"
+          },
+          {
+            "name": "Chênh so với nhóm",
+            "expression": [
+              "IF(NOT ISBLANK([Trung vị nhóm]), [Giá dự định] - [Trung vị nhóm])"
+            ],
+            "formatString": "+#,0.##;-#,0.##;0"
+          },
+          {
+            "name": "Đọc kết quả",
+            "expression": [
+              "VAR N = [Nhóm mô tả]",
+              "VAR Gia = [Giá dự định]",
+              "RETURN SWITCH(TRUE(),",
+              "    ISBLANK(N), \"Chọn một tin có hãng và dòng\",",
+              "    N < 10, \"Dưới 10 nhóm mô tả đã biết · mở rộng đối chiếu\",",
+              "    Gia < [Q1 nhóm], \"Dưới Q1 · xem lại vì sao đặt thấp\",",
+              "    Gia > [Q3 nhóm], \"Trên Q3 · giải thích phần giá cao hoặc điều chỉnh\",",
+              "    \"Trong Q1–Q3 · dùng trung vị làm mốc đặt giá\"",
+              ")"
+            ]
+          },
+          {
+            "name": "Xe đang định giá",
+            "expression": [
+              "VAR IdTin = [Mã xem]",
+              "RETURN IF(ISBLANK(IdTin), \"Chọn một mã tin làm mẫu\", LOOKUPVALUE(TinXem[dong_xe], TinXem[listing_id], IdTin) & \"  ·  \" & LOOKUPVALUE(TinXem[trim], TinXem[listing_id], IdTin) & \"  ·  \" & LOOKUPVALUE(TinXem[year], TinXem[listing_id], IdTin) & \"  ·  \" & LOOKUPVALUE(TinXem[province], TinXem[listing_id], IdTin) & \"  ·  \" & IF(ISBLANK(LOOKUPVALUE(TinXem[mileage_km], TinXem[listing_id], IdTin)), \"chưa có km\", FORMAT(LOOKUPVALUE(TinXem[mileage_km], TinXem[listing_id], IdTin), \"#,0\") & \" km\") & \"  ·  #\" & IdTin)"
+            ]
+          },
+          {
+            "name": "Giá dự định",
+            "expression": [
+              "SELECTEDVALUE(GiaNhap[MucGia], [Giá tin mẫu])"
+            ],
+            "formatString": "#,0.##"
+          },
+          {
+            "name": "Phạm vi đối chiếu",
+            "expression": [
+              "VAR IdTin = [Mã xem]",
+              "VAR Dong = LOOKUPVALUE(TinXem[dong_xe], TinXem[listing_id], IdTin)",
+              "VAR PhienBan = LOOKUPVALUE(TinXem[trim], TinXem[listing_id], IdTin)",
+              "VAR NamSX = LOOKUPVALUE(TinXem[year], TinXem[listing_id], IdTin)",
+              "VAR Tinh = LOOKUPVALUE(TinXem[province], TinXem[listing_id], IdTin)",
+              "VAR KmXe = LOOKUPVALUE(TinXem[mileage_km], TinXem[listing_id], IdTin)",
+              "VAR BienKm = SELECTEDVALUE(CachSo[BienKm], 15000)",
+              "VAR GiuTinh = SELECTEDVALUE(CachSo[GiuTinh], TRUE())",
+              "VAR XetKm = BienKm >= 0 && NOT ISBLANK(KmXe)",
+              "",
+              "RETURN IF(ISBLANK(IdTin) || ISBLANK(Dong), \"Cần mã tin có hãng và dòng xe\",",
+              "    \"Đang dùng dòng và đời\"",
+              "    & IF(ISBLANK(PhienBan), \" · bỏ bản (thiếu)\", \" · cùng bản\")",
+              "    & IF(NOT GiuTinh, \" · bỏ tỉnh (đã chọn)\", IF(ISBLANK(Tinh), \" · bỏ tỉnh (thiếu)\", \" · cùng tỉnh\"))",
+              "    & IF(BienKm < 0, \" · bỏ km (đã chọn)\", IF(XetKm, \" · ±\" & FORMAT(BienKm, \"#,0\") & \" km\", \" · bỏ km (thiếu)\"))",
+              ")"
+            ]
+          },
+          {
+            "name": "Tin có km",
+            "expression": [
+              "VAR IdTin = [Mã xem]",
+              "VAR Dong = LOOKUPVALUE(TinXem[dong_xe], TinXem[listing_id], IdTin)",
+              "VAR PhienBan = LOOKUPVALUE(TinXem[trim], TinXem[listing_id], IdTin)",
+              "VAR NamSX = LOOKUPVALUE(TinXem[year], TinXem[listing_id], IdTin)",
+              "VAR Tinh = LOOKUPVALUE(TinXem[province], TinXem[listing_id], IdTin)",
+              "VAR KmXe = LOOKUPVALUE(TinXem[mileage_km], TinXem[listing_id], IdTin)",
+              "VAR BienKm = SELECTEDVALUE(CachSo[BienKm], 15000)",
+              "VAR GiuTinh = SELECTEDVALUE(CachSo[GiuTinh], TRUE())",
+              "VAR XetKm = BienKm >= 0 && NOT ISBLANK(KmXe)",
+              "VAR Nhom =",
+              "    FILTER(Xe,",
+              "        Xe[listing_id] <> IdTin && Xe[dong_xe] = Dong && Xe[year] = NamSX",
+              "        && (ISBLANK(PhienBan) || Xe[trim] = PhienBan)",
+              "        && (NOT GiuTinh || ISBLANK(Tinh) || Xe[province] = Tinh)",
+              "        && (NOT XetKm || (NOT ISBLANK(Xe[mileage_km]) && ABS(Xe[mileage_km] - KmXe) <= BienKm))",
+              "    )",
+              "RETURN IF(NOT ISBLANK(IdTin) && NOT ISBLANK(Dong), COALESCE(COUNTROWS(FILTER(Nhom, NOT ISBLANK(Xe[mileage_km]))), 0))"
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Nhóm mô tả",
+            "expression": [
+              "VAR IdTin = [Mã xem]",
+              "VAR Dong = LOOKUPVALUE(TinXem[dong_xe], TinXem[listing_id], IdTin)",
+              "VAR PhienBan = LOOKUPVALUE(TinXem[trim], TinXem[listing_id], IdTin)",
+              "VAR NamSX = LOOKUPVALUE(TinXem[year], TinXem[listing_id], IdTin)",
+              "VAR Tinh = LOOKUPVALUE(TinXem[province], TinXem[listing_id], IdTin)",
+              "VAR KmXe = LOOKUPVALUE(TinXem[mileage_km], TinXem[listing_id], IdTin)",
+              "VAR BienKm = SELECTEDVALUE(CachSo[BienKm], 15000)",
+              "VAR GiuTinh = SELECTEDVALUE(CachSo[GiuTinh], TRUE())",
+              "VAR XetKm = BienKm >= 0 && NOT ISBLANK(KmXe)",
+              "VAR Nhom =",
+              "    FILTER(Xe,",
+              "        Xe[listing_id] <> IdTin && Xe[dong_xe] = Dong && Xe[year] = NamSX",
+              "        && (ISBLANK(PhienBan) || Xe[trim] = PhienBan)",
+              "        && (NOT GiuTinh || ISBLANK(Tinh) || Xe[province] = Tinh)",
+              "        && (NOT XetKm || (NOT ISBLANK(Xe[mileage_km]) && ABS(Xe[mileage_km] - KmXe) <= BienKm))",
+              "    )",
+              "RETURN IF(NOT ISBLANK(IdTin) && NOT ISBLANK(Dong), COALESCE(COUNTROWS(SUMMARIZE(FILTER(Nhom, NOT ISBLANK(Xe[description_group_id])), Xe[description_group_id])), 0))"
+            ],
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "TinXem",
+        "columns": [
+          {
+            "name": "listing_id",
+            "dataType": "string",
+            "sourceColumn": "[listing_id]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "gia",
+            "dataType": "double",
+            "sourceColumn": "[gia]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "dong_xe",
+            "dataType": "string",
+            "sourceColumn": "[dong_xe]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "trim",
+            "dataType": "string",
+            "sourceColumn": "[trim]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "[year]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "province",
+            "dataType": "string",
+            "sourceColumn": "[province]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          },
+          {
+            "name": "mileage_km",
+            "dataType": "int64",
+            "sourceColumn": "[mileage_km]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false
+          }
+        ],
+        "partitions": [
+          {
+            "name": "TinXem",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "SELECTCOLUMNS(Xe, \"listing_id\", Xe[listing_id], \"gia\", Xe[gia], \"dong_xe\", Xe[dong_xe], \"trim\", Xe[trim], \"year\", Xe[year], \"province\", Xe[province], \"mileage_km\", Xe[mileage_km])"
+            }
+          }
+        ]
+      },
+      {
+        "name": "CachSo",
+        "columns": [
+          {
+            "name": "PhamVi",
+            "dataType": "string",
+            "sourceColumn": "[PhamVi]",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "sortByColumn": "ThuTu"
+          },
+          {
+            "name": "ThuTu",
+            "dataType": "int64",
+            "sourceColumn": "[ThuTu]",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "BienKm",
+            "dataType": "int64",
+            "sourceColumn": "[BienKm]",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "GiuTinh",
+            "dataType": "boolean",
+            "sourceColumn": "[GiuTinh]",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CachSo",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE(\"PhamVi\", STRING, \"ThuTu\", INTEGER, \"BienKm\", INTEGER, \"GiuTinh\", BOOLEAN,\n{\n    {\"±15.000 km, cùng tỉnh\", 1, 15000, TRUE},\n    {\"Bỏ km, cùng tỉnh\", 2, -1, TRUE},\n    {\"±10.000 km, cùng tỉnh\", 3, 10000, TRUE},\n    {\"±20.000 km, cùng tỉnh\", 4, 20000, TRUE},\n    {\"±15.000 km, bỏ tỉnh\", 5, 15000, FALSE}\n})"
+            }
+          }
+        ]
+      },
+      {
+        "name": "GiaNhap",
+        "columns": [
+          {
+            "name": "GiaNhap",
+            "dataType": "string",
+            "sourceColumn": "[GiaNhap]",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "sortByColumn": "MucGia"
+          },
+          {
+            "name": "MucGia",
+            "dataType": "int64",
+            "sourceColumn": "[MucGia]",
+            "type": "calculatedTableColumn",
+            "isNameInferred": false,
+            "isDataTypeInferred": false,
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "GiaNhap",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "SELECTCOLUMNS(GENERATESERIES(1, 66000), \"MucGia\", [Value], \"GiaNhap\", FORMAT([Value], \"0\"))"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

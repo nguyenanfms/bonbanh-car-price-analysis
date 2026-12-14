@@ -16,31 +16,48 @@ To collect a new batch, set `RUN_ID` and `COLLECT = True` in [`crawl.ipynb`](not
 
 ## Run the notebooks
 
-From the repository root, install the Python 3.11 dependencies in PowerShell.
+From the repository root, install the tested Python 3.14 dependencies in PowerShell.
 
 ```powershell
-py -3.11 -m venv .venv
+py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Select the `.venv` kernel and run [EDA](notebooks/eda.ipynb), [Preprocess](notebooks/preprocess.ipynb), then [Modeling](notebooks/modeling.ipynb). EDA uses the published clean CSV if the raw file is unavailable. Preprocess prefers a local raw export and can reuse the published split when only the clean CSV is available. To reproduce the model results directly, run Modeling with the included modeling CSV and feature schema.
+Chọn kernel `.venv` và chạy từ gốc repo hoặc thư mục `notebooks/`. Để tái lập đợt 07/12, đặt bản raw của nhóm tại `data/bonbanh/bonbanh_raw.csv`, rồi chạy [Crawl](notebooks/crawl.ipynb) → [Preprocess](notebooks/preprocess.ipynb) → [EDA người bán](notebooks/eda_nguoi_ban.ipynb) → [Modeling](notebooks/modeling.ipynb). Crawl mặc định đọc dữ liệu đã có với cả ba cờ thu thập, xuất raw và gán nhãn đều tắt. Modeling có thể chạy riêng với CSV và schema đã phát hành trong `data/bonbanh/`.
 
-The clean CSV keeps five features extracted from seller descriptions. Raw descriptions stay local. [Data files](data/bonbanh/README.md) · [Data dictionary](outputs/bonbanh_data_dictionary.md) · [Description labeling](#description-labeling)
+The modeling dataset keeps five features extracted from seller descriptions. The CSV with original descriptions is Git-ignored and stays local. [Data files](data/bonbanh/README.md) · [Data dictionary](outputs/bonbanh_data_dictionary.md) · [Description labeling](#description-labeling)
 
-## Results
+## Power BI
 
-| Model | Validation MAE | Test MAE |
+The team's portable dashboard is available in [power-bi/](power-bi/README.md). The seller scenario also includes the project below.
+
+Open `powerbi/GiaRao.pbip` in Power BI Desktop. In **Transform data → Edit parameters**, set `CsvPath` to the full path of `powerbi/tin_rao.csv` in the local checkout, then refresh.
+
+## Kết quả
+
+| Mô hình | MAE validation | MAE test |
 | --- | ---: | ---: |
-| Grouped median baseline | 115.42 | 110.54 |
-| Random Forest | 84.51 | 91.62 |
-| XGBoost with the Cho Tot study settings | 70.29 | 83.29 |
-| XGBoost tuned on Bonbanh | **64.13** | **72.11** |
+| XGBoost điều chỉnh + dung tích | **57,22** | **70,53** |
+| XGBoost điều chỉnh Bonbanh | 63,47 | 72,15 |
+| XGBoost theo cấu hình bài Chợ Tốt | 70,37 | 83,94 |
+| Random Forest | 84,48 | 90,94 |
+| XGBoost mặc định | 105,40 | 109,49 |
+| CatBoost cơ bản | 110,13 | 113,77 |
+| Trung vị theo nhóm | 115,42 | 110,54 |
+| CatBoost thêm mô tả | 115,62 | 121,05 |
+| Ridge | 135,58 | 133,15 |
 
-MAE is in millions of VND. The models and the train-only grouped median baseline use the same grouped split. Bold marks the model selected by validation MAE. The modeling notebook also reports a Q25–Q75 price interval and SHAP results for CatBoost.
+MAE tính theo triệu đồng. Dòng in đậm là mô hình được chọn theo validation. Modeling phân tích sai số theo nhóm giá, giải thích mô hình đã chọn bằng SHAP và báo cáo thử nghiệm Q25–Q75. Khoảng Q25–Q75 của CatBoost bao phủ 43,0% trên test, dưới mức danh nghĩa 50%.
+
+Trong ca Carnival, nhóm gần nhất có 25 tin và 24 mã mô tả. Giá dự định 1.079 triệu nằm trong Q1–Q3 từ 1.075 đến 1.212 triệu, sát trung vị 1.080 triệu. Levene và Welch ANOVA theo đời cho p < 0,001 trong cùng phiên bản Carnival. [Kịch bản thực nghiệm](outputs/Kich_ban_thuc_nghiem_nguoi_ban.docx)
 
 ## Description labeling
 
-For a local raw CSV, set `GEMINI_API_KEY` in `.env` before running the Gemini scripts.
+Gemini vẫn trả “Không đề cập” theo schema. Khi lưu raw, quy nhãn này và nhãn cũ `not_mention` về ô trống trong năm thuộc tính khai báo. EDA giữ giá trị thiếu, còn Preprocess điền nhãn `missing`. Theo dõi tiến độ bằng trạng thái trích xuất, kể cả khi cả năm ô đều trống.
+
+Crawl đọc trạng thái trích xuất từ CSV raw. Trong 27.899 tin, 16.113 có trạng thái “Đã đọc”, 11.754 “Đã trích xuất bằng API” và 32 “Thiếu mô tả”. Độ chính xác của quá trình trích xuất năm thuộc tính từ mô tả chưa được kiểm chứng độc lập.
+
+The standalone labeling scripts use `data/bonbanh/bonbanh_raw.csv` by default. Set `GEMINI_API_KEY` in `.env` before running the Gemini scripts.
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 src/bonbanh/show_extraction_progress.py --once
@@ -48,4 +65,4 @@ For a local raw CSV, set `GEMINI_API_KEY` in `.env` before running the Gemini sc
 .\.venv\Scripts\python.exe -X utf8 -u src/bonbanh/extract_descriptions_api.py
 ```
 
-Run EDA again to export the clean CSV. [Collection and processing code](src/bonbanh/)
+To regenerate the clean CSV from raw, use the [original EDA notebook](https://github.com/nguyenanfms/bonbanh-car-price-analysis/blob/578f466f0c703cdaa4eedff09b875e646d94b2b3/notebooks/eda.ipynb). [Collection and processing code](src/bonbanh/)

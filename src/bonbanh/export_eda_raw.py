@@ -8,7 +8,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from claim_columns import CLAIM_COLUMNS, resolve_claim_columns
+from claim_columns import CLAIM_COLUMNS, raw_claim_value, resolve_claim_columns
 from collect_descriptions import normalize_description
 from standardize import COLUMNS, normalize_brand
 from standardize_full import align_listing, read_rows, slug_pair
@@ -32,9 +32,14 @@ def read_saved_claims(path, urls):
                 continue
             status = row['trang_thai_trich_xuat']
             description = normalize_description(row['mo_ta'])
-            claims = {current: row[columns[field]] for field, current in CLAIM_COLUMNS.items()}
-            if status not in ('Đã đọc', 'Đã trích xuất bằng API') or not description or not all(claims.values()):
+            if status not in ('Đã đọc', 'Đã trích xuất bằng API') or not description:
                 continue
+            if any(row[column] is None for column in columns.values()):
+                raise ValueError(f'Dòng nhãn bị thiếu cột: {ident}')
+            claims = {
+                current: raw_claim_value(row[columns[field]])
+                for field, current in CLAIM_COLUMNS.items()
+            }
             if ident in saved:
                 raise ValueError(f'Mã tin bị trùng trong tệp nhãn: {ident}')
             saved[ident] = (description, status, claims)

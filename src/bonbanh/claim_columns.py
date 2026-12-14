@@ -1,4 +1,7 @@
-"""Column names shared by the raw export and the description label tools."""
+"""Column names and missing labels shared by the description tools."""
+
+import re
+from unicodedata import normalize
 
 CLAIM_COLUMNS = {
     'may_so': 'powertrain_claim',
@@ -7,6 +10,18 @@ CLAIM_COLUMNS = {
     'ngap_nuoc': 'flood_claim',
     'bao_duong': 'service_claim',
 }
+
+
+CLAIM_MISSING_PATTERN = r"(?:không đề cập[.!]?|not_mention)?"
+
+
+def raw_claim_value(value):
+    """Serialize a missing claim as an empty CSV field."""
+    if value is None:
+        return ""
+    normalized = normalize("NFC", value).strip().casefold()
+    normalized = " ".join(normalized.split())
+    return "" if re.fullmatch(CLAIM_MISSING_PATTERN, normalized) else value
 
 
 def resolve_claim_columns(columns):

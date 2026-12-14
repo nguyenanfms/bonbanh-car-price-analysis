@@ -10,11 +10,11 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from claim_columns import CLAIM_COLUMNS, resolve_claim_columns
+from claim_columns import CLAIM_COLUMNS, raw_claim_value, resolve_claim_columns
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / 'tmp' / 'bonbanh_api_pilot'
-EDA = ROOT / 'data' / 'bonbanh' / 'bonbanh_eda.csv'
+EDA = ROOT / 'data' / 'bonbanh' / 'bonbanh_raw.csv'
 SAMPLE_IDS = '7110856 7096426 7019851 7109785 7063097 6999228 7104258 7042539 7000411 7055129'.split()
 UNKNOWN = 'Không đề cập'
 MODEL = 'gemini-3.5-flash-lite'
@@ -193,11 +193,11 @@ def main():
         writer.writerow(['listing_id', 'truong', 'nhan_da_luu', 'gemini', 'khop'])
         for i, listing in enumerate(SAMPLE_IDS, 1):
             for field in FIELDS:
-                reference = sample[listing][columns[field]]
-                actual = predicted[i][field]
+                reference = raw_claim_value(sample[listing][columns[field]])
+                actual = raw_claim_value(predicted[i][field])
                 matched[field] += actual == reference
                 writer.writerow([listing, field, reference, actual, actual == reference])
-    log(f'Đã nhận 10/10 tin. Khớp nguyên văn {sum(matched.values())}/50 ô.')
+    log(f'Đã nhận 10/10 tin. Khớp sau khi thống nhất ô thiếu {sum(matched.values())}/50 ô.')
     for field in FIELDS:
         log(f'{field}: {matched[field]}/10 ô.')
     return 0

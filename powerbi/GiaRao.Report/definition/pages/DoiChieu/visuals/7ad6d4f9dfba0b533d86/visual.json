@@ -1,0 +1,157 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.2.0/schema.json",
+  "name": "7ad6d4f9dfba0b533d86",
+  "position": {
+    "x": 470,
+    "y": 198,
+    "z": 668,
+    "width": 712,
+    "height": 326,
+    "tabOrder": 668
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CachSo"
+                    }
+                  },
+                  "Property": "PhamVi"
+                }
+              },
+              "queryRef": "CachSo.PhamVi",
+              "nativeQueryRef": "PhamVi",
+              "displayName": "Phương án"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Xe"
+                    }
+                  },
+                  "Property": "Số tin so sánh"
+                }
+              },
+              "queryRef": "Xe.Số tin so sánh",
+              "nativeQueryRef": "Số tin so sánh",
+              "displayName": "Số tin"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Xe"
+                    }
+                  },
+                  "Property": "Tin có km"
+                }
+              },
+              "queryRef": "Xe.Tin có km",
+              "nativeQueryRef": "Tin có km",
+              "displayName": "Có km"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Xe"
+                    }
+                  },
+                  "Property": "Nhóm mô tả"
+                }
+              },
+              "queryRef": "Xe.Nhóm mô tả",
+              "nativeQueryRef": "Nhóm mô tả",
+              "displayName": "Nhóm mô tả"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Xe"
+                    }
+                  },
+                  "Property": "Q1 nhóm"
+                }
+              },
+              "queryRef": "Xe.Q1 nhóm",
+              "nativeQueryRef": "Q1 nhóm",
+              "displayName": "Q1"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Xe"
+                    }
+                  },
+                  "Property": "Trung vị nhóm"
+                }
+              },
+              "queryRef": "Xe.Trung vị nhóm",
+              "nativeQueryRef": "Trung vị nhóm",
+              "displayName": "Trung vị"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Xe"
+                    }
+                  },
+                  "Property": "Q3 nhóm"
+                }
+              },
+              "queryRef": "Xe.Q3 nhóm",
+              "nativeQueryRef": "Q3 nhóm",
+              "displayName": "Q3"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Giá theo nhóm đối chiếu · triệu đồng'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

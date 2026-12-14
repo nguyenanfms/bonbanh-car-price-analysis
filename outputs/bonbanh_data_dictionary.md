@@ -1,6 +1,6 @@
 # Từ điển dữ liệu Bốn Bánh
 
-Mỗi dòng là một tin rao. [Notebook EDA](../notebooks/eda.ipynb) đọc `bonbanh_eda.csv` và xuất `bonbanh_eda_clean.csv` ở cell chuẩn hóa. Bản sạch của đợt 07/12/2026 có 27.899 dòng và 25 cột.
+Mỗi dòng là một tin rao. [Notebook EDA của repo gốc](https://github.com/nguyenanfms/bonbanh-car-price-analysis/blob/578f466f0c703cdaa4eedff09b875e646d94b2b3/notebooks/eda.ipynb) đọc `bonbanh_eda.csv` ở cell 2 và xuất `bonbanh_eda_clean.csv` ở cell chuẩn hóa ngay sau đó. Bản raw cục bộ bonbanh_raw.csv của đợt 07/12/2026 có 27.899 dòng và 27 cột. Preprocess tái tạo cấu trúc sạch 26 cột trong bộ nhớ.
 
 [Notebook crawl](../notebooks/crawl.ipynb) xuất `bonbanh_eda_<RUN_ID>.csv` theo cấu trúc raw 27 cột. Bản raw dùng `mo_ta` cho mô tả, có cột trạng thái `trang_thai_trich_xuat` và dùng cùng năm tên cột tiếng Anh với bản sạch. Crawl dùng lại nhãn khi mã tin và mô tả chuẩn hóa khớp. Với tin cần gán nhãn, trạng thái là `Chưa đọc` nếu có mô tả hoặc `Thiếu mô tả` nếu mô tả trống.
 
@@ -28,6 +28,7 @@ Mỗi dòng là một tin rao. [Notebook EDA](../notebooks/eda.ipynb) đọc `bo
 | `interior_color` | Văn bản | Màu nội thất. |
 | `condition` | Nhãn | `Xe mới` hoặc `Xe đã dùng`. |
 | `listing_status` | Nhãn | `listed` (đang rao), `sold` (đã bán), `unverified` (chưa xác minh). |
+| `description_group_id` | Số nguyên, có thể trống | Mã nội bộ cho các mô tả trùng nhau sau khi chuẩn hóa khoảng trắng và chữ hoa/thường. Dùng để nhóm tin khi chia tập; ô trống biểu thị tin thiếu mô tả. |
 | `powertrain_claim` | Nhãn | Khai báo về động cơ và hộp số. |
 | `accident_claim` | Nhãn | Khai báo về va chạm và tai nạn. |
 | `paint_claim` | Nhãn | Khai báo về sơn. |
@@ -36,7 +37,7 @@ Mỗi dòng là một tin rao. [Notebook EDA](../notebooks/eda.ipynb) đọc `bo
 
 ### Cách đọc nhãn khai báo
 
-Các nhãn mô tả lời người bán. `not_mention` nghĩa là đã xử lý mô tả nhưng mô tả không đề cập đến trường đó. `other` nghĩa là có nhãn gốc ngoài các mẫu đang dùng. Ô trống nghĩa là dữ liệu nguồn chưa có nhãn. CSV sạch bỏ cột `trang_thai_trich_xuat`. EDA xác định tin có dữ liệu khai báo dựa vào việc ít nhất một trong năm cột nhãn có giá trị.
+Gemini vẫn trả “Không đề cập” theo schema. Khi lưu raw, quy nhãn này và nhãn cũ `not_mention` về ô trống trong năm thuộc tính khai báo. EDA giữ giá trị thiếu, còn Preprocess điền nhãn `missing`. Theo dõi tiến độ bằng trạng thái trích xuất, kể cả khi cả năm ô đều trống. Nhãn `other` dùng cho nội dung ngoài danh mục chuẩn hóa và được loại khỏi tử số khi tính tỷ lệ khai báo cụ thể.
 
 | Cột | Ý nghĩa của các nhãn |
 | --- | --- |
