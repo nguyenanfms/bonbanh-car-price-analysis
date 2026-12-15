@@ -1,10 +1,11 @@
-# Từ điển dữ liệu Bốn Bánh
+# từ điển dữ liệu bonbanh
 
-Mỗi dòng là một tin rao. [Notebook EDA của repo gốc](https://github.com/nguyenanfms/bonbanh-car-price-analysis/blob/578f466f0c703cdaa4eedff09b875e646d94b2b3/notebooks/eda.ipynb) đọc `bonbanh_eda.csv` ở cell 2 và xuất `bonbanh_eda_clean.csv` ở cell chuẩn hóa ngay sau đó. Bản raw cục bộ bonbanh_raw.csv của đợt 07/12/2026 có 27.899 dòng và 27 cột. Preprocess tái tạo cấu trúc sạch 26 cột trong bộ nhớ.
+Mỗi dòng tương ứng một tin rao. Dữ liệu thu thập ngày 07/12/2026, gồm 27.899 tin và 27 cột. Giá là giá rao trên tin đăng.
 
-[Notebook crawl](../notebooks/crawl.ipynb) xuất `bonbanh_eda_<RUN_ID>.csv` theo cấu trúc raw 27 cột. Bản raw dùng `mo_ta` cho mô tả, có cột trạng thái `trang_thai_trich_xuat` và dùng cùng năm tên cột tiếng Anh với bản sạch. Crawl dùng lại nhãn khi mã tin và mô tả chuẩn hóa khớp. Với tin cần gán nhãn, trạng thái là `Chưa đọc` nếu có mô tả hoặc `Thiếu mô tả` nếu mô tả trống.
+`bonbanh_raw.csv` giữ mã mô tả đã ẩn nội dung gốc. EDA và tiền xử lý chuẩn hóa dữ liệu từ file này. EDA phân tích giá của 22.305 tin xe cũ đang rao và thống kê riêng tin đã bán. Tập modeling giữ 22.434 tin xe cũ đang rao hoặc đã đánh dấu bán, có giá dương và hữu hạn.
 
-## Các cột trong CSV sạch
+## các cột trong dữ liệu raw
+
 
 | Cột | Kiểu | Ý nghĩa |
 | --- | --- | --- |
@@ -28,7 +29,8 @@ Mỗi dòng là một tin rao. [Notebook EDA của repo gốc](https://github.co
 | `interior_color` | Văn bản | Màu nội thất. |
 | `condition` | Nhãn | `Xe mới` hoặc `Xe đã dùng`. |
 | `listing_status` | Nhãn | `listed` (đang rao), `sold` (đã bán), `unverified` (chưa xác minh). |
-| `description_group_id` | Số nguyên, có thể trống | Mã nội bộ cho các mô tả trùng nhau sau khi chuẩn hóa khoảng trắng và chữ hoa/thường. Dùng để nhóm tin khi chia tập; ô trống biểu thị tin thiếu mô tả. |
+| `mo_ta` | Văn bản, có thể trống | Mã nhóm mô tả trong bản phát hành. Các mô tả giống nhau sau chuẩn hóa nhận cùng mã. |
+| `trang_thai_trich_xuat` | Nhãn | Trạng thái xử lý mô tả và nhãn khai báo. |
 | `powertrain_claim` | Nhãn | Khai báo về động cơ và hộp số. |
 | `accident_claim` | Nhãn | Khai báo về va chạm và tai nạn. |
 | `paint_claim` | Nhãn | Khai báo về sơn. |
@@ -47,7 +49,7 @@ Gemini vẫn trả “Không đề cập” theo schema. Khi lưu raw, quy nhãn
 | `flood_claim` | `no_flood` (khai không ngập hoặc thủy kích), `flood_reported` (khai từng bị ngập hoặc nước vào sàn), `no_floor_intrusion` (nước không vào sàn), `no_overhaul_from_flood` (không ngập đến mức phải bổ máy), `no_flood_damage` (không ngập gây hư máy hoặc kết cấu). |
 | `service_claim` | `dealer_service` (bảo dưỡng tại hãng), `garage_service` (bảo dưỡng tại gara), `mixed_service` (có lịch sử ở cả hai), `service_shop_unknown` (có bảo dưỡng, chưa rõ nơi). |
 
-## Trường hợp đặc biệt của `trim`
+## chuẩn hóa phiên bản xe
 
 Notebook chuẩn hóa chữ hoa, dấu gạch trong `F-SPORT` và khoảng trắng, ví dụ `1.2MT` thành `1.2 MT`. Phiên bản viết khác thứ tự từ được gộp theo **hãng và dòng xe** trong bảng sau. Cột số tin đếm các dòng đã đổi tên ở đợt dữ liệu này.
 
@@ -65,4 +67,19 @@ Notebook chuẩn hóa chữ hoa, dấu gạch trong `F-SPORT` và khoảng trắ
 - **Ký hiệu và gói trang bị.** Giữ dấu `+` trong `PREMIUM+` hoặc `250+`, và giữ các gói như `SPORT`, `EXCLUSIVE`. Với CX-5 Signature Premium, tiếp tục phân biệt `2WD` với `AWD`. [Gói trang bị CX-5 của THACO](https://www.thacoauto.vn/thaco-auto-ra-mat-new-mazda-cx-5-nang-tam-dang-cap)
 - **Thiếu phiên bản.** Giữ ô trống nếu dữ liệu nguồn chưa có nhãn. Đợt này có 55 tin trống `trim`.
 
-Phần giá tham chiếu ghép theo `brand`, `model`, `trim`, `year` và khoảng 20.000 km, với ít nhất 10 tin mỗi nhóm. Sau khi cập nhật bảy cặp tên, 3.052 tin xe đã dùng có nhãn mô tả vẫn ghép được giá tham chiếu, và trung vị của từng nhóm giữ nguyên.
+## dữ liệu modeling
+
+File `bonbanh_modeling.csv` giữ mã tin, trạng thái và các biến đầu vào sau tiền xử lý. Các trường sau được tạo thêm:
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| `split` | Tập `train`, `validation` hoặc `test`. |
+| `price_million_vnd` | Giá rao tính bằng triệu đồng, là biến mục tiêu. |
+| `vehicle_age` | Tuổi xe tính từ mốc năm 2026. |
+| `mileage_km_is_missing` | Bằng 1 khi thiếu số km ban đầu. |
+| `description_is_missing` | Bằng 1 khi thiếu mô tả ban đầu. |
+| `*_claim_is_missing` | Bằng 1 khi thiếu nhãn khai báo tương ứng. |
+| `engine_l_is_electric` | Bằng 1 với xe điện, có dung tích không áp dụng. |
+| `engine_l_is_missing` | Bằng 1 với xe không phải xe điện nhưng thiếu dung tích. |
+
+EDA và tiền xử lý tạo `description_group_id` từ mô tả chuẩn hóa để nhóm các tin cùng nội dung. Trường này không được lưu trong file modeling. Các biến số thiếu được điền bằng trung vị tập train, còn biến phân loại thiếu được gán `missing`. Danh sách biến và giá trị điền thiếu được lưu trong `bonbanh_modeling_features.json`.
