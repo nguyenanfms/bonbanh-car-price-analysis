@@ -5,7 +5,7 @@ CSV raw để tái lập đợt 07/12/2026 có sẵn cùng đầu ra Modeling v�
 | Tệp | Nội dung |
 | --- | --- |
 | `bonbanh_raw.csv` | Bản raw phát hành gồm 27.899 tin × 27 cột. Cột `mo_ta` chứa mã nhóm cho tin có mô tả. Crawl, EDA và Preprocess dùng tệp này. |
-| `bonbanh_modeling.csv` | 22.305 xe cũ đang rao có giá hợp lệ, kèm nhãn train, validation và test. Bộ biến cơ bản loại dung tích. Ba cột `engine_l`, `engine_l_is_missing` và `engine_l_is_electric` dùng trong cấu hình XGBoost bổ sung dung tích được so trên cả validation và test. |
+| `bonbanh_modeling.csv` | 22.434 xe cũ đang rao hoặc được đánh dấu đã bán, có giá rao hợp lệ, kèm nhãn train, validation và test. Bộ biến cơ bản loại dung tích. Ba cột `engine_l`, `engine_l_is_missing` và `engine_l_is_electric` dùng trong cấu hình XGBoost bổ sung dung tích được so trên cả validation và test. |
 | `bonbanh_modeling_features.json` | Danh sách biến, kiểu biến, số liệu điền thiếu từ train và seed dùng trong Modeling. |
 | [`eda/`](eda/) | Các bảng tổng hợp lưu từ đợt phân tích trước. Bảng đối chiếu theo khai báo dùng cột “Tin không đề cập” theo quy ước cũ. Xem EDA người bán để lấy tỷ lệ khai báo và tỷ lệ thiếu hiện tại. |
 

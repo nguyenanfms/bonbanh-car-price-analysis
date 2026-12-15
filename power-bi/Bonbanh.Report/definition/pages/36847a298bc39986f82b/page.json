@@ -1,10 +1,10 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "36847a298bc39986f82b",
-  "displayName": "User · Price Guide",
+  "displayName": "Định giá tham khảo",
   "displayOption": "FitToPage",
   "width": 1500,
-  "height": 669,
+  "height": 790,
   "objects": {
     "background": [
       {

@@ -1,6 +1,6 @@
 # Bonbanh Car Price Analysis
 
-DS111.R11 analyzes asking prices on [Bonbanh](https://bonbanh.com/oto). The December 7, 2026 dataset contains 27,899 listings. The modeling dataset uses 22,305 active used-car listings with valid prices.
+DS111.R11 analyzes asking prices on [Bonbanh](https://bonbanh.com/oto). The December 7, 2026 dataset contains 27,899 listings. The modeling dataset uses 22,434 used-car listings marked active or sold with valid asking prices.
 
 ## Data collection
 
@@ -31,7 +31,7 @@ The modeling dataset keeps five features extracted from seller descriptions. B�
 
 The team's portable dashboard is available in [power-bi/](power-bi/README.md). The seller scenario also includes the project below.
 
-Open `powerbi/GiaRao.pbip` in Power BI Desktop. In **Transform data → Edit parameters**, set `CsvPath` to the full path of `powerbi/tin_rao.csv` in the local checkout, then refresh.
+Open `power-bi/Bonbanh.pbip` in Power BI Desktop and refresh the embedded dataset. The price guide uses active used-car listings.
 
 ## Kết quả
 

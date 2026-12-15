@@ -43,7 +43,7 @@
               },
               "queryRef": "Tin rao.Mileage (km)",
               "nativeQueryRef": "Mileage (km)",
-              "displayName": "Mileage (km)"
+              "displayName": "Số km"
             },
             {
               "field": {
@@ -73,7 +73,7 @@
               },
               "queryRef": "Tin rao.Listing ID",
               "nativeQueryRef": "Listing ID",
-              "displayName": "Listing ID"
+              "displayName": "Mã tin"
             }
           ]
         }
@@ -240,7 +240,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Comparable listings · individual asking prices'"
+                  "Value": "'Tin tương tự · giá rao'"
                 }
               }
             },

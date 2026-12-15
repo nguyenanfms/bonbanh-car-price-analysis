@@ -124,7 +124,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Typical asking range (Q25–Q75)'"
+                  "Value": "'Khoảng giá phổ biến (triệu đồng)'"
                 }
               }
             },

@@ -124,7 +124,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Distinct models'"
+                  "Value": "'Số dòng xe'"
                 }
               }
             },

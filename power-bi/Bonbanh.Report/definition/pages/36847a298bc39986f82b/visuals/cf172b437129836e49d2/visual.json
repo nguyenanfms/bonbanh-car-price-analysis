@@ -124,7 +124,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Suggested asking price'"
+                  "Value": "'Giá rao gợi ý (triệu đồng)'"
                 }
               }
             },

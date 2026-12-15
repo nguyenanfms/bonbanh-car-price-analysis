@@ -124,7 +124,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Marked sold'"
+                  "Value": "'Tin đã bán'"
                 }
               }
             },

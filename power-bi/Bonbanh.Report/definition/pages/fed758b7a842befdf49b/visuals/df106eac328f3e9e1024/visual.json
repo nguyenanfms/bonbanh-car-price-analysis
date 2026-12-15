@@ -65,7 +65,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'User · Price Guide'"
+                  "Value": "'Định giá tham khảo'"
                 }
               }
             }
@@ -190,7 +190,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'User · Price Guide'"
+                  "Value": "'Định giá tham khảo'"
                 }
               }
             },
