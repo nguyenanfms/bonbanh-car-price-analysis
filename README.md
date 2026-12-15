@@ -25,7 +25,7 @@ py -3.14 -m venv .venv
 
 Chọn kernel `.venv` và chạy từ gốc repo hoặc thư mục `notebooks/`. Bản raw để tái lập đợt 07/12 đã có tại `data/bonbanh/bonbanh_raw.csv`. Chạy [Crawl](notebooks/crawl.ipynb) → [Preprocess](notebooks/preprocess.ipynb) → [EDA người bán](notebooks/eda_nguoi_ban.ipynb) → [Modeling](notebooks/modeling.ipynb). Crawl mặc định đọc dữ liệu đã có với cả ba cờ thu thập, xuất raw và gán nhãn đều tắt. Modeling có thể chạy riêng với CSV và schema đã phát hành trong `data/bonbanh/`.
 
-The modeling dataset keeps five features extracted from seller descriptions. Bản raw trên GitHub dùng mã nhóm thay cho nội dung mô tả gốc. Các mã giữ nguyên nhóm tin trùng mô tả để tái lập EDA và cách chia tập. Dùng bản nội bộ có văn bản gốc khi cần trích xuất lại nhãn. [Data files](data/bonbanh/README.md) · [Data dictionary](outputs/bonbanh_data_dictionary.md) · [Description labeling](#description-labeling)
+The modeling dataset keeps five features extracted from seller descriptions. Bản raw trên GitHub dùng mã nhóm thay cho nội dung mô tả gốc. Các mã giữ nguyên nhóm tin trùng mô tả để tái lập EDA và cách chia tập. Dùng bản nội bộ có văn bản gốc khi cần trích xuất lại nhãn. [Data files](data/bonbanh/README.md) · [Data dictionary](docs/bonbanh_data_dictionary.md) · [Description labeling](#description-labeling)
 
 ## Power BI
 
@@ -49,7 +49,7 @@ Open `power-bi/Bonbanh.pbip` in Power BI Desktop and refresh the embedded datase
 
 MAE tính theo triệu đồng. Dòng in đậm là mô hình được chọn theo validation. Modeling phân tích sai số theo nhóm giá, giải thích mô hình đã chọn bằng SHAP và báo cáo thử nghiệm Q25–Q75. Khoảng Q25–Q75 của CatBoost bao phủ 43,0% trên test, dưới mức danh nghĩa 50%.
 
-Trong ca Carnival, nhóm gần nhất có 25 tin và 24 mã mô tả. Giá dự định 1.079 triệu nằm trong Q1–Q3 từ 1.075 đến 1.212 triệu, sát trung vị 1.080 triệu. Levene và Welch ANOVA theo đời cho p < 0,001 trong cùng phiên bản Carnival. [Kịch bản thực nghiệm](outputs/Kich_ban_thuc_nghiem_nguoi_ban.docx)
+Trong ca Carnival, nhóm gần nhất có 25 tin và 24 mã mô tả. Giá dự định 1.079 triệu nằm trong Q1–Q3 từ 1.075 đến 1.212 triệu, sát trung vị 1.080 triệu. Levene và Welch ANOVA theo đời cho p < 0,001 trong cùng phiên bản Carnival.
 
 ## Description labeling
 

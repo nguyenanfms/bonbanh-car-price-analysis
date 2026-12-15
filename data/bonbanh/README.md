@@ -9,7 +9,7 @@ CSV raw để tái lập đợt 07/12/2026 có sẵn cùng đầu ra Modeling v�
 | `bonbanh_modeling_features.json` | Danh sách biến, kiểu biến, số liệu điền thiếu từ train và seed dùng trong Modeling. |
 | [`eda/`](eda/) | Các bảng tổng hợp lưu từ đợt phân tích trước. Bảng đối chiếu theo khai báo dùng cột “Tin không đề cập” theo quy ước cũ. Xem EDA người bán để lấy tỷ lệ khai báo và tỷ lệ thiếu hiện tại. |
 
-`bonbanh_raw.csv` giữ số dòng, mã tin, nhãn khai báo, trạng thái trích xuất và các cột khác của đợt 07/12. Giá trị giống nhau sau chuẩn hóa mô tả nhận cùng một mã, còn mô tả thiếu vẫn để trống. Cách này giữ nguyên `description_group_id` khi chạy notebook. Dùng bản nội bộ có mô tả gốc nếu cần đọc hoặc gán lại nhãn. [Từ điển dữ liệu](../../outputs/bonbanh_data_dictionary.md)
+`bonbanh_raw.csv` giữ số dòng, mã tin, nhãn khai báo, trạng thái trích xuất và các cột khác của đợt 07/12. Giá trị giống nhau sau chuẩn hóa mô tả nhận cùng một mã, còn mô tả thiếu vẫn để trống. Cách này giữ nguyên `description_group_id` khi chạy notebook. Dùng bản nội bộ có mô tả gốc nếu cần đọc hoặc gán lại nhãn. [Từ điển dữ liệu](../../docs/bonbanh_data_dictionary.md)
 
 Khi đọc được trang chi tiết đúng mã tin và URL, CSV raw ưu tiên giá và thông số của trang chi tiết. Số km của xe đã dùng ngoài khoảng 1–1.000.000 km được để trống.
 
