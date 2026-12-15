@@ -124,7 +124,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total listings'"
+                  "Value": "'Tổng số tin'"
                 }
               }
             },

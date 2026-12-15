@@ -84,7 +84,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Price band (M VND)'"
+                  "Value": "'Khoảng giá (triệu đồng)'"
                 }
               }
             }

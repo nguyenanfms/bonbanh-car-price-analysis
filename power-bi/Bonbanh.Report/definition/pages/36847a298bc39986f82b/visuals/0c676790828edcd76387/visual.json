@@ -87,7 +87,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Your asking price (M VND)'"
+                  "Value": "'Giá bạn muốn rao (triệu đồng)'"
                 }
               }
             },

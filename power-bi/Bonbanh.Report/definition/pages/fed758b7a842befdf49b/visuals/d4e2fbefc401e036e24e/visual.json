@@ -215,7 +215,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top locations'"
+                  "Value": "'Tỉnh thành phổ biến'"
                 }
               }
             },

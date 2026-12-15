@@ -188,7 +188,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Model year'"
+                  "Value": "'Năm sản xuất'"
                 }
               }
             },

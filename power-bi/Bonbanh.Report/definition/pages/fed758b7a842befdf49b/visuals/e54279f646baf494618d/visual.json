@@ -124,7 +124,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Brands'"
+                  "Value": "'Số hãng xe'"
                 }
               }
             },

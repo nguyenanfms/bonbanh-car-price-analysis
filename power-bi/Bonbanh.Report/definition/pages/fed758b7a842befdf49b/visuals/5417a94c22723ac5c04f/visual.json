@@ -65,7 +65,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Admin · Overview'"
+                  "Value": "'Tổng quan'"
                 }
               }
             }
@@ -190,7 +190,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Admin · Overview'"
+                  "Value": "'Tổng quan'"
                 }
               }
             },

@@ -56,7 +56,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Your price vs. the group median'"
+                  "Value": "'Giá của bạn so với trung vị'"
                 }
               }
             },

@@ -261,7 +261,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median asking price · VND M'"
+                  "Value": "'Giá rao trung vị (triệu đồng)'"
                 }
               }
             },

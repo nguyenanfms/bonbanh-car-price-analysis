@@ -188,7 +188,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Asking price distribution'"
+                  "Value": "'Phân bố giá rao (triệu đồng)'"
                 }
               }
             },

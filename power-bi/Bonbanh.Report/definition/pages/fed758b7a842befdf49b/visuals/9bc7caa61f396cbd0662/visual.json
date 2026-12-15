@@ -188,7 +188,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mileage (1,000 km)'"
+                  "Value": "'Số km (nghìn km)'"
                 }
               }
             },
