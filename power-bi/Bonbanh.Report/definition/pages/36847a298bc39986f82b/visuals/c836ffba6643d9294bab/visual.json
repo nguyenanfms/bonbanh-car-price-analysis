@@ -295,5 +295,37 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "36ed66bdbe05b096875e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Comparable price bands"
+              }
+            },
+            "Property": "Price band (M VND)"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3e68cc1de7487481394c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Tin rao"
+              }
+            },
+            "Property": "Listings per price band"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

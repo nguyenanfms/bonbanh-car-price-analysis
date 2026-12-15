@@ -24,7 +24,7 @@
                       "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "15pt",
-                      "color": "#FFFFFF"
+                      "color": "#ffffff"
                     }
                   }
                 ]
@@ -32,11 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "MAE  74,40 triệu đồng    |    RMSE  319,01 triệu đồng    |    R²  0,946    |    3,365 tin",
+                    "value": "MAE  70,73 triệu đồng    |    RMSE  265,92 triệu đồng    |    R²  0,957    |    3364 tin",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
-                      "color": "#FFFFFF"
+                      "color": "#ffffff"
                     }
                   }
                 ]
@@ -48,7 +48,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#FFFFFF"
+                      "color": "#ffffff"
                     }
                   }
                 ]

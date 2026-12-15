@@ -920,7 +920,7 @@
                 "    Rows = Table.FromRows(Records, {\"Mã tin\", \"Hãng\", \"Dòng cùng hãng\", \"Tỉnh/thành\", \"Tình trạng\", \"Trạng thái\", \"Đời xe\", \"Kiểu thân xe\", \"Giá rao\", \"Nhóm giá\", \"Thứ tự giá\", \"Nhóm odo\", \"Thứ tự odo\", \"Year order\"}),",
                 "    Typed = Table.TransformColumnTypes(Rows, {{\"Mã tin\", type text}, {\"Hãng\", type text}, {\"Dòng cùng hãng\", type text}, {\"Tỉnh/thành\", type text}, {\"Tình trạng\", type text}, {\"Trạng thái\", type text}, {\"Đời xe\", type text}, {\"Kiểu thân xe\", type text}, {\"Giá rao\", type number}, {\"Nhóm giá\", type text}, {\"Thứ tự giá\", Int64.Type}, {\"Nhóm odo\", type text}, {\"Thứ tự odo\", Int64.Type}, {\"Year order\", Int64.Type}})",
                 "in",
-                "    Typed"
+                "    Table.SelectRows(Typed, each [#\"Trạng thái\"] <> \"Chưa xác minh\")"
               ],
               "type": "m"
             }
