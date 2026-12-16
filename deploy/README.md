@@ -20,7 +20,7 @@ PostgreSQL lưu checkpoint cùng giao dịch công bố. Lần đầu lấy mố
 
 Nhập CSV bổ sung có thể cập nhật các mã tin đã có. Chế độ thay toàn bộ dùng dữ liệu của đợt thu thập làm bản dữ liệu mới. Dashboard tải lại dữ liệu sau khi giao dịch công bố hoàn tất. Kiểm tra log bằng `docker compose logs worker`.
 
-Nút **Kiểm tra xe đã bán** đọc trực tiếp URL gốc của tối đa 300 tin đang rao mỗi lượt. Worker ưu tiên tin chưa từng kiểm tra, sau đó quay vòng theo lần kiểm tra cũ nhất. Chỉ tín hiệu đã bán trên trang đúng mã tin mới chuyển trạng thái. Tin không mở được được báo là chưa xác minh. Dashboard cập nhật theo lịch sử trạng thái. Checkpoint thu thập tin mới giữ nguyên. API quản trị `POST /api/admin/status-checks` nhận `limit` từ 1 đến 1000.
+Nút **Kiểm tra xe đã bán** đọc trực tiếp URL gốc của toàn bộ tin đang rao hoặc chưa xác minh trong bộ dữ liệu tại lúc bắt đầu. Worker lưu danh sách, kiểm tra theo nhóm tối đa 300 tin và công bố mỗi nhóm thành công lên Tổng quan. Khi dừng hoặc gặp lỗi, chọn **Tiếp tục** để đọc lại từ nhóm đang dở. Chỉ tín hiệu đã bán trên trang đúng mã tin mới chuyển trạng thái. Tin thiếu liên kết hoặc không mở được được báo riêng. Checkpoint thu thập tin mới giữ nguyên. API quản trị `POST /api/admin/status-checks` mặc định kiểm tra toàn bộ và có tham số `limit` tùy chọn cho lượt thử từ 1 đến 1000.
 
 Trong **Quản lý model**, bắt đầu huấn luyện, xem MAE, RMSE và R² trên tập kiểm thử, rồi chọn phiên bản cần kích hoạt. XGBoost tính đóng góp SHAP trực tiếp từ cùng cây dùng để dự đoán. Khoảng giá tham khảo lấy Q1, trung vị và Q3 của ít nhất 10 xe cũ đang rao cùng hãng, dòng, phiên bản, năm và nhóm 20.000 km.
 

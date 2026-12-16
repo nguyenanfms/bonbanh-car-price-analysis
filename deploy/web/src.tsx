@@ -160,7 +160,7 @@ function PipelineFlow({job, signedIn, onStop, busy=false}:{job?:Job;signedIn:boo
         <p>{job ? job.kind==="import"?"Nhập CSV":collectionMode[job.mode]
           : signedIn?"Chưa có đợt cập nhật dữ liệu.":"Đăng nhập để xem tiến độ của đợt cập nhật."}</p>
       </div>
-      {job&&<div className="flow-summary"><strong aria-live="polite">{stopping?"Đang dừng":label(job.state)}{job.state==="running"&&activeTitle?" · "+activeTitle:""}</strong><span>{fmt(job.seconds)} giây</span>
+      {job&&<div className="flow-summary"><strong aria-live="polite">{stopping?"Đang dừng":label(job.state)}{job.state==="running"&&activeTitle?" · "+activeTitle:""}</strong>
         {onStop&&<button className="stop-collection" disabled={busy||stopping} onClick={onStop}>
           {stopping?"Đang dừng…":"Dừng thu thập"}
         </button>}
@@ -380,6 +380,8 @@ function App(){
   const statusCheck=jobs.find(job=>job.kind==="status");
   const statusProgress=statusCheck?.detail.details as {done:number;total:number}|undefined;
   const checkingStatus=statusCheck?.state==="queued"||statusCheck?.state==="running";
+  const statusChecked=Number(statusCheck?.detail.checked??0);
+  const statusTotal=Number(statusCheck?.detail.status_total??0);
   const title=nav.find(([path])=>path===view)?.[1]??"Tổng quan";
   return <div className="shell"><aside className="sidebar"><a className="identity" href="/dashboard"><span className="mark" aria-hidden="true">B</span><span>Bonbanh<span className="identity-sub">Analytics · DS111</span></span></a>
     <nav aria-label="Điều hướng">{nav.map(([path,name])=><a href={"/"+path} key={path} aria-current={view===path?"page":undefined} onClick={event=>{event.preventDefault();go(path);}}>{name}</a>)}</nav>
@@ -410,31 +412,47 @@ function App(){
   {invalidDates&&<p role="alert" className="notice error">Ngày bắt đầu phải trước hoặc bằng ngày kết thúc.</p>}
   {list&&!invalidDates&&<><Listings rows={list.rows} onPick={row=>api<Row>("/listings/"+row.listing_id).then(setSelected).catch(fail)}/><div className="toolbar table-pages"><button className="secondary" disabled={page<=1} onClick={()=>setPage(page-1)}>Trang trước</button><span>Trang {page} · {fmt(list.total)} tin</span><button className="secondary" disabled={page*25>=list.total} onClick={()=>setPage(page+1)}>Trang sau</button></div></>}</section>}
   {view==="listings"&&selected&&<ListingDetail row={selected} features={features} onClose={()=>setSelected(undefined)}/>}
-  {view==="pipeline"&&<PipelineFlow job={latestDataJob} signedIn={Boolean(key)} busy={busy}
-    onStop={key&&collecting?()=>manage("/admin/jobs/"+collecting.id+"/stop"):undefined}/>}
   {(view==="pipeline"||view==="models")&&!key&&<form className="panel toolbar" onSubmit={async event=>{event.preventDefault();setError("");try{setJobs(await api<Job[]>("/admin/jobs",{headers:{Authorization:"Bearer "+secret}}));setKey(secret);setSecret("");}catch(problem){fail(problem);}}}><label>Mật khẩu quản trị<input required type="password" value={secret} onChange={event=>setSecret(event.target.value)}/></label><button>Đăng nhập</button></form>}
-  {(view==="pipeline"||view==="models")&&key&&<div className="toolbar"><button className="secondary" onClick={()=>{setKey("");setJobs([]);}}>Đăng xuất</button></div>}
-  {view==="pipeline"&&key&&<><section className="panel"><h2>Cập nhật dữ liệu</h2><div className="toolbar"><label>Chế độ thu thập<select value={mode} onChange={event=>setMode(event.target.value)}><option value="incremental">Bổ sung tin mới</option><option value="full">Thay toàn bộ dữ liệu</option></select></label><button disabled={busy||active} onClick={()=>manage("/admin/jobs/crawl?mode="+mode)}>Thu thập Bonbanh</button><label>Tệp CSV<input type="file" accept=".csv,text/csv" onChange={event=>setFile(event.target.files?.[0])}/></label><button disabled={!file||busy||active} onClick={()=>manage("/admin/import?mode="+(mode==="full"?"full":"incremental"),file)}>Nhập dữ liệu</button></div>
-    {checkpoint&&<p>Mốc quét đã xác nhận <strong>{date(checkpoint)}</strong></p>}
-    {typeof latestDataJob?.detail.scan_from==="string"&&typeof latestDataJob.detail.scan_to==="string"&&
-      <p>Khoảng kiểm tra đợt gần nhất <strong>{calendarDay(latestDataJob.detail.scan_from)} – {calendarDay(latestDataJob.detail.scan_to)}</strong> · Quét chồng ngày đầu</p>}
-  </section>
-  <section className="panel">
-    <div className="toolbar"><h2>Trạng thái tin đã lưu</h2>
+  {view==="models"&&key&&<div className="toolbar"><button className="secondary" onClick={()=>{setKey("");setJobs([]);}}>Đăng xuất</button></div>}
+  {view==="pipeline"&&key&&<section className="panel pipeline-actions">
+    <div className="toolbar">
+      <button disabled={busy||active} onClick={()=>manage("/admin/jobs/crawl")}>Bổ sung tin mới</button>
       <button disabled={busy||active} onClick={()=>manage("/admin/status-checks")}>Kiểm tra xe đã bán</button>
       {checkingStatus&&<button className="secondary" disabled={busy||statusCheck.detail.cancel_requested===true}
         onClick={()=>manage("/admin/jobs/"+statusCheck.id+"/stop")}>Dừng kiểm tra</button>}
+      <button className="secondary pipeline-signout" onClick={()=>{setKey("");setJobs([]);}}>Đăng xuất</button>
     </div>
-    <p>Mỗi lần kiểm tra tối đa 300 tin đang rao có liên kết gốc.</p>
-    {checkingStatus&&<p role="status">{statusProgress?fmt(statusProgress.done)+" / "+fmt(statusProgress.total)+" tin đã kiểm tra":"Đang chuẩn bị danh sách"}</p>}
+    {checkpoint&&<p>Mốc thu thập <strong>{date(checkpoint)}</strong>
+      {typeof latestDataJob?.detail.scan_from==="string"&&typeof latestDataJob.detail.scan_to==="string"&&
+        <> · Đợt gần nhất {calendarDay(latestDataJob.detail.scan_from)} – {calendarDay(latestDataJob.detail.scan_to)}</>}
+    </p>}
+    <p>Tổng quan cập nhật sau mỗi nhóm tin đã kiểm tra.</p>
+    {checkingStatus&&<p role="status">{statusTotal
+      ? fmt(statusChecked+(statusProgress?.done??0))+" / "+fmt(statusTotal)+" tin đã kiểm tra"
+      : "Đang chuẩn bị toàn bộ danh sách"}
+      {" · "}{fmt(Number(statusCheck.detail.sold_confirmed??0))} đã chuyển sang đã bán
+    </p>}
     {statusCheck?.state==="done"&&<p>
-      Đã kiểm tra {fmt(Number(statusCheck.detail.checked))} tin ·
+      Lượt gần nhất · {fmt(statusChecked)} tin đã kiểm tra ·
       {" "}<strong>{fmt(Number(statusCheck.detail.sold_confirmed))} chuyển sang đã bán</strong> ·
       {" "}{fmt(Number(statusCheck.detail.unverifiable))} chưa xác minh được
     </p>}
+    {Number(statusCheck?.detail.missing_urls??0)>0&&<p>{fmt(Number(statusCheck?.detail.missing_urls))} tin thiếu liên kết gốc.</p>}
     {statusCheck?.state==="failed"&&<p className="notice error" role="alert">{String(statusCheck.detail.error??"Đợt kiểm tra gặp lỗi.")}</p>}
-  </section>
-  <JobHistory jobs={jobs} busy={busy} onResume={id=>manage("/admin/resume/"+id)}/></>}
+    <details><summary>Nhập CSV và tùy chọn thu thập</summary>
+      <div className="toolbar">
+        <label>Chế độ nhập<select value={mode} onChange={event=>setMode(event.target.value)}><option value="incremental">Bổ sung</option><option value="full">Thay toàn bộ</option></select></label>
+        <label>Tệp CSV<input type="file" accept=".csv,text/csv" onChange={event=>setFile(event.target.files?.[0])}/></label>
+        <button disabled={!file||busy||active} onClick={()=>manage("/admin/import?mode="+mode,file)}>Nhập CSV</button>
+        <button className="secondary" disabled={busy||active} onClick={()=>{
+          if(window.confirm("Thay dữ liệu hiện tại bằng kết quả của lần thu thập mới?"))manage("/admin/jobs/crawl?mode=full");
+        }}>Thu thập và thay dữ liệu</button>
+      </div>
+    </details>
+  </section>}
+  {view==="pipeline"&&<PipelineFlow job={latestDataJob} signedIn={Boolean(key)} busy={busy}
+    onStop={key&&collecting?()=>manage("/admin/jobs/"+collecting.id+"/stop"):undefined}/>}
+  {view==="pipeline"&&key&&<JobHistory jobs={jobs} busy={busy||active} onResume={id=>manage("/admin/resume/"+id)}/>}
   {view==="models"&&models&&<section className="panel"><div className="toolbar"><h2>Phiên bản model</h2>{key&&<button disabled={busy||active} onClick={()=>manage("/admin/jobs/train")}>Huấn luyện model mới</button>}</div>{key&&jobs.find(job=>job.kind==="train")&&<p>Tác vụ gần nhất · {label(jobs.find(job=>job.kind==="train")!.state)} · {label(jobs.find(job=>job.kind==="train")!.stage)}</p>}<div className="scroll"><table><thead><tr><th>Phiên bản</th><th>MAE (triệu ₫)</th><th>RMSE (triệu ₫)</th><th>R²</th><th>Trạng thái</th></tr></thead><tbody>{models.models.map(model=><tr key={model.version}><td>{model.version}</td><td>{fmt(model.metrics.mae)}</td><td>{fmt(model.metrics.rmse)}</td><td>{fmt(model.metrics.r2)}</td><td>{model.version===models.active?"Đang dùng":key?<button disabled={busy} onClick={()=>manage("/admin/models/"+model.version+"/activate")}>Kích hoạt</button>:"Sẵn sàng"}</td></tr>)}</tbody></table></div></section>}
   {!market&&!error&&<p role="status">Đang tải dữ liệu thị trường…</p>}
   </main></div>;

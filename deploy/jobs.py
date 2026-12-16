@@ -208,48 +208,76 @@ def select_new_listings(index, selected):
 
     return [row["ma_tin"] for row in new_rows], len(rows) - len(new_rows)
 
-def check_sold(job_id, folder, limit):
+def write_status_list(path, rows):
+    pending = path.with_suffix(".tmp")
+    with pending.open("w", encoding="utf-8", newline="") as destination:
+        writer = csv.DictWriter(destination, fieldnames=["ma_tin", "url"])
+        writer.writeheader()
+        writer.writerows(rows)
+    pending.replace(path)
+
+
+def check_sold(job_id, folder, job_detail):
     selected = folder / "status_listings.csv"
-    details = folder / "status_details"
+    missing_urls = job_detail.get("missing_urls", 0)
     if not selected.is_file():
         with (DATA / "bonbanh_source_urls.csv").open(encoding="utf-8", newline="") as source:
             urls = {row["ma_tin"]: row["url"] for row in csv.DictReader(source)}
-        crawl_checkpoints = (STATE / "runs").glob("*/details/checkpoint.sqlite")
-        for ident, audit in checkpoint_audits(crawl_checkpoints):
+        for ident, audit in checkpoint_audits((STATE / "runs").glob("*/details/checkpoint.sqlite")):
             if audit.get("source_url"):
                 urls[ident] = audit["source_url"]
         with connect() as db:
             candidates = db.execute("""
-                SELECT id FROM listings WHERE payload->>'listing_status'='listed' AND id=ANY(%s)
+                SELECT id FROM listings WHERE payload->>'listing_status' IN ('listed', 'unverified')
                 ORDER BY status_checked_at NULLS FIRST, first_seen_at, posted_date DESC NULLS LAST, id
-                LIMIT %s
-            """, (list(urls), limit)).fetchall()
-        pending = selected.with_suffix(".tmp")
-        with pending.open("w", encoding="utf-8", newline="") as destination:
-            writer = csv.writer(destination)
-            writer.writerow(["ma_tin", "url"])
-            writer.writerows((row["id"], urls[row["id"]]) for row in candidates)
-        pending.replace(selected)
+            """).fetchall()
+        rows = [{"ma_tin": row["id"], "url": urls[row["id"]]} for row in candidates if row["id"] in urls]
+        missing_urls = len(candidates) - len(rows)
+        write_status_list(selected, rows[:job_detail.get("limit")])
     with selected.open(encoding="utf-8", newline="") as source:
-        ids = [row["ma_tin"] for row in csv.DictReader(source)]
-    update(job_id, "details", status_total=len(ids))
-    if ids:
-        run_script(job_id, "details", "collect_details.py", selected, details,
+        rows = list(csv.DictReader(source))
+
+    checked = job_detail.get("checked", 0)
+    sold_confirmed = job_detail.get("sold_confirmed", 0)
+    unverifiable = job_detail.get("unverifiable", 0)
+    update(job_id, "details", status_total=len(rows), missing_urls=missing_urls)
+    for offset in range(checked, len(rows), 300):
+        with connect() as db:
+            check_cancellation(db, job_id)
+        batch = rows[offset:offset + 300]
+        batch_file = folder / f"status_batch_{offset}.csv"
+        # Reuse the original detail checkpoint for jobs started before batch verification.
+        details = folder / ("status_details" if offset == 0 else f"status_details_{offset}")
+        write_status_list(batch_file, batch)
+        run_script(job_id, "details", "collect_details.py", batch_file, details,
                    "--workers", 2, "--interval", 0.5, "--status-only")
-    audits = dict(checkpoint_audits([details / "checkpoint.sqlite"]))
-    if set(audits) != set(ids):
-        raise ValueError("Kiểm tra trạng thái chưa hoàn tất. Chọn Tiếp tục để thử lại.")
-    sold = [ident for ident, audit in audits.items() if audit.get("status") == "sold"]
-    unverifiable = sum(audit.get("status") == "unavailable" for audit in audits.values())
+        ids = {row["ma_tin"] for row in batch}
+        audits = {ident: audit for ident, audit in checkpoint_audits([details / "checkpoint.sqlite"])
+                  if ident in ids}
+        if set(audits) != ids:
+            raise ValueError("Kiểm tra trạng thái chưa hoàn tất. Chọn Tiếp tục để thử lại.")
+        sold = [ident for ident, audit in audits.items() if audit.get("status") == "sold"]
+        unverifiable += sum(audit.get("status") == "unavailable" for audit in audits.values())
+        checked += len(ids)
+        with connect() as db:
+            check_cancellation(db, job_id, lock=True)
+            db.execute("UPDATE listings SET status_checked_at=now() WHERE id=ANY(%s)", (list(ids),))
+            changed = [{**row["payload"], "listing_status": "sold"} for row in db.execute("""
+                SELECT payload FROM listings
+                WHERE id=ANY(%s) AND payload->>'listing_status' IN ('listed', 'unverified')
+            """, (sold,))]
+            sold_confirmed += len(changed)
+            detail = {"checked": checked, "sold_confirmed": sold_confirmed,
+                      "unverifiable": unverifiable, "details": None}
+            if changed:
+                publish(db, changed, job_id, revision=f"{job_id}:{checked}")
+                detail["published_at"] = datetime.now(SOURCE_TZ).isoformat()
+            db.execute("UPDATE jobs SET detail=detail || %s WHERE id=%s", (Jsonb(detail), job_id))
     with connect() as db:
         check_cancellation(db, job_id, lock=True)
-        db.execute("UPDATE listings SET status_checked_at=now() WHERE id=ANY(%s)", (ids,))
-        rows = [{**row["payload"], "listing_status": "sold"} for row in db.execute("""
-            SELECT payload FROM listings WHERE id=ANY(%s) AND payload->>'listing_status'='listed'
-        """, (sold,))]
-        counts = publish(db, rows, job_id) if rows else {}
-        finish(db, job_id, {"checked": len(ids), "sold_confirmed": len(rows),
-                            "unverifiable": unverifiable, "added": 0, **counts})
+        finish(db, job_id, {"checked": checked, "sold_confirmed": sold_confirmed,
+                            "unverifiable": unverifiable, "added": 0, "changed": sold_confirmed})
+
 
 def train(job_id):
     update(job_id, "training")
@@ -320,7 +348,7 @@ def execute(job_id):
                                (job_id, Jsonb(metrics)))
                     finish(db, job_id, {"version": job_id, **metrics})
             elif job["kind"] == "status":
-                check_sold(job_id, folder, job["detail"].get("limit", 300))
+                check_sold(job_id, folder, job["detail"])
             else:
                 source = folder / "input.csv"
                 window = None

@@ -93,10 +93,11 @@ def market(request: Request):
         options[key] = sorted(str(value) for value in candidates if str(value))
     with connect() as db:
         job = None if current["snapshot"] == "2026-12-07" else db.execute(
-            "SELECT created,finished FROM jobs WHERE id=%s", (current["snapshot"],)).fetchone()
+            "SELECT created,finished,detail->>'published_at' AS published_at FROM jobs WHERE id=%s",
+            (current["snapshot"].split(":", 1)[0],)).fetchone()
     return {
         "meta": {**current, "collected": job["created"] if job else "2026-12-07",
-                 "updated": job["finished"] if job else "2026-12-07"},
+                 "updated": (job["published_at"] or job["finished"]) if job else "2026-12-07"},
         "options": options,
         "metrics": {
             "total": len(filtered), "verified": len(verified),
@@ -320,7 +321,7 @@ def enqueue(kind, mode, job_id, detail=None):
     return dispatch(job_id)
 
 @app.post("/api/admin/status-checks", dependencies=[Depends(admin)], status_code=202)
-def start_status_check(limit: int = Query(default=300, ge=1, le=1000)):
+def start_status_check(limit: int | None = Query(default=None, ge=1, le=1000)):
     return enqueue("status", "sold", uuid4(), {"limit": limit})
 
 @app.post("/api/admin/jobs/{kind}", dependencies=[Depends(admin)], status_code=202)

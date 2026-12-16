@@ -95,6 +95,10 @@ dt{color:#546782;font-size:13px}
 .flow-heading p,.flow-summary span{color:#475c76;font-size:13px}
 .flow-summary strong{color:#1e40af}
 .pipeline-flow{container-type:inline-size}
+.pipeline-actions>p{margin:6px 0;font-size:14px}
+.pipeline-actions>details{margin-top:12px}
+.pipeline-actions>details .toolbar{margin-top:8px}
+.pipeline-signout{margin-left:auto}
 .flow-steps{--flow-gap:14px;--flow-travel:720ms;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--flow-gap);margin-top:16px;list-style:none;padding:0}
 .flow-steps.flow-import{grid-template-columns:repeat(3,minmax(0,1fr))}
 .flow-step{position:relative;display:grid;gap:12px;align-content:start;padding:12px;background:#f4f7fc;border:1px solid #e0e9f4;border-radius:9px;text-align:center}

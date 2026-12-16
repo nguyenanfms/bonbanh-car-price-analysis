@@ -73,7 +73,7 @@ def backfill_posted_dates(db):
         WHERE l.id=k.id AND l.posted_date IS NULL
     """)
 
-def publish(db, rows, job_id=None, full=False, duplicates=0, posted_dates=None):
+def publish(db, rows, job_id=None, full=False, duplicates=0, posted_dates=None, revision=None):
     posted_dates = posted_dates or {}
     db.execute("CREATE TEMP TABLE incoming (id text PRIMARY KEY, payload jsonb, posted_date date) ON COMMIT DROP")
     with db.cursor().copy("COPY incoming (id, payload, posted_date) FROM STDIN") as copy:
@@ -109,7 +109,7 @@ def publish(db, rows, job_id=None, full=False, duplicates=0, posted_dates=None):
     db.execute("""
         INSERT INTO settings(key,value) VALUES ('snapshot', %s)
         ON CONFLICT(key) DO UPDATE SET value=excluded.value
-    """, (str(job_id or "2026-12-07"),))
+    """, (revision or str(job_id or "2026-12-07"),))
     return counts
 
 def initialize():
