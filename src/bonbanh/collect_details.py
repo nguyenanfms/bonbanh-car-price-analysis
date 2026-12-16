@@ -265,17 +265,27 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(checkpoint)) as db, db:
         db.execute('CREATE TABLE IF NOT EXISTS details (id TEXT PRIMARY KEY, payload TEXT NOT NULL)')
-        existing = {
-            ident for ident, payload in db.execute('SELECT id, payload FROM details')
-            if json.loads(payload)['audit'].get('error') != ID_NOT_VERIFIED
-        }
+        audits = {ident: json.loads(payload)['audit']
+                  for ident, payload in db.execute('SELECT id, payload FROM details')}
+        existing = {ident for ident, audit in audits.items() if audit.get('error') != ID_NOT_VERIFIED}
+        statuses = {seed['ma_tin']: audits[seed['ma_tin']].get('status') for seed in listings
+                    if seed['ma_tin'] in audits}
+        complete = sum(status == 'complete' for status in statuses.values())
         pending = [seed for seed in listings if seed['ma_tin'] not in existing]
+        print(f"DETAILS {len(statuses)}/{len(listings)} | COMPLETE {complete}", flush=True)
         try:
             with ThreadPoolExecutor(max_workers=args.workers) as pool:
                 for start in range(0, len(pending), 64):
-                    for record in pool.map(process, pending[start:start + 64]):
+                    for number, record in enumerate(pool.map(process, pending[start:start + 64]), 1):
                         if record:
                             db.execute('INSERT OR REPLACE INTO details VALUES (?, ?)', record)
+                            ident, payload = record
+                            status = json.loads(payload)['audit'].get('status')
+                            complete += int(status == 'complete') - int(statuses.get(ident) == 'complete')
+                            statuses[ident] = status
+                        if number % 8 == 0:
+                            db.commit()
+                            print(f"DETAILS {len(statuses)}/{len(listings)} | COMPLETE {complete}", flush=True)
                     db.commit()
                     if start % 256 == 0:
                         export(db, args.output, listings, archived_links)

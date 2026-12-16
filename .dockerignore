@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!deploy/
+!deploy/**
+deploy/web/node_modules
+deploy/web/dist
+deploy/**/__pycache__
+!src/
+!src/bonbanh/
+!src/bonbanh/*.py
+!models/
+!models/xgboost_price.joblib
+!data/
+!data/bonbanh/
+!data/bonbanh/bonbanh_eda_clean.csv
+!data/bonbanh/bonbanh_modeling.csv

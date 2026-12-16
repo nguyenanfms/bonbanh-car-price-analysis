@@ -1,0 +1,67 @@
+x-python: &python
+  build: .
+  environment:
+    DATABASE_URL: postgresql://analytics:analytics@db/analytics
+    REDIS_URL: redis://redis:6379/0
+    BONBANH_ADMIN_PASSWORD: ${BONBANH_ADMIN_PASSWORD:-}
+  volumes:
+    - analytics-state:/state
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+    ports:
+      - "127.0.0.1:${BONBANH_PORT:-8766}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+  api:
+    <<: *python
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+  worker:
+    <<: *python
+    command: ["celery", "-A", "jobs:queue", "worker", "--pool=solo", "--concurrency=1", "--loglevel=INFO"]
+    stop_grace_period: 30s
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: analytics
+      POSTGRES_PASSWORD: analytics
+      POSTGRES_DB: analytics
+    volumes:
+      - analytics-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U analytics -d analytics"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - analytics-queue:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  analytics-state:
+  analytics-db:
+  analytics-queue:

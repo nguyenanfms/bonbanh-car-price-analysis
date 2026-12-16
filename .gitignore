@@ -7,6 +7,7 @@ __pycache__/
 *.sqlite*
 .env
 .env.*
+!.env.example
 
 /archive/
 /tmp/

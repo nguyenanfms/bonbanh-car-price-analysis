@@ -99,7 +99,7 @@ def clean_listing(row):
     }
 
 
-def export(output, pages, first, finished, rechecked, current_index):
+def export(output, pages, first, finished, rechecked, current_index, max_pages=None):
     listings = {}
     for page in sorted(pages):
         for row in pages[page]['rows']:
@@ -120,15 +120,16 @@ def export(output, pages, first, finished, rechecked, current_index):
     counts = [page['site_count'] for page in pages.values()]
     totals = [page['total_pages'] for page in pages.values()]
     raw_rows = sum(len(page['rows']) for page in pages.values())
+    target_pages = min(current_index['total_pages'], max_pages or current_index['total_pages'])
     stats = {
-        'source': BASE + 'oto', 'scope': 'current_public_sales_index_new_and_used',
+        'source': BASE + 'oto', 'scope': 'front_pages' if max_pages else 'current_public_sales_index_new_and_used',
         'pages_at_start': first['total_pages'], 'listings_at_start': first['site_count'],
         'pages_site_range': [min(totals), max(totals)],
         'listings_site_range': [min(counts), max(counts)],
         'pages_collected': len(pages), 'pages_at_index_check': current_index['total_pages'],
         'listings_at_index_check': current_index['site_count'],
         'index_check_at': current_index['rows'][0]['thoi_diem_thu_thap'],
-        'missing_pages': sorted(set(range(1, current_index['total_pages'] + 1)) - pages.keys()),
+        'missing_pages': sorted(set(range(1, target_pages + 1)) - pages.keys()),
         'raw_rows_first_pass': raw_rows, 'unique_first_pass': first_pass_unique,
         'repeated_rows_first_pass': raw_rows - first_pass_unique,
         'pages_rechecked': sorted(rechecked),
@@ -142,7 +143,7 @@ def export(output, pages, first, finished, rechecked, current_index):
         ),
     }
     save(output / 'quality.json', stats)
-    print(f"PAGES {len(pages)}/{current_index['total_pages']} | UNIQUE {len(listings)}", flush=True)
+    print(f"PAGES {len(pages)}/{target_pages} | UNIQUE {len(listings)}", flush=True)
 
 
 def main():
@@ -150,7 +151,10 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--recheck', action='store_true', help='Revisit pages with moving listings')
     parser.add_argument('--recheck-front', type=int, default=12, help='Number of front pages to revisit')
+    parser.add_argument('--max-pages', type=int, help='Limit collection to the first N pages')
     args = parser.parse_args()
+    if args.max_pages is not None and args.max_pages < 1:
+        parser.error('--max-pages must be positive')
     cache = args.output / 'pages'
     cache.mkdir(parents=True, exist_ok=True)
     pages = {int(file.stem): json.loads(file.read_text(encoding='utf-8')) for file in cache.glob('*.json')}
@@ -163,12 +167,14 @@ def main():
         pages[1] = current_index
         save(cache / '0001.json', pages[1])
     first = pages[1]
+    seen_ids = {row['ma_tin'] for data in pages.values() for row in data['rows']}
 
     finished = False
     try:
         with ThreadPoolExecutor(max_workers=4) as pool:
             while True:
-                last = current_index['total_pages']
+                last = min(current_index['total_pages'], args.max_pages or current_index['total_pages'])
+                print(f"PAGES {len(pages)}/{last} | UNIQUE {len(seen_ids)}", flush=True)
                 missing = [page for page in range(1, last + 1) if page not in pages]
                 if not missing:
                     finished = True
@@ -179,11 +185,13 @@ def main():
                         page = data['page']
                         save(cache / f'{page:04}.json', data)
                         pages[page] = data
+                        seen_ids.update(row['ma_tin'] for row in data['rows'])
+                        print(f"PAGES {len(pages)}/{last} | UNIQUE {len(seen_ids)}", flush=True)
                 except ValueError:
                     current_index = read_page(1)
-                    if current_index['total_pages'] >= last:
+                    if min(current_index['total_pages'], args.max_pages or current_index['total_pages']) >= last:
                         raise
-                export(args.output, pages, first, finished, rechecked, current_index)
+                export(args.output, pages, first, finished, rechecked, current_index, args.max_pages)
             if args.recheck:
                 if first is not current_index and 1 not in rechecked:
                     save(followup / '0001.json', current_index)
@@ -195,7 +203,7 @@ def main():
                     save(followup / f'{page:04}.json', data)
                     rechecked[page] = data
     finally:
-        export(args.output, pages, first, finished, rechecked, current_index)
+        export(args.output, pages, first, finished, rechecked, current_index, args.max_pages)
 
 
 if __name__ == '__main__':

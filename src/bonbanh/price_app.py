@@ -1,11 +1,14 @@
 """Local interactive price estimation using the trained XGBoost model."""
+import argparse
 import html
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlsplit
 
 import joblib
 import pandas as pd
+
+from dashboard import dashboard_page, dashboard_version
 
 PROJECT = Path(__file__).resolve().parents[2]
 bundle = joblib.load(PROJECT / "models" / "xgboost_price.joblib")
@@ -42,13 +45,20 @@ h1{{color:#164db5}} .grid{{display:grid;grid-template-columns:repeat(auto-fit,mi
 label{{display:grid;gap:6px}}input{{padding:10px;border:1px solid #cad6e9;border-radius:7px;font:inherit;min-width:0}}
 button{{margin-top:24px;background:#245dd2;color:white;border:0;border-radius:8px;padding:12px 28px;font:inherit;cursor:pointer}}
 .result{{padding:16px;background:#eaf2ff;border-radius:10px;margin:16px 0;font-size:20px}}
-</style><main><h1>Dự đoán giá rao xe cũ</h1><p>Nhập thông số xe. Các trường trống được xử lý theo dữ liệu huấn luyện.</p>
+</style><main><nav aria-label="Trang"><a href="/dashboard">Tổng quan tin rao</a></nav>
+<h1>Dự đoán giá rao xe cũ</h1><p>Nhập thông số xe. Các trường trống được xử lý theo dữ liệu huấn luyện.</p>
 {f'<div class="result">{html.escape(message)}</div>' if message else ''}
 <form method="post"><div class="grid">{''.join(fields)}</div><button>Dự đoán giá</button>
 <button type="submit" formmethod="get" formaction="/random">Chọn xe ngẫu nhiên</button></form></main></html>"""
 
 
 def predict(values):
+    frame = prediction_input(values, bundle)
+    return max(float(bundle["model"].predict(frame)[0]), 0)
+
+
+def prediction_input(values, artifact):
+    schema = artifact["schema"]
     row = {name: values.get(name, "").strip() or "missing" for name in labels}
     medians = schema["train_medians"]
     year_text = values.get("year", "").strip()
@@ -73,13 +83,25 @@ def predict(values):
     row["engine_l_is_electric"] = int(electric)
     row["engine_l_is_missing"] = int(not electric and not engine)
     row["engine_l"] = 0 if electric else float(engine) if engine else medians["engine_l"]
-    result = float(bundle["model"].predict(pd.DataFrame([row])[bundle["features"]])[0])
-    return max(result, 0)
+    return pd.DataFrame([row])[artifact["features"]]
 
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        if self.path.split("?", 1)[0] == "/random":
+        request = urlsplit(self.path)
+        if request.path in ("/dashboard", "/dashboard/version"):
+            try:
+                if request.path == "/dashboard":
+                    self.respond(dashboard_page(parse_qs(request.query)))
+                else:
+                    self.respond(dashboard_version(), content_type="text/plain; charset=utf-8")
+            except (OSError, ValueError) as error:
+                self.log_error("Không đọc được dữ liệu dashboard: %s", error)
+                self.respond("Dữ liệu tổng quan tạm thời chưa sẵn sàng.", status=503,
+                             content_type="text/plain; charset=utf-8")
+            return
+
+        if request.path == "/random":
             sample = data.sample(n=1).iloc[0]
             values = {
                 key: str(sample[key])
@@ -107,15 +129,21 @@ class Handler(BaseHTTPRequestHandler):
             message = str(error)
         self.respond(page(message, values))
 
-    def respond(self, body):
+    def respond(self, body, status=200, content_type="text/html; charset=utf-8"):
         encoded = body.encode("utf-8")
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(encoded)))
         self.end_headers()
         self.wfile.write(encoded)
 
 
 if __name__ == "__main__":
-    print("Mở http://127.0.0.1:8765 để dự đoán giá", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", 8765), Handler).serve_forever()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--host", default="127.0.0.1")
+    args = parser.parse_args()
+    with ThreadingHTTPServer((args.host, args.port), Handler) as server:
+        print(f"Mở http://127.0.0.1:{server.server_port}/dashboard", flush=True)
+        server.serve_forever()

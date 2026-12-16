@@ -2,6 +2,16 @@
 
 DS111.R11 analyzes asking prices on [Bonbanh](https://bonbanh.com/oto). The December 7, 2026 dataset contains 27,899 listings. The modeling dataset uses 22,434 used-car listings marked active or sold with valid asking prices.
 
+## Docker demo
+
+With Docker Desktop running, start the demo from this repository root.
+
+```powershell
+docker compose up -d --build --wait
+```
+
+Open the [dashboard](http://127.0.0.1:8766/dashboard). The image includes the sample data and the baseline XGBoost model. The total value of sold listings is the sum of their asking prices. See the [deployment guide](deploy/README.md) for admin access and data storage.
+
 ## Data collection
 
 ![Four steps from fetching Bonbanh listings to exporting a CSV](assets/bonbanh-collection-overview.png)
