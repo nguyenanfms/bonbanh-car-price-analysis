@@ -60,21 +60,21 @@ Mở [Bonbanh.pbip](power-bi/Bonbanh.pbip) bằng Power BI Desktop và chọn **
 
 ## Kết quả mô hình
 
-XGBoost có thêm dung tích động cơ đạt sai số tuyệt đối trung bình (MAE) thấp nhất trên tập xác thực. Trên tập kiểm thử, MAE của mô hình thấp hơn khoảng 30% so với mốc trung vị theo nhóm.
+XGBoost có thêm dung tích động cơ đạt sai số tuyệt đối trung bình (MAE) thấp nhất trên tập xác thực. Trên tập kiểm thử, MAE của mô hình thấp hơn khoảng 32% so với mốc trung vị theo nhóm.
 
 | Mô hình | MAE xác thực (triệu đồng) | MAE kiểm thử (triệu đồng) |
 | --- | ---: | ---: |
-| XGBoost điều chỉnh + dung tích | **70,39** | **73,23** |
-| XGBoost điều chỉnh Bonbanh | 73,11 | 75,07 |
-| XGBoost theo cấu hình Chợ Tốt | 79,02 | 77,29 |
+| XGBoost điều chỉnh + dung tích | **67,00** | **70,73** |
+| XGBoost điều chỉnh Bonbanh | 69,54 | 71,11 |
+| XGBoost theo cấu hình Chợ Tốt | 76,41 | 75,10 |
 | Random Forest | 89,22 | 89,84 |
-| XGBoost mặc định | 107,08 | 107,64 |
+| XGBoost mặc định | 106,75 | 106,32 |
 | CatBoost cơ bản | 105,33 | 114,42 |
 | CatBoost thêm mô tả | 109,78 | 114,48 |
 | Trung vị theo nhóm | 120,11 | 104,51 |
 | Ridge | 134,50 | 127,54 |
 
-Xem [notebook huấn luyện](notebooks/modeling.ipynb) để đọc kết quả theo nhóm giá, phần giải thích bằng SHAP và thử nghiệm khoảng Q25–Q75.
+Bảng lấy số từ đầu ra `notebooks/modeling.ipynb` trong bản làm việc. [Notebook trên GitHub](notebooks/modeling.ipynb) lưu kết quả của một lần chạy khác.
 
 ## Gán nhãn mô tả
 
