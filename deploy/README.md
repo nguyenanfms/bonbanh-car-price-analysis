@@ -1,32 +1,48 @@
-# Bonbanh Analytics
+# Deploy Bonbanh Analytics
 
-Ứng dụng đồ án DS111. Nguồn tin là [Bonbanh.com](https://bonbanh.com/oto). Giao diện và các chỉ số tham khảo báo cáo Power BI trong repo.
+Bản Docker của đồ án DS111 dùng dữ liệu từ [Bonbanh.com](https://bonbanh.com/oto). Ứng dụng có dữ liệu mẫu và model XGBoost để mở dashboard và dự đoán ngay sau khi chạy.
 
-Chạy từ thư mục `car'sprice_analysis` sau khi Docker Desktop đã chạy:
+## Chạy trên máy
+
+Mở Docker Desktop rồi chạy từ thư mục gốc `car'sprice_analysis`, nơi có `compose.yaml`.
 
 ```powershell
+Copy-Item -LiteralPath .env.example -Destination .env
 docker compose up -d --build
 ```
 
-Mở [Bonbanh Analytics](http://localhost:8766/dashboard). Trang định giá và dự đoán dùng dữ liệu mẫu và XGBoost có sẵn. Xem [OpenAPI](http://localhost:8766/api/openapi.json) khi ứng dụng đang chạy.
+Nếu đã có `.env`, dùng lại tệp đó. Đặt `BONBANH_ADMIN_PASSWORD` để bật thao tác quản trị. Dùng `BONBANH_PORT` nếu cần đổi cổng mặc định `8766`. Trên VPS, giữ cổng nội bộ và truy cập qua reverse proxy HTTPS.
 
-Trang **Bộ dữ liệu** hiển thị ngày đăng lấy từ trang Bonbanh và ngày tin được ghi nhận vào bộ dữ liệu. Có thể lọc theo từng loại ngày. Tệp `bonbanh_posted_dates.csv` lưu mã tin và ngày đăng trích từ checkpoint của đợt mẫu. Tin thiếu ngày đăng hiển thị dấu gạch ngang.
+Mở [Tổng quan](http://localhost:8766/dashboard) hoặc xem [OpenAPI](http://localhost:8766/api/openapi.json).
 
-Thêm `BONBANH_ADMIN_PASSWORD` vào tệp `.env` để bật các thao tác quản trị. Dùng mật khẩu riêng cho ứng dụng. Nếu cổng mặc định đã được sử dụng, đặt `BONBANH_PORT` trong cùng tệp. Khi triển khai trên VPS, đặt cổng loopback sau reverse proxy HTTPS.
+## Luồng dữ liệu
 
-Trong **Data Pipeline**, đăng nhập và chọn **Bổ sung tin mới**. Worker quét toàn bộ danh sách công khai hiện có, đối chiếu mã tin với PostgreSQL và chỉ tải chi tiết, tiền xử lý các mã chưa lưu. Khoảng kiểm tra tính từ ngày checkpoint gần nhất đến lúc bắt đầu đợt quét theo giờ Việt Nam, bao gồm ngày checkpoint. Nếu tìm thấy tin còn truy cập được ngoài khoảng này, worker cũng bổ sung và thống kê theo ngày đăng thực tế.
+```mermaid
+flowchart LR
+    Browser["Trình duyệt"] --> Web["Web · React / Nginx"]
+    Web --> API["FastAPI"]
+    API --> DB[("PostgreSQL")]
+    API --> Redis["Hàng đợi · Redis"]
+    Redis --> Worker["Celery worker"]
+    Worker --> Source["Bonbanh.com"]
+    Worker --> DB
+    Worker --> State[("Volume · checkpoint và model")]
+```
 
-PostgreSQL lưu checkpoint cùng giao dịch công bố. Lần đầu lấy mốc từ bộ dữ liệu ngày 07/12/2026. Khi thiếu trang hoặc gặp lỗi có thể thử lại, worker giữ mốc cũ. Chọn **Tiếp tục** để dùng lại trang đã tải và checkpoint SQLite của đợt đó. HTTP 404 và 410 được tính riêng là tin đã biến mất khỏi nguồn. Số tin mới theo ngày nằm trong **Lịch sử tác vụ**. Ngày có 0 tin mới chỉ phản ánh kết quả của đợt quét danh sách công khai.
+## Dùng dashboard
 
-Nhập CSV bổ sung có thể cập nhật các mã tin đã có. Chế độ thay toàn bộ dùng dữ liệu của đợt thu thập làm bản dữ liệu mới. Dashboard tải lại dữ liệu sau khi giao dịch công bố hoàn tất. Kiểm tra log bằng `docker compose logs worker`.
+- **Bộ dữ liệu** lọc theo ngày đăng hoặc ngày ghi nhận.
+- **Data Pipeline** bổ sung tin theo checkpoint và có thể cập nhật tin cũ qua CSV. Chọn **Tiếp tục** để chạy lại từ tiến độ đã lưu. Xem số tin mới theo ngày trong **Lịch sử tác vụ**.
+- **Cập nhật trạng thái** trên Tổng quan kiểm tra các tin đang rao hoặc chưa xác minh. Dashboard cập nhật sau mỗi nhóm. Worker chỉ đánh dấu đã bán khi trang gốc xác nhận đúng mã tin.
+- **Quản lý model** cho phép huấn luyện, xem MAE, RMSE và R², rồi chọn phiên bản để dùng. Trang dự đoán hiển thị đóng góp SHAP của từng biến. Khoảng giá tham khảo cần ít nhất 10 tin rao tương đồng.
 
-Nút **Kiểm tra xe đã bán** đọc trực tiếp URL gốc của toàn bộ tin đang rao hoặc chưa xác minh trong bộ dữ liệu tại lúc bắt đầu. Worker lưu danh sách, kiểm tra theo nhóm tối đa 300 tin và công bố mỗi nhóm thành công lên Tổng quan. Khi dừng hoặc gặp lỗi, chọn **Tiếp tục** để đọc lại từ nhóm đang dở. Chỉ tín hiệu đã bán trên trang đúng mã tin mới chuyển trạng thái. Tin thiếu liên kết hoặc không mở được được báo riêng. Checkpoint thu thập tin mới giữ nguyên. API quản trị `POST /api/admin/status-checks` mặc định kiểm tra toàn bộ và có tham số `limit` tùy chọn cho lượt thử từ 1 đến 1000.
+Tốc độ kiểm tra mặc định là 2 yêu cầu/giây, với tối đa 8 kết nối. Hai giá trị này nằm trong `BONBANH_STATUS_RPS` và `BONBANH_STATUS_CONNECTIONS`. Chỉ tăng tốc khi nguồn cho phép. Quét toàn bộ hiện chưa đạt mốc 20 phút. API `POST /api/admin/status-checks` có tham số `limit` từ 1 đến 1000 để thử trên một nhóm nhỏ.
 
-Trong **Quản lý model**, bắt đầu huấn luyện, xem MAE, RMSE và R² trên tập kiểm thử, rồi chọn phiên bản cần kích hoạt. XGBoost tính đóng góp SHAP trực tiếp từ cùng cây dùng để dự đoán. Khoảng giá tham khảo lấy Q1, trung vị và Q3 của ít nhất 10 xe cũ đang rao cùng hãng, dòng, phiên bản, năm và nhóm 20.000 km.
+## Xem log và dừng
 
-PostgreSQL lưu dữ liệu đã công bố, lịch sử thay đổi và danh mục model. Volume trạng thái lưu checkpoint, dữ liệu thô và model huấn luyện. Redis giữ hàng đợi. `docker compose down` giữ các volume để lần chạy tiếp theo dùng lại.
-### Tốc độ kiểm tra trạng thái
+```powershell
+docker compose logs worker
+docker compose down
+```
 
-Nút **Cập nhật trạng thái** trên Tổng quan dùng cùng tác vụ với Data Pipeline. Người xem thấy tiến độ và quản trị viên có thể chạy, dừng hoặc tiếp tục. Tổng quan cập nhật sau mỗi nhóm đã ghi vào PostgreSQL.
-
-Worker dùng một phiên HTTP với kết nối tái sử dụng. `BONBANH_STATUS_RPS` mặc định là 2 yêu cầu/giây và `BONBANH_STATUS_CONNECTIONS` mặc định là 8 kết nối. Worker tuân theo giới hạn robots.txt nếu nguồn công bố. Chỉ tăng cấu hình sau khi Bonbanh cho phép tốc độ cao hơn. Với khoảng 32.183 tin, mức tối thiểu lý thuyết để đạt 20 phút là gần 27 tin/giây. Kết quả chỉ đạt mục tiêu khi tất cả mã tin trong phạm vi đều được xác minh trong dưới 20 phút.
+`docker compose down` giữ các volume chứa dữ liệu, checkpoint và model. Tránh dùng `--volumes` nếu muốn giữ chúng cho lần chạy sau.
