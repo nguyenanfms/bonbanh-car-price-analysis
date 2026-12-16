@@ -10,7 +10,11 @@ With Docker Desktop running, start the demo from this repository root.
 docker compose up -d --build --wait
 ```
 
-Open the [dashboard](http://127.0.0.1:8766/dashboard). The image includes the sample data and the baseline XGBoost model. The total value of sold listings is the sum of their asking prices. See the [deployment guide](deploy/README.md) for admin access and data storage.
+Bản Docker có sẵn dữ liệu mẫu và model XGBoost. Chỉ số tổng giá trị xe đã bán cộng theo giá rao. Xem [hướng dẫn chạy Docker](deploy/README.md) để cấu hình và vận hành.
+
+![Ảnh chụp trang Tổng quan của Bonbanh Analytics](deploy/overview.jpg)
+
+*Ảnh minh họa chụp sau khi chốt dữ liệu cho EDA. Dashboard trong ảnh đã có dữ liệu cập nhật trên web. EDA dùng bộ 27.899 tin ngày 07/12/2026.*
 
 ## Data collection
 

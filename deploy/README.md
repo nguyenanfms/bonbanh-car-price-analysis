@@ -1,17 +1,34 @@
-# Deploy Bonbanh Analytics
+# Chạy Bonbanh Analytics bằng Docker
 
-Bản Docker của đồ án DS111 dùng dữ liệu từ [Bonbanh.com](https://bonbanh.com/oto). Ứng dụng có sẵn dữ liệu mẫu và model XGBoost để xem thị trường xe và dự đoán giá.
+## Chạy lần đầu
 
-![Ảnh chụp trang Tổng quan của Bonbanh Analytics](./overview.jpg)
-
-## Chạy trên máy
-
-Mở Docker Desktop rồi chạy lệnh trong thư mục có `compose.yaml`.
+Mở Docker Desktop và mở PowerShell ở thư mục gốc chứa `compose.yaml`. Nếu cần đăng nhập quản trị, tạo `.env` từ tệp mẫu rồi mở tệp để đặt `BONBANH_ADMIN_PASSWORD`. Giữ lại `.env` nếu đã có.
 
 ```powershell
-docker compose up -d --build
+if (-not (Test-Path -LiteralPath .env)) {
+    Copy-Item -LiteralPath .env.example -Destination .env
+}
+docker compose up -d --build --wait
 ```
 
-Web chạy mặc định ở cổng `8766`. Để bật thao tác quản trị, tạo `.env` từ `.env.example` nếu chưa có rồi đặt `BONBANH_ADMIN_PASSWORD`.
+Web mặc định dùng cổng `8766`. Nếu cổng đã có ứng dụng khác dùng, đổi `BONBANH_PORT` trong `.env` trước khi khởi động. Docker nạp dữ liệu mẫu và model khi chạy lần đầu.
 
-Dùng `docker compose down` để dừng và giữ lại dữ liệu, checkpoint và model.
+## Mở lại hoặc cập nhật bản chạy
+
+Mở Docker Desktop trước. Nếu đã build và chưa sửa mã nguồn, dùng lại image hiện có.
+
+```powershell
+docker compose up -d --wait
+```
+
+Sau khi cập nhật mã, chạy lại bằng `docker compose up -d --build --wait`.
+
+## Kiểm tra và dừng
+
+```powershell
+docker compose ps
+docker compose logs --tail 100 api worker
+docker compose down
+```
+
+Lệnh `down` giữ lại các volume chứa dữ liệu, checkpoint và model. Khi cần tạm dừng container để mở lại, dùng `docker compose stop` rồi `docker compose start`.

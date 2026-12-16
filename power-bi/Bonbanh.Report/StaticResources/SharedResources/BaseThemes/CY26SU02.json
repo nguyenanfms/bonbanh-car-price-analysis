@@ -12,5 +12,43 @@
   ],
   "background": "#FFFFFF",
   "foreground": "#14253D",
-  "tableAccent": "#225BD7"
+  "tableAccent": "#225BD7",
+  "textClasses": {
+    "label": {
+      "fontFace": "Times New Roman"
+    },
+    "title": {
+      "fontFace": "Times New Roman"
+    },
+    "header": {
+      "fontFace": "Times New Roman"
+    },
+    "callout": {
+      "fontFace": "Times New Roman"
+    },
+    "boldLabel": {
+      "fontFace": "Times New Roman"
+    },
+    "semiboldLabel": {
+      "fontFace": "Times New Roman"
+    },
+    "largeLabel": {
+      "fontFace": "Times New Roman"
+    },
+    "smallLabel": {
+      "fontFace": "Times New Roman"
+    },
+    "lightLabel": {
+      "fontFace": "Times New Roman"
+    },
+    "largeTitle": {
+      "fontFace": "Times New Roman"
+    },
+    "largeLightLabel": {
+      "fontFace": "Times New Roman"
+    },
+    "smallLightLabel": {
+      "fontFace": "Times New Roman"
+    }
+  }
 }
