@@ -43,27 +43,35 @@ The modeling dataset keeps five features extracted from seller descriptions. B�
 
 ## Power BI
 
-The team's portable dashboard is available in [power-bi/](power-bi/README.md). The seller scenario also includes the project below.
+Mở [Bonbanh.pbip](power-bi/Bonbanh.pbip) bằng Power BI Desktop và chọn **Refresh** để nạp dữ liệu đã nhúng. Hai ảnh dưới đây dùng bộ dữ liệu ngày 07/12/2026, cùng mốc với EDA.
 
-Open `power-bi/Bonbanh.pbip` in Power BI Desktop and refresh the embedded dataset. The price guide uses active used-car listings.
+### Tổng quan thị trường
 
-## Kết quả
+![Power BI hiển thị số tin rao, tin đã bán và phân bố giá](assets/powerbi-overview.jpg)
 
-| Mô hình | MAE validation | MAE test |
+### Định giá tham khảo
+
+![Power BI so sánh giá rao của 19 tin Ford Ranger tương đồng](assets/powerbi-price-guide.jpg)
+
+## Kết quả mô hình
+
+XGBoost có thêm dung tích động cơ đạt MAE thấp nhất trên tập validation (**70,39 triệu đồng**) và được chọn để đánh giá trên tập test. MAE test là **73,23 triệu đồng**, thấp hơn khoảng 30% so với mốc trung vị theo nhóm.
+
+![Biểu đồ so sánh MAE validation và test của chín mô hình dự đoán giá xe](assets/model-mae.png)
+
+| Mô hình | MAE validation (triệu đồng) | MAE test (triệu đồng) |
 | --- | ---: | ---: |
-| XGBoost điều chỉnh + dung tích | **57,22** | **70,53** |
-| XGBoost điều chỉnh Bonbanh | 63,47 | 72,15 |
-| XGBoost theo cấu hình bài Chợ Tốt | 70,37 | 83,94 |
-| Random Forest | 84,48 | 90,94 |
-| XGBoost mặc định | 105,40 | 109,49 |
-| CatBoost cơ bản | 110,13 | 113,77 |
-| Trung vị theo nhóm | 115,42 | 110,54 |
-| CatBoost thêm mô tả | 115,62 | 121,05 |
-| Ridge | 135,58 | 133,15 |
+| XGBoost điều chỉnh + dung tích | **70,39** | **73,23** |
+| XGBoost điều chỉnh Bonbanh | 73,11 | 75,07 |
+| XGBoost theo cấu hình Chợ Tốt | 79,02 | 77,29 |
+| Random Forest | 89,22 | 89,84 |
+| XGBoost mặc định | 107,08 | 107,64 |
+| CatBoost cơ bản | 105,33 | 114,42 |
+| CatBoost thêm mô tả | 109,78 | 114,48 |
+| Trung vị theo nhóm | 120,11 | 104,51 |
+| Ridge | 134,50 | 127,54 |
 
-MAE tính theo triệu đồng. Dòng in đậm là mô hình được chọn theo validation. Modeling phân tích sai số theo nhóm giá, giải thích mô hình đã chọn bằng SHAP và báo cáo thử nghiệm Q25–Q75. Khoảng Q25–Q75 của CatBoost bao phủ 43,0% trên test, dưới mức danh nghĩa 50%.
-
-Trong ca Carnival, nhóm gần nhất có 25 tin và 24 mã mô tả. Giá dự định 1.079 triệu nằm trong Q1–Q3 từ 1.075 đến 1.212 triệu, sát trung vị 1.080 triệu. Levene và Welch ANOVA theo đời cho p < 0,001 trong cùng phiên bản Carnival. [Kịch bản thực nghiệm](outputs/Kich_ban_thuc_nghiem_nguoi_ban.docx)
+Xem [notebook Modeling](notebooks/modeling.ipynb) để đọc phân tích sai số theo nhóm giá, SHAP và thử nghiệm khoảng Q25–Q75.
 
 ## Description labeling
 
