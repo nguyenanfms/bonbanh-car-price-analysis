@@ -87,6 +87,12 @@ def market(request: Request):
     verified = filtered.loc[filtered.listing_status.isin(["listed", "sold"])]
     sold = verified.loc[verified.listing_status.eq("sold")]
     price = verified.price_vnd.dropna() / 1_000_000
+    posted_dates = data.posted_date.dropna()
+    posting_trend = []
+    if not posted_dates.empty:
+        days = pd.date_range(end=posted_dates.max(), periods=30).strftime("%Y-%m-%d")
+        by_day = filtered.posted_date.value_counts()
+        posting_trend = [{"name": day, "value": int(by_day.get(day, 0))} for day in days]
     options = {}
     for key in FILTERS:
         candidates = filter_data(data, query, skip=key)[key].dropna().unique()
@@ -108,6 +114,7 @@ def market(request: Request):
             "median": float(price.median()) if len(price) else None,
         },
         "charts": {
+            "posting_trend": posting_trend,
             "brand": freq(verified.brand), "province": freq(verified.province),
             "body_type": freq(verified.body_type), "condition": freq(verified.condition),
             "year": [{"name": str(year), "value": int(count)} for year, count in

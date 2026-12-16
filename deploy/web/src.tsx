@@ -53,18 +53,28 @@ async function api<T>(path:string, options?:RequestInit):Promise<T>{
   return body as T;
 }
 
-function Chart({title,points,horizontal=false,unit="",kind="bar",onPick}:{title:string;points:Point[];horizontal?:boolean;unit?:string;kind?:"bar"|"line"|"donut";onPick?:(name:string)=>void}){
+function Chart({title,points,horizontal=false,unit="",kind="bar",onPick,className="",subtitle,highlight,dates=false,tone="#3975ef"}:{
+  title:string;points:Point[];horizontal?:boolean;unit?:string;kind?:"bar"|"line"|"donut";
+  onPick?:(name:string)=>void;className?:string;subtitle?:string;highlight?:string;dates?:boolean;tone?:string;
+}){
   const node = useRef<HTMLDivElement>(null);
   useEffect(()=>{
     const element=node.current;
     if (!element) return;
     const chart=init(element);
-    const categories={type:"category",data:points.map(point=>point.name),axisTick:{show:false},axisLine:{lineStyle:{color:"#dce4f0"}},axisLabel:{color:"#536177",hideOverlap:true}};
-    const values={type:"value",axisLabel:{color:"#536177",formatter:(value:number)=>fmt(value)},splitLine:{lineStyle:{color:"#edf0f6"}}};
+    const categories={type:"category",boundaryGap:kind!=="line",data:points.map(point=>point.name),
+      axisTick:{show:false},axisLine:{lineStyle:{color:"#dce4f0"}},
+      axisLabel:{color:"#536177",hideOverlap:true,fontSize:horizontal?10:11,
+        interval:horizontal||points.length<=6?0:"auto",width:horizontal?106:undefined,
+        overflow:horizontal?"truncate":undefined,
+        formatter:dates?(value:string)=>value.slice(5).split("-").reverse().join("/"):undefined}};
+    const values={type:"value",splitNumber:horizontal?3:4,
+      axisLabel:{color:"#536177",hideOverlap:true,fontSize:11,formatter:(value:number)=>fmt(value)},
+      splitLine:{lineStyle:{color:"#edf0f6"}}};
     const option={
       animation:!matchMedia("(prefers-reduced-motion: reduce)").matches,
       grid:{left:8,right:22,bottom:8,top:18,containLabel:true},
-      color:["#3975ef","#49aeab","#94a3b8"],
+      color:kind==="donut"?["#3975ef","#159c8b","#d68b24"]:[tone],
       tooltip:{trigger:kind==="donut"?"item":"axis",valueFormatter:(value:number)=>fmt(value)+unit},
       xAxis:horizontal?values:categories,yAxis:horizontal?{...categories,inverse:true}:values,
     };
@@ -73,17 +83,21 @@ function Chart({title,points,horizontal=false,unit="",kind="bar",onPick}:{title:
       chart.setOption({...pieOption,series:[{type:"pie",radius:["59%","81%"],avoidLabelOverlap:true,
         label:{show:false},itemStyle:{borderColor:"#fff",borderWidth:3,borderRadius:6},data:points}]});
     }else{
-      chart.setOption({...option,series:kind==="line"?[{type:"line",smooth:.3,symbolSize:6,
-        areaStyle:{color:"rgba(57,117,239,.09)"},data:points.map(point=>point.value)}]:
+      chart.setOption({...option,series:kind==="line"?[{type:"line",smooth:.25,symbolSize:6,showSymbol:!dates,
+        lineStyle:{width:3,color:tone},
+        areaStyle:{color:{type:"linear",x:0,y:0,x2:0,y2:1,colorStops:[
+          {offset:0,color:tone+"4d"},{offset:1,color:tone+"05"}]}},data:points.map(point=>point.value)}]:
         [{type:"bar",barMaxWidth:46,data:points.map(point=>({value:point.value,
-          itemStyle:{color:point.value<0?"#ce634a":horizontal?"#3975ef":"#4d78e0",borderRadius:horizontal?[0,4,4,0]:[5,5,0,0]}}))}]});
+          itemStyle:{color:point.value<0?"#ce634a":tone,borderRadius:horizontal?[0,4,4,0]:[5,5,0,0]}}))}]});
     }
     if(onPick)chart.on("click","series",event=>onPick(event.name));
     const observer=new ResizeObserver(()=>chart.resize());
     observer.observe(element);
     return ()=>{observer.disconnect();chart.dispose();};
-  },[points,horizontal,unit,kind,onPick]);
-  return <section className={"panel report-chart"+(kind==="donut"?" report-donut":"")}><h2>{title}</h2>{points.length ? <><div className="chart" ref={node} role="img" aria-label={title+" — "+points.map(point=>point.name+" "+fmt(point.value)).join(", ")}/>
+  },[points,horizontal,unit,kind,onPick,dates,tone]);
+  return <section className={["panel","report-chart",kind==="donut"?"report-donut":"",className].filter(Boolean).join(" ")}>
+    <div className="chart-heading"><div><h2>{title}</h2>{subtitle&&<p>{subtitle}</p>}</div>{highlight&&<strong>{highlight}</strong>}</div>
+    {points.length ? <><div className="chart" ref={node} role="img" aria-label={title+" — "+points.map(point=>point.name+" "+fmt(point.value)).join(", ")}/>
     {kind==="donut"&&<ul className="chart-key">{points.map(point=><li key={point.name}><span>{point.name}</span><strong>{fmt(point.value)}</strong></li>)}</ul>}</> : <p>Không có dữ liệu phù hợp.</p>}</section>;
 }
 
@@ -96,27 +110,35 @@ function MarketReport({market,onFilter}:{market:Market;onFilter:(key:string,name
     ["Tỷ lệ đã bán",metrics.verified?fmt(100*(metrics.sold??0)/metrics.verified)+"%":"—",fmt(metrics.sold)+" tin đã bán"],
     ["Tổng giá trị xe đã bán",metrics.sold_value_vnd==null?"—":fmt(metrics.sold_value_vnd/1e9)+" tỷ ₫","Cộng theo giá rao"],
   ];
-  return <>
-    <dl className="report-metrics">{cards.map(([name,value,detail])=><div key={name}><dt>{name}</dt><dd>{value}</dd><span>{detail}</span></div>)}</dl>
-    <div className="report-lead">
-      <Chart title="Phân bố giá rao (triệu đồng)" points={charts.price} unit=" tin"/>
-      <Chart title="Cơ cấu xe đang rao và đã bán" points={charts.condition} kind="donut" unit=" tin" onPick={name=>onFilter("condition",name)}/>
+  const trend=charts.posting_trend??[];
+  const period=trend.length?recordedDate(trend[0].name)+" – "+recordedDate(trend[trend.length-1].name):undefined;
+  const statusPoints=charts.status.map(point=>({...point,name:label(point.name)}));
+  return <div className="market-report">
+    <dl className="report-metrics">{cards.map(([name,value,detail])=><div key={name}>
+      <dt>{name}</dt><dd>{value}</dd><span>{detail}</span>
+    </div>)}</dl>
+    <div className="market-grid">
+      <Chart className="market-trend" title="Xu hướng tin đăng" points={trend} kind="line" dates
+        subtitle={period} highlight={trend.length?fmt(trend.reduce((total,point)=>total+point.value,0))+" tin":undefined} unit=" tin"/>
+      <Chart className="market-status" title="Trạng thái tin rao" points={statusPoints} kind="donut" unit=" tin"
+        onPick={name=>{const match=charts.status.find(point=>label(point.name)===name);if(match)onFilter("listing_status",match.name);}}/>
+      <Chart title="Hãng có nhiều tin nhất" points={charts.brand.slice(0,8)} horizontal unit=" tin"
+        onPick={name=>onFilter("brand",name)}/>
+      <Chart title="Phân bố giá rao" subtitle="Triệu đồng" points={charts.price} tone="#159c8b" unit=" tin"/>
+      <Chart title="Tỉnh thành có nhiều tin nhất" points={charts.province.slice(0,8)} horizontal tone="#5b62d9" unit=" tin"
+        onPick={name=>onFilter("province",name)}/>
     </div>
-    <section className="report-group"><h2>Nguồn cung</h2><div className="charts">
-      <Chart title="Hãng có nhiều tin nhất" points={charts.brand} horizontal unit=" tin" onPick={name=>onFilter("brand",name)}/>
-      <Chart title="Tỉnh thành có nhiều tin nhất" points={charts.province} horizontal unit=" tin" onPick={name=>onFilter("province",name)}/>
-      <Chart title="Số tin theo năm sản xuất" points={charts.year} kind="line" unit=" tin" onPick={name=>onFilter("year",name)}/>
-      <Chart title="Phân bố số km đã đi" points={charts.mileage} unit=" tin"/>
-      <Chart title="Số tin theo kiểu thân xe" points={charts.body_type} horizontal unit=" tin" onPick={name=>onFilter("body_type",name)}/>
-      <Chart title="Trạng thái tin rao" points={charts.status.map(point=>({...point,name:label(point.name)}))} kind="donut" unit=" tin"/>
-    </div></section>
-    <section className="report-group"><h2>Mặt bằng giá</h2><div className="charts">
-      <Chart title="Giá trung vị theo hãng" points={charts.brand_price} horizontal unit=" triệu ₫" onPick={name=>onFilter("brand",name)}/>
-      <Chart title="Giá trung vị theo tỉnh thành" points={charts.province_price} horizontal unit=" triệu ₫" onPick={name=>onFilter("province",name)}/>
-      <Chart title="Giá trung vị theo kiểu thân xe" points={charts.body_price} horizontal unit=" triệu ₫" onPick={name=>onFilter("body_type",name)}/>
-      <Chart title="Mức độ đầy đủ của dữ liệu" points={charts.quality} horizontal unit=" tin"/>
-    </div></section>
-  </>;
+    <section className="market-grid market-extra" aria-label="Các biểu đồ thị trường khác">
+        <Chart title="Tình trạng xe" points={charts.condition} kind="donut" unit=" tin" onPick={name=>onFilter("condition",name)}/>
+        <Chart title="Số tin theo năm sản xuất" points={charts.year} kind="line" unit=" tin" onPick={name=>onFilter("year",name)}/>
+        <Chart title="Phân bố số km đã đi" points={charts.mileage} tone="#159c8b" unit=" tin"/>
+        <Chart title="Số tin theo kiểu thân xe" points={charts.body_type} horizontal unit=" tin" onPick={name=>onFilter("body_type",name)}/>
+        <Chart title="Giá trung vị theo hãng" points={charts.brand_price} horizontal unit=" triệu ₫" onPick={name=>onFilter("brand",name)}/>
+        <Chart title="Giá trung vị theo tỉnh thành" points={charts.province_price} horizontal unit=" triệu ₫" onPick={name=>onFilter("province",name)}/>
+        <Chart title="Giá trung vị theo kiểu thân xe" points={charts.body_price} horizontal unit=" triệu ₫" onPick={name=>onFilter("body_type",name)}/>
+        <Chart title="Mức độ đầy đủ của dữ liệu" points={charts.quality} horizontal tone="#159c8b" unit=" tin"/>
+    </section>
+  </div>;
 }
 
 function Listings({rows,onPick}:{rows:Row[];onPick?:(row:Row)=>void}){
@@ -406,10 +428,10 @@ function App(){
   return <div className="shell"><aside className="sidebar"><a className="identity" href="/dashboard"><span className="mark" aria-hidden="true">B</span><span>Bonbanh<span className="identity-sub">Analytics · DS111</span></span></a>
     <nav aria-label="Điều hướng">{nav.map(([path,name])=><a href={"/"+path} key={path} aria-current={view===path?"page":undefined} onClick={event=>{event.preventDefault();go(path);}}>{name}</a>)}</nav>
     <a className="source" href="https://bonbanh.com/oto" target="_blank" rel="noreferrer">Nguồn dữ liệu · Bonbanh.com ↗</a>
-  </aside><main><header><h1>{title}</h1>
+  </aside><main className={view==="dashboard"?"dashboard-main":undefined}><header><h1>{title}</h1>
   {market&&<div className="metadata"><span>Cập nhật dữ liệu lần cuối</span><time dateTime={market.meta.updated}>{/^\d{4}-\d{2}-\d{2}$/.test(market.meta.updated)?market.meta.updated.split("-").reverse().join("/"):date(market.meta.updated)}</time></div>}</header>
   {error&&<p role="alert" className="notice error">{error}</p>}{note&&<p role="status" className="notice">{note}</p>}
-  {(view==="dashboard"||inListings)&&filterOptions&&<details key={view} className="panel report-filters" open><summary>{inListings?"Bộ lọc dữ liệu":"Bộ lọc tổng quan"}</summary><div className="filters">{Object.entries(filterOptions).map(([key,options])=><label key={key}>{names[key]}<select value={filters[key]??""} onChange={event=>updateReportFilter(key,event.target.value)}><option value="">Tất cả</option>{Array.from(new Set([...(filters[key]?[filters[key]]:[]),...options])).map(value=><option key={value} value={value}>{label(value)}</option>)}</select></label>)}<button className="secondary" onClick={resetReportFilters}>Bỏ lọc</button></div></details>}
+  {(view==="dashboard"||inListings)&&filterOptions&&<details key={view} className="panel report-filters" open={inListings}><summary>{inListings?"Bộ lọc dữ liệu":"Bộ lọc tổng quan"}</summary><div className="filters">{Object.entries(filterOptions).map(([key,options])=><label key={key}>{names[key]}<select value={filters[key]??""} onChange={event=>updateReportFilter(key,event.target.value)}><option value="">Tất cả</option>{Array.from(new Set([...(filters[key]?[filters[key]]:[]),...options])).map(value=><option key={value} value={value}>{label(value)}</option>)}</select></label>)}<button className="secondary" onClick={resetReportFilters}>Bỏ lọc</button></div></details>}
   {view==="dashboard"&&market&&<MarketReport market={market} onFilter={(key,name)=>setDashboardFilters(current=>changeField(key,current[key]===name?"":name)(current))}/>}
   {(view==="compare"||view==="predict")&&<><form className="panel" onSubmit={submit}><div className="report-action"><h2>Thông số xe</h2>{view==="predict"&&<button type="button" className="secondary" disabled={busy||!Object.keys(features).length} onClick={demo}>Lấy mẫu ngẫu nhiên</button>}</div>
   {view==="predict"&&sample&&<p className="demo-source">Mẫu từ tin {sample.listing_id} · Giá rao {fmt(sample.price_vnd/1e6)} triệu ₫</p>}
