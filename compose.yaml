@@ -4,6 +4,8 @@ x-python: &python
     DATABASE_URL: postgresql://analytics:analytics@db/analytics
     REDIS_URL: redis://redis:6379/0
     BONBANH_ADMIN_PASSWORD: ${BONBANH_ADMIN_PASSWORD:-}
+    BONBANH_STATUS_RPS: ${BONBANH_STATUS_RPS:-2}
+    BONBANH_STATUS_CONNECTIONS: ${BONBANH_STATUS_CONNECTIONS:-8}
   volumes:
     - analytics-state:/state
   depends_on:

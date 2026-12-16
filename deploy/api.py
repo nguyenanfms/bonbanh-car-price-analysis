@@ -321,15 +321,38 @@ def dispatch(job_id):
 def enqueue(kind, mode, job_id, detail=None):
     try:
         with connect() as db:
+            if kind == "status":
+                check_status_cooldown(db)
             db.execute("INSERT INTO jobs(id,kind,mode,state,stage,detail) VALUES (%s,%s,%s,'queued','waiting',%s)",
                        (job_id, kind, mode, Jsonb(detail or {})))
     except UniqueViolation as error:
         raise HTTPException(409, "Một tác vụ khác đang chạy") from error
     return dispatch(job_id)
 
+@app.get("/api/status-check")
+def latest_status_check():
+    with connect() as db:
+        job = db.execute("""
+            SELECT id, state, detail FROM jobs WHERE kind='status'
+            ORDER BY (state IN ('queued','running')) DESC, created DESC LIMIT 1
+        """).fetchone()
+    if job:
+        keys = ("checked", "status_total", "details", "sold_confirmed", "unverifiable",
+                "missing_urls", "rate", "target_met", "elapsed_seconds", "cancel_requested", "source_retry_at")
+        job["detail"] = {key: job["detail"][key] for key in keys if key in job["detail"]}
+    return job
+
 @app.post("/api/admin/status-checks", dependencies=[Depends(admin)], status_code=202)
 def start_status_check(limit: int | None = Query(default=None, ge=1, le=1000)):
     return enqueue("status", "sold", uuid4(), {"limit": limit})
+
+def check_status_cooldown(db):
+    waiting = db.execute("""
+        SELECT max((detail->>'source_retry_at')::timestamptz) AS until
+        FROM jobs WHERE kind='status' AND (detail->>'source_retry_at')::timestamptz > now()
+    """).fetchone()["until"]
+    if waiting:
+        raise HTTPException(429, f"Bonbanh yêu cầu chờ đến {waiting.isoformat()}.")
 
 @app.post("/api/admin/jobs/{kind}", dependencies=[Depends(admin)], status_code=202)
 def start(kind: str, mode: str = "incremental"):
@@ -371,9 +394,12 @@ def resume(job_id: UUID):
             ownership = db.execute("SELECT pg_try_advisory_xact_lock(739104) AS free").fetchone()
             if not ownership["free"]:
                 raise HTTPException(409, "Worker vẫn đang xử lý một tác vụ")
+            target = db.execute("SELECT kind FROM jobs WHERE id=%s", (job_id,)).fetchone()
+            if target and target["kind"] == "status":
+                check_status_cooldown(db)
             record = db.execute("""
                 UPDATE jobs SET state='queued', stage='waiting', finished=NULL,
-                                detail=detail-'error'-'cancel_requested'
+                                detail=detail-'error'-'cancel_requested'-'source_retry_at'
                 WHERE id=%s AND state IN ('failed','running','queued','cancelled') RETURNING id
             """, (job_id,)).fetchone()
             if not record:

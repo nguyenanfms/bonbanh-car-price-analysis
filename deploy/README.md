@@ -25,3 +25,8 @@ Nút **Kiểm tra xe đã bán** đọc trực tiếp URL gốc của toàn bộ
 Trong **Quản lý model**, bắt đầu huấn luyện, xem MAE, RMSE và R² trên tập kiểm thử, rồi chọn phiên bản cần kích hoạt. XGBoost tính đóng góp SHAP trực tiếp từ cùng cây dùng để dự đoán. Khoảng giá tham khảo lấy Q1, trung vị và Q3 của ít nhất 10 xe cũ đang rao cùng hãng, dòng, phiên bản, năm và nhóm 20.000 km.
 
 PostgreSQL lưu dữ liệu đã công bố, lịch sử thay đổi và danh mục model. Volume trạng thái lưu checkpoint, dữ liệu thô và model huấn luyện. Redis giữ hàng đợi. `docker compose down` giữ các volume để lần chạy tiếp theo dùng lại.
+### Tốc độ kiểm tra trạng thái
+
+Nút **Cập nhật trạng thái** trên Tổng quan dùng cùng tác vụ với Data Pipeline. Người xem thấy tiến độ và quản trị viên có thể chạy, dừng hoặc tiếp tục. Tổng quan cập nhật sau mỗi nhóm đã ghi vào PostgreSQL.
+
+Worker dùng một phiên HTTP với kết nối tái sử dụng. `BONBANH_STATUS_RPS` mặc định là 2 yêu cầu/giây và `BONBANH_STATUS_CONNECTIONS` mặc định là 8 kết nối. Worker tuân theo giới hạn robots.txt nếu nguồn công bố. Chỉ tăng cấu hình sau khi Bonbanh cho phép tốc độ cao hơn. Với khoảng 32.183 tin, mức tối thiểu lý thuyết để đạt 20 phút là gần 27 tin/giây. Kết quả chỉ đạt mục tiêu khi tất cả mã tin trong phạm vi đều được xác minh trong dưới 20 phút.

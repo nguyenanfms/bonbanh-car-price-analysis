@@ -1,11 +1,14 @@
+import asyncio
 import csv
 import hashlib
 import json
 import math
 import os
 import re
+import sqlite3
 import subprocess
 import sys
+from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from queue import Empty, SimpleQueue
 from threading import Thread
@@ -21,6 +24,7 @@ from sklearn.base import clone
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 from price_app import bundle
+from status_http import SourcePaused, open_status_client
 from store import ROOT, STATE, DATA, checkpoint_audits, checkpoint_posted_dates, connect, initialize, publish, read_snapshot
 
 queue = Celery("bonbanh", broker=os.environ.get("REDIS_URL", "redis://redis:6379/0"))
@@ -217,7 +221,59 @@ def write_status_list(path, rows):
     pending.replace(path)
 
 
-def check_sold(job_id, folder, job_detail):
+async def verify_status_batch(job_id, client, batch, details, started, prior_attempts):
+    details.mkdir(exist_ok=True)
+    path = details / "checkpoint.sqlite"
+    ids = {row["ma_tin"] for row in batch}
+    audits = {ident: audit for ident, audit in checkpoint_audits([path]) if ident in ids}
+    pending = [row for row in batch if row["ma_tin"] not in audits]
+    attempts = 0
+    semaphore = asyncio.Semaphore(client.concurrency)
+
+    async def verify(row):
+        async with semaphore:
+            return await client.verify(row)
+
+    tasks = {asyncio.create_task(verify(row)): row["ma_tin"] for row in pending}
+    remaining = set(tasks)
+    next_update = 0.0
+    blocked = None
+    with closing(sqlite3.connect(path)) as checkpoint:
+        checkpoint.execute("CREATE TABLE IF NOT EXISTS details (id TEXT PRIMARY KEY, payload TEXT NOT NULL)")
+        try:
+            while remaining:
+                finished, remaining = await asyncio.wait(remaining, timeout=1, return_when=asyncio.FIRST_COMPLETED)
+                for task in finished:
+                    try:
+                        result = task.result()
+                    except SourcePaused as error:
+                        blocked = error
+                        continue
+                    ident = tasks[task]
+                    checkpoint.execute("INSERT OR REPLACE INTO details VALUES (?, ?)",
+                                       (ident, json.dumps({"audit": result})))
+                    audits[ident] = {**result, "new_attempt": True}
+                    attempts += 1
+                if blocked or not remaining or monotonic() >= next_update:
+                    checkpoint.commit()
+                    with connect() as db:
+                        check_cancellation(db, job_id)
+                    update(job_id, "details",
+                           rate=round((prior_attempts + attempts) / max(1, monotonic() - started), 2),
+                           details={"done": len(audits), "total": len(batch),
+                                    "errors": sum(a["status"] == "unavailable" for a in audits.values())})
+                    next_update = monotonic() + 1
+                if blocked:
+                    raise blocked
+        finally:
+            checkpoint.commit()
+            for task in remaining:
+                task.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+    return audits
+
+
+async def check_sold(job_id, folder, job_detail):
     selected = folder / "status_listings.csv"
     missing_urls = job_detail.get("missing_urls", 0)
     if not selected.is_file():
@@ -240,43 +296,48 @@ def check_sold(job_id, folder, job_detail):
     checked = job_detail.get("checked", 0)
     sold_confirmed = job_detail.get("sold_confirmed", 0)
     unverifiable = job_detail.get("unverifiable", 0)
-    update(job_id, "details", status_total=len(rows), missing_urls=missing_urls)
-    for offset in range(checked, len(rows), 300):
-        with connect() as db:
-            check_cancellation(db, job_id)
-        batch = rows[offset:offset + 300]
-        batch_file = folder / f"status_batch_{offset}.csv"
-        # Reuse the original detail checkpoint for jobs started before batch verification.
-        details = folder / ("status_details" if offset == 0 else f"status_details_{offset}")
-        write_status_list(batch_file, batch)
-        run_script(job_id, "details", "collect_details.py", batch_file, details,
-                   "--workers", 2, "--interval", 0.5, "--status-only")
-        ids = {row["ma_tin"] for row in batch}
-        audits = {ident: audit for ident, audit in checkpoint_audits([details / "checkpoint.sqlite"])
-                  if ident in ids}
-        if set(audits) != ids:
-            raise ValueError("Kiểm tra trạng thái chưa hoàn tất. Chọn Tiếp tục để thử lại.")
-        sold = [ident for ident, audit in audits.items() if audit.get("status") == "sold"]
-        unverifiable += sum(audit.get("status") == "unavailable" for audit in audits.values())
-        checked += len(ids)
-        with connect() as db:
-            check_cancellation(db, job_id, lock=True)
-            db.execute("UPDATE listings SET status_checked_at=now() WHERE id=ANY(%s)", (list(ids),))
-            changed = [{**row["payload"], "listing_status": "sold"} for row in db.execute("""
-                SELECT payload FROM listings
-                WHERE id=ANY(%s) AND payload->>'listing_status' IN ('listed', 'unverified')
-            """, (sold,))]
-            sold_confirmed += len(changed)
-            detail = {"checked": checked, "sold_confirmed": sold_confirmed,
-                      "unverifiable": unverifiable, "details": None}
-            if changed:
-                publish(db, changed, job_id, revision=f"{job_id}:{checked}")
-                detail["published_at"] = datetime.now(SOURCE_TZ).isoformat()
-            db.execute("UPDATE jobs SET detail=detail || %s WHERE id=%s", (Jsonb(detail), job_id))
+    update(job_id, "details", status_total=len(rows), missing_urls=missing_urls, rate=0, details=None)
+    started = monotonic()
+    attempts = 0
+    if checked < len(rows):
+        async with open_status_client() as client:
+            for offset in range(checked, len(rows), 300):
+                with connect() as db:
+                    check_cancellation(db, job_id)
+                batch = rows[offset:offset + 300]
+                # Reuse the original detail checkpoint for jobs started before batch verification.
+                details = folder / ("status_details" if offset == 0 else f"status_details_{offset}")
+                audits = await verify_status_batch(job_id, client, batch, details, started, attempts)
+                attempts += sum(audit.get("new_attempt", False) for audit in audits.values())
+                ids = set(audits)
+                sold = [ident for ident, audit in audits.items() if audit.get("status") == "sold"]
+                unverifiable += sum(audit.get("status") == "unavailable" for audit in audits.values())
+                checked += len(ids)
+                with connect() as db:
+                    check_cancellation(db, job_id, lock=True)
+                    verified_ids = [ident for ident in ids if audits[ident].get("status") in ("sold", "complete")]
+                    db.execute("UPDATE listings SET status_checked_at=now() WHERE id=ANY(%s)", (verified_ids,))
+                    changed = [{**row["payload"], "listing_status": "sold"} for row in db.execute("""
+                        SELECT payload FROM listings
+                        WHERE id=ANY(%s) AND payload->>'listing_status' IN ('listed', 'unverified')
+                    """, (sold,))]
+                    sold_confirmed += len(changed)
+                    detail = {"checked": checked, "sold_confirmed": sold_confirmed,
+                              "unverifiable": unverifiable, "details": None,
+                              "rate": round(attempts / max(1, monotonic() - started), 2)}
+                    if changed:
+                        publish(db, changed, job_id, revision=f"{job_id}:{checked}")
+                        detail["published_at"] = datetime.now(SOURCE_TZ).isoformat()
+                    db.execute("UPDATE jobs SET detail=detail || %s WHERE id=%s", (Jsonb(detail), job_id))
     with connect() as db:
         check_cancellation(db, job_id, lock=True)
+        elapsed = db.execute("SELECT extract(epoch FROM clock_timestamp()-created) AS seconds FROM jobs WHERE id=%s",
+                             (job_id,)).fetchone()["seconds"]
         finish(db, job_id, {"checked": checked, "sold_confirmed": sold_confirmed,
-                            "unverifiable": unverifiable, "added": 0, "changed": sold_confirmed})
+                            "unverifiable": unverifiable, "added": 0, "changed": sold_confirmed,
+                            "elapsed_seconds": float(elapsed),
+                            "target_met": job_detail.get("limit") is None and missing_urls == 0
+                            and unverifiable == 0 and elapsed < 1200})
 
 
 def train(job_id):
@@ -348,7 +409,7 @@ def execute(job_id):
                                (job_id, Jsonb(metrics)))
                     finish(db, job_id, {"version": job_id, **metrics})
             elif job["kind"] == "status":
-                check_sold(job_id, folder, job["detail"])
+                asyncio.run(check_sold(job_id, folder, job["detail"]))
             else:
                 source = folder / "input.csv"
                 window = None
@@ -387,9 +448,12 @@ def execute(job_id):
                 """, (job_id,))
         except Exception as error:
             message = str(error) if isinstance(error, ValueError) else "Tác vụ thất bại. Kiểm tra log của worker."
+            failure = {"error": message[:360]}
+            if isinstance(error, SourcePaused) and error.retry_at:
+                failure["source_retry_at"] = error.retry_at.isoformat()
             with connect() as db:
                 db.execute("UPDATE jobs SET state='failed', finished=now(), detail=detail || %s WHERE id=%s",
-                           (Jsonb({"error": message[:360]}), job_id))
+                           (Jsonb(failure), job_id))
             raise
 
 def job_candidates(folder):

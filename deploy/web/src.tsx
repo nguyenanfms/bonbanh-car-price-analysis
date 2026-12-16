@@ -300,6 +300,8 @@ function App(){
   const [revision,setRevision]=useState(0);
   const [refresh,setRefresh]=useState(0);
   const [jobs,setJobs]=useState<Job[]>([]);
+  const [overviewJob,setOverviewJob]=useState<Pick<Job,"id"|"state"|"detail">|null>(null);
+  const [overviewLogin,setOverviewLogin]=useState(false);
   const [checkpoint,setCheckpoint]=useState("");
   const [models,setModels]=useState<Registry>();
   const [secret,setSecret]=useState("");
@@ -368,6 +370,16 @@ function App(){
     const timer=setInterval(()=>{load();if(view==="models")api<Registry>("/models").then(setModels).catch(fail);},2500);
     return ()=>{stopped=true;clearInterval(timer);};
   },[view,key,refresh,revision]);
+  useEffect(()=>{
+    if(view!=="dashboard")return;
+    const controller=new AbortController();
+    const load=()=>api<Pick<Job,"id"|"state"|"detail">|null>("/status-check",{signal:controller.signal})
+      .then(data=>{if(!controller.signal.aborted)setOverviewJob(data);})
+      .catch(problem=>{if(!controller.signal.aborted)fail(problem);});
+    load();
+    const timer=setInterval(load,3000);
+    return ()=>{controller.abort();clearInterval(timer);};
+  },[view,refresh]);
   const submit=async(event:FormEvent)=>{
     event.preventDefault();setError("");setBusy(true);
     const payload={method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({values:vehicle,asking:asking?Number(asking):null})};
@@ -424,12 +436,46 @@ function App(){
   const checkingStatus=statusCheck?.state==="queued"||statusCheck?.state==="running";
   const statusChecked=Number(statusCheck?.detail.checked??0);
   const statusTotal=Number(statusCheck?.detail.status_total??0);
+  const overviewRunning=overviewJob?.state==="queued"||overviewJob?.state==="running";
+  const overviewResumable=overviewJob?.state==="failed"||overviewJob?.state==="cancelled";
+  const overviewDetail=overviewJob?.detail;
+  const overviewBatch=overviewDetail?.details as {done:number;errors?:number}|undefined;
+  const overviewTotal=Number(overviewDetail?.status_total??0)+Number(overviewDetail?.missing_urls??0);
+  const overviewDone=Number(overviewDetail?.checked??0)+(overviewBatch?.done??0);
+  const overviewUnknown=Number(overviewDetail?.unverifiable??0)+(overviewBatch?.errors??0)+Number(overviewDetail?.missing_urls??0);
+  const overviewRate=Number(overviewDetail?.rate??0);
+  const overviewMinutes=overviewRate>0?Math.ceil(Math.max(0,overviewTotal-overviewDone)/overviewRate/60):null;
+  const startOverviewCheck=()=>manage(overviewJob&&overviewResumable
+      ? "/admin/resume/"+overviewJob.id : "/admin/status-checks");
   const title=nav.find(([path])=>path===view)?.[1]??"Tổng quan";
   return <div className="shell"><aside className="sidebar"><a className="identity" href="/dashboard"><span className="mark" aria-hidden="true">B</span><span>Bonbanh<span className="identity-sub">Analytics · DS111</span></span></a>
     <nav aria-label="Điều hướng">{nav.map(([path,name])=><a href={"/"+path} key={path} aria-current={view===path?"page":undefined} onClick={event=>{event.preventDefault();go(path);}}>{name}</a>)}</nav>
     <a className="source" href="https://bonbanh.com/oto" target="_blank" rel="noreferrer">Nguồn dữ liệu · Bonbanh.com ↗</a>
   </aside><main className={view==="dashboard"?"dashboard-main":undefined}><header><h1>{title}</h1>
-  {market&&<div className="metadata"><span>Cập nhật dữ liệu lần cuối</span><time dateTime={market.meta.updated}>{/^\d{4}-\d{2}-\d{2}$/.test(market.meta.updated)?market.meta.updated.split("-").reverse().join("/"):date(market.meta.updated)}</time></div>}</header>
+  {market&&<div className="metadata"><span>Cập nhật dữ liệu lần cuối</span><time dateTime={market.meta.updated}>{/^\d{4}-\d{2}-\d{2}$/.test(market.meta.updated)?market.meta.updated.split("-").reverse().join("/"):date(market.meta.updated)}</time>
+    {view==="dashboard"&&<button className="secondary" disabled={busy||Boolean(key&&overviewRunning)}
+      onClick={()=>key?startOverviewCheck():setOverviewLogin(true)}>
+      {overviewRunning&&!key?"Đăng nhập quản trị":overviewResumable?"Tiếp tục kiểm tra":"↻ Cập nhật trạng thái"}</button>}
+    {view==="dashboard"&&key&&overviewRunning&&overviewJob&&<button className="secondary"
+      disabled={busy||overviewDetail?.cancel_requested===true}
+      onClick={()=>manage("/admin/jobs/"+overviewJob.id+"/stop")}>Dừng</button>}
+    </div>}</header>
+  {view==="dashboard"&&overviewLogin&&!key&&<form className="panel toolbar" onSubmit={async event=>{
+    event.preventDefault();
+    try{await api<Job[]>("/admin/jobs",{headers:{Authorization:"Bearer "+secret}});setKey(secret);setSecret("");setError("");}
+    catch(problem){fail(problem);}
+  }}><label>Mật khẩu quản trị<input required type="password" value={secret} onChange={event=>setSecret(event.target.value)}/></label>
+    <button>Đăng nhập</button><button type="button" className="secondary" onClick={()=>{setOverviewLogin(false);setSecret("");}}>Hủy</button>
+  </form>}
+  {view==="dashboard"&&overviewJob&&<div className="notice" aria-live="polite">
+    <strong>{overviewRunning?"Đang kiểm tra trạng thái":overviewResumable?"Lượt kiểm tra đang dừng":"Kết quả lượt kiểm tra"}</strong>
+    {overviewTotal>0&&<> · {fmt(overviewDone)}/{fmt(overviewTotal)} tin đã đọc · {fmt(100*overviewDone/overviewTotal)}%</>}
+    {" · "}{fmt(Number(overviewDetail?.sold_confirmed??0))} tin mới xác nhận đã bán
+    {overviewUnknown>0&&<> · {fmt(overviewUnknown)} tin chưa xác minh</>}
+    {typeof overviewDetail?.source_retry_at==="string"&&<> · Nguồn yêu cầu chờ đến {date(overviewDetail.source_retry_at)}</>}
+    {overviewRunning&&overviewRate>0&&<> · {fmt(overviewRate)} tin/giây{overviewMinutes!==null&&" · Ước tính "+fmt(overviewMinutes)+" phút còn lại"}</>}
+    {overviewJob.state==="done"&&overviewDetail?.target_met===false&&<> · Chưa đạt mục tiêu xác minh toàn bộ dưới 20 phút</>}
+  </div>}
   {error&&<p role="alert" className="notice error">{error}</p>}{note&&<p role="status" className="notice">{note}</p>}
   {(view==="dashboard"||inListings)&&filterOptions&&<details key={view} className="panel report-filters" open={inListings}><summary>{inListings?"Bộ lọc dữ liệu":"Bộ lọc tổng quan"}</summary><div className="filters">{Object.entries(filterOptions).map(([key,options])=><label key={key}>{names[key]}<select value={filters[key]??""} onChange={event=>updateReportFilter(key,event.target.value)}><option value="">Tất cả</option>{Array.from(new Set([...(filters[key]?[filters[key]]:[]),...options])).map(value=><option key={value} value={value}>{label(value)}</option>)}</select></label>)}<button className="secondary" onClick={resetReportFilters}>Bỏ lọc</button></div></details>}
   {view==="dashboard"&&market&&<MarketReport market={market} onFilter={(key,name)=>setDashboardFilters(current=>changeField(key,current[key]===name?"":name)(current))}/>}
