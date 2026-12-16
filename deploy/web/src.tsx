@@ -257,7 +257,9 @@ function JobHistory({jobs,busy,onResume}:{jobs:Job[];busy:boolean;onResume:(id:s
 function App(){
   const readView=()=>location.pathname==="/market"?"dashboard":location.pathname.slice(1)||"dashboard";
   const [view,setView]=useState(readView);
-  const [filters,setFilters]=useState<Record<string,string>>({});
+  const [dashboardFilters,setDashboardFilters]=useState<Record<string,string>>({});
+  const [listingFilters,setListingFilters]=useState<Record<string,string>>({});
+  const [listingOptions,setListingOptions]=useState<Market["options"]>({});
   const [vehicle,setVehicle]=useState<Record<string,string>>({});
   const [features,setFeatures]=useState<Record<string,string>>({});
   const [asking,setAsking]=useState("");
@@ -300,10 +302,18 @@ function App(){
   },[]);
   useEffect(()=>{
     const controller=new AbortController();
-    api<Market>("/market?"+query(filters),{signal:controller.signal}).then(setMarket)
+    api<Market>("/market?"+query(dashboardFilters),{signal:controller.signal}).then(setMarket)
       .catch(problem=>{if(problem.name!=="AbortError")fail(problem);});
     return ()=>controller.abort();
-  },[filters,revision]);
+  },[dashboardFilters,revision]);
+  useEffect(()=>{
+    if(view!=="listings")return;
+    const controller=new AbortController();
+    api<Market>("/market?"+query(listingFilters),{signal:controller.signal})
+      .then(data=>setListingOptions(data.options))
+      .catch(problem=>{if(problem.name!=="AbortError")fail(problem);});
+    return ()=>controller.abort();
+  },[view,listingFilters,revision]);
   useEffect(()=>{
     if(view!=="compare"&&view!=="predict")return;
     const controller=new AbortController();
@@ -314,12 +324,12 @@ function App(){
   useEffect(()=>{
     if(view!=="listings"||invalidDates)return;
     const controller=new AbortController();
-    const timer=setTimeout(()=>api<Page>("/listings?"+query({...filters,search,
+    const timer=setTimeout(()=>api<Page>("/listings?"+query({...listingFilters,search,
       sort:sort==="oldest"?"recorded_at":sort,desc:sort==="oldest"?"false":"true",
       date_from:dateFrom,date_to:dateTo,date_basis:dateBasis,page:String(page)}),{signal:controller.signal})
       .then(setList).catch(problem=>{if(problem.name!=="AbortError")fail(problem);}),180);
     return ()=>{clearTimeout(timer);controller.abort();};
-  },[view,filters,search,sort,dateFrom,dateTo,dateBasis,invalidDates,page,revision]);
+  },[view,listingFilters,search,sort,dateFrom,dateTo,dateBasis,invalidDates,page,revision]);
   useEffect(()=>{
     if(view==="models")api<Registry>("/models").then(setModels).catch(fail);
     if(!key||(view!=="pipeline"&&view!=="models"))return;
@@ -362,15 +372,25 @@ function App(){
       setNote("Đã nhận yêu cầu.");setRefresh(value=>value+1);
     }catch(problem){fail(problem);}finally{setBusy(false);}
   };
-  const updateField=(name:string,value:string,isVehicle:boolean)=>{
-    const change=(current:Record<string,string>)=>{
+  const changeField=(name:string,value:string)=>(current:Record<string,string>)=>{
       const next={...current,[name]:value};
       if(name==="brand"){delete next.model;delete next.trim;}
       if(name==="model")delete next.trim;
       return next;
-    };
-    if(isVehicle){setVehicle(change);setResult(undefined);setPred(undefined);setSample(undefined);}
-    else{setPage(1);setFilters(change);}
+  };
+  const updateVehicle=(name:string,value:string)=>{
+    setVehicle(changeField(name,value));setResult(undefined);setPred(undefined);setSample(undefined);
+  };
+  const inListings=view==="listings";
+  const filters=inListings?listingFilters:dashboardFilters;
+  const filterOptions=inListings?listingOptions:market?.options;
+  const updateReportFilter=(name:string,value:string)=>{
+    if(inListings){setListingFilters(changeField(name,value));setPage(1);}
+    else{setDashboardFilters(changeField(name,value));}
+  };
+  const resetReportFilters=()=>{
+    if(inListings){setListingFilters({});setSearch("");setDateFrom("");setDateTo("");setPage(1);}
+    else{setDashboardFilters({});}
   };
   const active=jobs.some(job=>job.state==="queued"||job.state==="running");
   const isDataJob=(job:Job)=>job.kind==="crawl"||job.kind==="import";
@@ -389,11 +409,11 @@ function App(){
   </aside><main><header><h1>{title}</h1>
   {market&&<div className="metadata"><span>Cập nhật dữ liệu lần cuối</span><time dateTime={market.meta.updated}>{/^\d{4}-\d{2}-\d{2}$/.test(market.meta.updated)?market.meta.updated.split("-").reverse().join("/"):date(market.meta.updated)}</time></div>}</header>
   {error&&<p role="alert" className="notice error">{error}</p>}{note&&<p role="status" className="notice">{note}</p>}
-  {(view==="dashboard"||view==="listings")&&market&&<details className="panel report-filters" open><summary>Bộ lọc</summary><div className="filters">{Object.entries(market.options).map(([key,options])=><label key={key}>{names[key]}<select value={filters[key]??""} onChange={event=>updateField(key,event.target.value,false)}><option value="">Tất cả</option>{Array.from(new Set([...(filters[key]?[filters[key]]:[]),...options])).map(value=><option key={value} value={value}>{label(value)}</option>)}</select></label>)}<button className="secondary" onClick={()=>{setFilters({});setPage(1);}}>Bỏ lọc</button></div></details>}
-  {view==="dashboard"&&market&&<MarketReport market={market} onFilter={(key,name)=>updateField(key,filters[key]===name?"":name,false)}/>}
+  {(view==="dashboard"||inListings)&&filterOptions&&<details key={view} className="panel report-filters" open><summary>{inListings?"Bộ lọc dữ liệu":"Bộ lọc tổng quan"}</summary><div className="filters">{Object.entries(filterOptions).map(([key,options])=><label key={key}>{names[key]}<select value={filters[key]??""} onChange={event=>updateReportFilter(key,event.target.value)}><option value="">Tất cả</option>{Array.from(new Set([...(filters[key]?[filters[key]]:[]),...options])).map(value=><option key={value} value={value}>{label(value)}</option>)}</select></label>)}<button className="secondary" onClick={resetReportFilters}>Bỏ lọc</button></div></details>}
+  {view==="dashboard"&&market&&<MarketReport market={market} onFilter={(key,name)=>setDashboardFilters(current=>changeField(key,current[key]===name?"":name)(current))}/>}
   {(view==="compare"||view==="predict")&&<><form className="panel" onSubmit={submit}><div className="report-action"><h2>Thông số xe</h2>{view==="predict"&&<button type="button" className="secondary" disabled={busy||!Object.keys(features).length} onClick={demo}>Lấy mẫu ngẫu nhiên</button>}</div>
   {view==="predict"&&sample&&<p className="demo-source">Mẫu từ tin {sample.listing_id} · Giá rao {fmt(sample.price_vnd/1e6)} triệu ₫</p>}
-  <fieldset className="filters" disabled={busy}>{(view==="compare"?["brand","model","trim","year","mileage_km"]:Object.keys(features)).map(name=><label key={name}>{features[name]??names[name]??name}<input value={vehicle[name]??""} list={vehicleOptions[name]?"choices-"+name:undefined} type={["year","mileage_km","seats","doors","engine_l"].includes(name)?"number":"text"} min="0" step={name==="engine_l"?"0.01":undefined} onChange={event=>updateField(name,event.target.value,true)}/>{vehicleOptions[name]&&<datalist id={"choices-"+name}>{vehicleOptions[name].map(value=><option key={value} value={value}/>)}</datalist>}</label>)}
+  <fieldset className="filters" disabled={busy}>{(view==="compare"?["brand","model","trim","year","mileage_km"]:Object.keys(features)).map(name=><label key={name}>{features[name]??names[name]??name}<input value={vehicle[name]??""} list={vehicleOptions[name]?"choices-"+name:undefined} type={["year","mileage_km","seats","doors","engine_l"].includes(name)?"number":"text"} min="0" step={name==="engine_l"?"0.01":undefined} onChange={event=>updateVehicle(name,event.target.value)}/>{vehicleOptions[name]&&<datalist id={"choices-"+name}>{vehicleOptions[name].map(value=><option key={value} value={value}/>)}</datalist>}</label>)}
   {view==="compare"&&<label>Giá dự kiến (triệu ₫)<input type="number" min="0" value={asking} onChange={event=>{setAsking(event.target.value);setResult(undefined);}}/></label>}
   <button disabled={busy}>{busy?"Đang xử lý…":view==="compare"?"So sánh giá":"Dự đoán giá"}</button></fieldset></form>
   {view==="compare"&&result&&<Comparable result={result}/>}
