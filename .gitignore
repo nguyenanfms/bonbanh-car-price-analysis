@@ -17,6 +17,8 @@ __pycache__/
 !/data/bonbanh/README.md
 !/data/bonbanh/bonbanh_raw.csv
 !/data/bonbanh/bonbanh_eda_clean.csv
+!/data/bonbanh/bonbanh_posted_dates.csv
+!/data/bonbanh/bonbanh_source_urls.csv
 !/data/bonbanh/bonbanh_modeling.csv
 !/data/bonbanh/bonbanh_modeling_features.json
 !/data/bonbanh/dataset.csv

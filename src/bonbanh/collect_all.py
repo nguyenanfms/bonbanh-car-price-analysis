@@ -193,7 +193,7 @@ def main():
                         raise
                 export(args.output, pages, first, finished, rechecked, current_index, args.max_pages)
             if args.recheck:
-                if first is not current_index and 1 not in rechecked:
+                if first is not current_index:
                     save(followup / '0001.json', current_index)
                     rechecked[1] = current_index
                 current_pages = {page: data for page, data in pages.items() if page <= current_index['total_pages']}
@@ -202,6 +202,7 @@ def main():
                     page = data['page']
                     save(followup / f'{page:04}.json', data)
                     rechecked[page] = data
+                current_index = read_page(1)
     finally:
         export(args.output, pages, first, finished, rechecked, current_index, args.max_pages)
 

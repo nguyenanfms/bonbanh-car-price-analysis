@@ -51,8 +51,7 @@ def listing_description(soup):
     return node.get_text('\n', strip=True) if node else ''
 
 
-def parse_vehicle(soup, seed):
-    listing_id = seed['ma_tin']
+def verified_detail(soup, listing_id):
     actual_id = soup.select_one('input#car_id')
     if not actual_id or actual_id.get('value') != listing_id:
         notice = txt(soup.body).casefold()
@@ -62,6 +61,16 @@ def parse_vehicle(soup, seed):
     detail = soup.select_one('#car_detail')
     if not detail or not detail.select_one('h1'):
         raise ValueError('Trang thiếu nội dung chi tiết')
+    return detail
+
+
+def is_sold(detail):
+    return bool(re.search(r'Xe đã bán\s*!', txt(detail), re.I))
+
+
+def parse_vehicle(soup, seed):
+    listing_id = seed['ma_tin']
+    detail = verified_detail(soup, listing_id)
 
     names = [txt(node) for node in soup.select('.breadcrum [itemprop="name"]')]
     attrs = {}
@@ -105,7 +114,7 @@ def parse_vehicle(soup, seed):
         missing.append('mileage_km')
     if condition not in ('Xe đã dùng', 'Xe mới'):
         missing.append('condition')
-    status = 'sold' if re.search(r'Xe đã bán\s*!', txt(detail), re.I) else 'incomplete' if missing else 'complete'
+    status = 'sold' if is_sold(detail) else 'incomplete' if missing else 'complete'
     catalogues = {
         link for anchor in detail.select('a[href]')
         if (link := urljoin(BASE, anchor['href'])) and is_catalogue_url(link)
@@ -195,7 +204,8 @@ def export(db, output, listings, archived_links):
         'catalogue_urls_saved': catalogues_found,
         'updated_at': datetime.now(TZ).isoformat(timespec='seconds'),
     })
-    print(f"DETAILS {sum(stats.values())}/{len(listings)} | COMPLETE {stats['complete']}", flush=True)
+    print(f"DETAILS {sum(stats.values())}/{len(listings)} | COMPLETE {stats['complete']} | "
+          f"ERRORS {stats['unavailable']}", flush=True)
 
 
 def main():
@@ -204,6 +214,8 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--workers', type=int, default=4)
     parser.add_argument('--interval', type=float, default=.25, help='Seconds between request starts')
+    parser.add_argument('--retry-unavailable', action='store_true', help='Retry unresolved detail pages')
+    parser.add_argument('--status-only', action='store_true', help='Verify listing status without exporting vehicle details')
     parser.add_argument('--export-only', action='store_true', help='Export an existing checkpoint without contacting Bonbanh')
     parser.add_argument('--archived-catalogue-links', type=Path, help='Previous detail export with verified catalogue links')
     args = parser.parse_args()
@@ -245,9 +257,13 @@ def main():
             if not robots.can_fetch(USER_AGENT, url):
                 raise ValueError('robots.txt hạn chế trang này')
             soup = fetch(url, stop_on_throttle=True, interval=interval)
-            row, fields = parse_vehicle(soup, seed)
-            audit.update(fields)
-            description = listing_description(soup)
+            if args.status_only:
+                detail = verified_detail(soup, seed['ma_tin'])
+                audit['status'] = 'sold' if is_sold(detail) else 'complete'
+            else:
+                row, fields = parse_vehicle(soup, seed)
+                audit.update(fields)
+                description = listing_description(soup)
         except RuntimeError:
             stop.set()
             raise
@@ -268,11 +284,20 @@ def main():
         audits = {ident: json.loads(payload)['audit']
                   for ident, payload in db.execute('SELECT id, payload FROM details')}
         existing = {ident for ident, audit in audits.items() if audit.get('error') != ID_NOT_VERIFIED}
+        if args.retry_unavailable:
+            existing = {ident for ident in existing if audits[ident].get('status') != 'unavailable'
+                        or audits[ident].get('error') in ('HTTP 404', 'HTTP 410')}
         statuses = {seed['ma_tin']: audits[seed['ma_tin']].get('status') for seed in listings
                     if seed['ma_tin'] in audits}
         complete = sum(status == 'complete' for status in statuses.values())
+        unavailable = sum(status == 'unavailable' for status in statuses.values())
         pending = [seed for seed in listings if seed['ma_tin'] not in existing]
-        print(f"DETAILS {len(statuses)}/{len(listings)} | COMPLETE {complete}", flush=True)
+
+        def progress():
+            print(f"DETAILS {len(statuses)}/{len(listings)} | COMPLETE {complete} | "
+                  f"ERRORS {unavailable}", flush=True)
+
+        progress()
         try:
             with ThreadPoolExecutor(max_workers=args.workers) as pool:
                 for start in range(0, len(pending), 64):
@@ -282,16 +307,20 @@ def main():
                             ident, payload = record
                             status = json.loads(payload)['audit'].get('status')
                             complete += int(status == 'complete') - int(statuses.get(ident) == 'complete')
+                            unavailable += int(status == 'unavailable') - int(statuses.get(ident) == 'unavailable')
                             statuses[ident] = status
                         if number % 8 == 0:
                             db.commit()
-                            print(f"DETAILS {len(statuses)}/{len(listings)} | COMPLETE {complete}", flush=True)
+                            progress()
                     db.commit()
-                    if start % 256 == 0:
+                    if not args.status_only and start % 256 == 0:
                         export(db, args.output, listings, archived_links)
         finally:
             db.commit()
-            export(db, args.output, listings, archived_links)
+            if args.status_only:
+                progress()
+            else:
+                export(db, args.output, listings, archived_links)
 
 
 if __name__ == '__main__':

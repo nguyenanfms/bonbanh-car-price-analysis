@@ -17,18 +17,19 @@ type Prediction = {price:number;version:string;base:number;shap:[string,number][
 type Job = {id:string;kind:string;mode:string;state:string;stage:string;created:string;seconds:number;detail:Record<string,unknown>};
 type Registry = {active:string;models:{version:string;metrics:Record<string,number>;created:string}[]};
 
-const nav = [["dashboard","Tổng quan"],["compare","Định giá tham khảo"],["predict","Dự đoán AI"],["listings","Bộ dữ liệu"],["pipeline","Data Pipeline"],["models","Quản lý model"]];
+const nav = [["dashboard","Tổng quan"],["compare","Định giá tham khảo"],["predict","Dự đoán giá xe"],["listings","Bộ dữ liệu"],["pipeline","Data Pipeline"],["models","Quản lý model"]];
 const names:Record<string,string> = {brand:"Hãng xe",model:"Dòng xe",trim:"Phiên bản",province:"Tỉnh thành",year:"Năm sản xuất",condition:"Tình trạng xe",listing_status:"Trạng thái tin",body_type:"Kiểu thân xe",price:"Khoảng giá (triệu ₫)",mileage:"Số km đã đi",quality:"Mức độ đầy đủ của dữ liệu"};
 const status:Record<string,string> = {listed:"Đang rao",sold:"Đã bán",unverified:"Chưa xác minh",waiting:"Đang chờ",listings:"Thu thập danh sách",details:"Thu thập chi tiết",preprocess:"Tiền xử lý",validation:"Kiểm tra dữ liệu",finished:"Hoàn tất",training:"Huấn luyện",evaluation:"Đánh giá",queued:"Đang chờ",running:"Đang chạy",done:"Hoàn tất",failed:"Thất bại",crawl:"Thu thập",import:"Nhập CSV",train:"Huấn luyện"};
+const collectionMode:Record<string,string>={continuous:"Bổ sung tin mới",incremental:"Bổ sung nhanh",backfill:"Quét bù tin còn thiếu",full:"Thu thập toàn bộ"};
 status.cancelled = "Đã dừng";
 type Progress = {done:number;total:number;success:number};
-type FlowStep = {id:string;title:string;description:string;counter?:string;unit?:string;success?:string};
+type FlowStep = {id:string;title:string;counter?:string;unit?:string};
 const flow:FlowStep[] = [
-  {id:"listings", title:"Thu thập danh sách", description:"Đọc các trang Bonbanh và lấy mã tin.", counter:"pages", unit:"trang", success:"tin duy nhất"},
-  {id:"details", title:"Thu thập chi tiết", description:"Đọc giá, số km và thông số từng xe.", counter:"details", unit:"tin", success:"tin đủ thông tin"},
-  {id:"preprocess", title:"Tiền xử lý", description:"Ghép danh sách với chi tiết và chuẩn hóa dữ liệu."},
-  {id:"validation", title:"Kiểm tra dữ liệu", description:"Kiểm tra mã tin, trạng thái và các trường cần thiết."},
-  {id:"publish", title:"Cập nhật dashboard", description:"Lưu dữ liệu và lịch sử thay đổi vào PostgreSQL."},
+  {id:"listings", title:"Thu thập danh sách", counter:"pages", unit:"trang"},
+  {id:"details", title:"Thu thập chi tiết", counter:"details", unit:"tin"},
+  {id:"preprocess", title:"Tiền xử lý"},
+  {id:"validation", title:"Kiểm tra dữ liệu"},
+  {id:"publish", title:"Cập nhật dashboard"},
 ];
 const flowIcons:Record<string,string> = {
   source:"M3 7h18v14H3z M3 11h18 M7 9h.01 M10 9h.01 M12 17h5 M7 17h1",
@@ -40,6 +41,8 @@ const flowIcons:Record<string,string> = {
 };
 const fmt = (n:number|null|undefined) => n == null ? "—" : n.toLocaleString("vi-VN",{maximumFractionDigits:2});
 const date = (s:string) => new Date(s).toLocaleString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh",dateStyle:"short",timeStyle:"short"});
+const recordedDate = (value:string|number|null) => typeof value==="string"
+  ? new Date(value).toLocaleDateString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh",day:"2-digit",month:"2-digit",year:"numeric"}) : "—";
 const label = (name:string) => status[name] ?? flow.find(step=>step.id===name)?.title ?? name;
 const query = (values:Record<string,string>) => new URLSearchParams(Object.entries(values).filter(([,value])=>value)).toString();
 
@@ -117,9 +120,10 @@ function MarketReport({market,onFilter}:{market:Market;onFilter:(key:string,name
 }
 
 function Listings({rows,onPick}:{rows:Row[];onPick?:(row:Row)=>void}){
-  return <div className="scroll"><table><thead><tr><th>Mã tin</th><th>Xe</th><th>Năm</th><th>Số km</th><th>Tỉnh thành</th><th>Giá (triệu ₫)</th><th>Trạng thái</th></tr></thead>
+  return <div className="scroll"><table><thead><tr><th>Mã tin</th>{onPick&&<><th>Ngày đăng</th><th>Ngày ghi nhận</th></>}<th>Xe</th><th>Năm</th><th>Số km</th><th>Tỉnh thành</th><th>Giá (triệu ₫)</th><th>Trạng thái</th></tr></thead>
   <tbody>{rows.map(row=><tr key={row.listing_id} className={onPick?"clickable-row":undefined} onClick={onPick?()=>onPick(row):undefined}>
     <td>{onPick?<button className="link" type="button" aria-label={"Xem chi tiết tin "+row.listing_id}>{row.listing_id}</button>:row.listing_id}</td>
+    {onPick&&<><td>{recordedDate(row.posted_date)}</td><td>{recordedDate(row.recorded_at)}</td></>}
     <td><strong>{row.brand} {row.model}</strong>{row.trim&&<small className="trim-label">{row.trim}</small>}</td><td>{fmt(row.year)}</td><td>{fmt(row.mileage_km)}</td><td>{row.province}</td><td>{fmt(row.price_vnd==null?null:row.price_vnd/1e6)}</td><td><span className={"listing-status "+row.listing_status}>{label(row.listing_status)}</span></td>
   </tr>)}</tbody></table>{!rows.length&&<p>Không có tin phù hợp.</p>}</div>;
 }
@@ -129,7 +133,7 @@ function ListingDetail({row,features,onClose}:{row:Row;features:Record<string,st
   useEffect(()=>{dialog.current?.showModal();},[]);
   return <dialog className="listing-detail" ref={dialog} onClose={onClose} aria-labelledby="listing-title">
     <div className="detail-heading"><div><p>Tin {row.listing_id}</p><h2 id="listing-title">{row.brand} {row.model} {row.trim}</h2></div><form method="dialog"><button className="secondary">Đóng</button></form></div>
-    <dl className="details">{Object.entries(row).map(([key,value])=><div key={key}><dt>{features[key]??names[key]??({listing_id:"Mã tin",price_vnd:"Giá rao (₫)"}[key])??key}</dt><dd>{typeof value==="number"?fmt(value):value?label(value):"—"}</dd></div>)}</dl>
+    <dl className="details">{Object.entries(row).map(([key,value])=><div key={key}><dt>{features[key]??names[key]??({listing_id:"Mã tin",price_vnd:"Giá rao (₫)",posted_date:"Ngày đăng",recorded_at:"Ngày ghi nhận"}[key])??key}</dt><dd>{key==="recorded_at"||key==="posted_date"?recordedDate(value):typeof value==="number"?fmt(value):value?label(value):"—"}</dd></div>)}</dl>
   </dialog>;
 }
 
@@ -142,10 +146,10 @@ function Comparable({result}:{result:Comparison}){
 }
 
 function PipelineFlow({job, signedIn, onStop, busy=false}:{job?:Job;signedIn:boolean;onStop?:()=>void;busy?:boolean}){
-  const stage=job?.stage==="finished"?"publish":job?.stage;
+  const noNewListings=job?.state==="done"&&job.detail.new_candidates===0;
+  const stage=job?.stage==="finished"?(noNewListings?"listings":"publish"):job?.stage;
   const importing=job?.kind==="import";
-  const source:FlowStep={id:"source",title:importing?"Tệp CSV":"Bonbanh.com",
-    description:importing?"Dữ liệu từ tệp đã tải lên.":"Nguồn tin rao xe."};
+  const source:FlowStep={id:"source",title:importing?"Tệp CSV":"Bonbanh.com"};
   const steps=[source, ...(importing?flow.slice(3):flow)];
   const index=steps.findIndex(step=>step.id===stage);
   const activeTitle=steps[index]?.title;
@@ -153,7 +157,7 @@ function PipelineFlow({job, signedIn, onStop, busy=false}:{job?:Job;signedIn:boo
   return <section className="panel pipeline-flow" aria-labelledby="flow-title">
     <div className="flow-heading">
       <div><h2 id="flow-title">Luồng thu thập dữ liệu</h2>
-        <p>{job ? (job.kind==="import"?"Nhập CSV":"Thu thập Bonbanh")+" · "+(job.mode==="full"?"Toàn bộ dữ liệu":"Bổ sung dữ liệu")
+        <p>{job ? job.kind==="import"?"Nhập CSV":collectionMode[job.mode]
           : signedIn?"Chưa có đợt cập nhật dữ liệu.":"Đăng nhập để xem tiến độ của đợt cập nhật."}</p>
       </div>
       {job&&<div className="flow-summary"><strong aria-live="polite">{stopping?"Đang dừng":label(job.state)}{job.state==="running"&&activeTitle?" · "+activeTitle:""}</strong><span>{fmt(job.seconds)} giây</span>
@@ -164,14 +168,14 @@ function PipelineFlow({job, signedIn, onStop, busy=false}:{job?:Job;signedIn:boo
     </div>
     <ol className={"flow-steps"+(importing?" flow-import":"")} aria-label="Các bước xử lý">
       {steps.map((step,position)=>{
-        const state=!job?"idle":job.state==="done"||position<index?"done"
+        const state=!job?"idle":noNewListings&&position>index?"skipped":job.state==="done"||position<index?"done"
           : position===index&&job.state==="failed"?"failed"
           : position===index&&(job.state==="cancelled"||stopping)?"stopped"
           : position===index&&job.state==="running"?"running":"waiting";
         const progress=job&&step.counter?job.detail[step.counter] as Progress|undefined:undefined;
-        const stateText={idle:"",done:"Hoàn tất",failed:"Gặp lỗi",running:"Đang thực hiện",waiting:"Đang chờ",stopped:stopping?"Đang dừng":"Đã dừng"}[state];
+        const stateText={idle:"",done:"Hoàn tất",failed:"Gặp lỗi",running:"Đang thực hiện",waiting:"Đang chờ",skipped:"Bỏ qua",stopped:stopping?"Đang dừng":"Đã dừng"}[state];
         const next=position+1;
-        const connection=job?.state==="done"||next<index?"passed":next===index&&job?.state==="running"&&!stopping?"energized"
+        const connection=(job?.state==="done"&&next<=index)||next<index?"passed":next===index&&job?.state==="running"&&!stopping?"energized"
           : next===index&&job?.state==="failed"?"interrupted":"";
         return <li key={step.id} className={"flow-step "+state} aria-current={state==="running"?"step":undefined}>
           <span className="flow-marker" aria-hidden="true">
@@ -184,22 +188,69 @@ function PipelineFlow({job, signedIn, onStop, busy=false}:{job?:Job;signedIn:boo
           {next<steps.length&&<span className={"flow-connector "+connection} aria-hidden="true">
             {connection==="energized"&&<span className="flow-signal" data-motion-decorative/>}
           </span>}
-          <div><h3>{step.title}</h3><p>{step.description}</p>
+          <div><h3>{step.title}</h3>
           {stateText&&<span className="flow-status">{stateText}</span>}
           {progress&&<div className="flow-counter">
             <progress aria-label={step.title} value={progress.done} max={progress.total||1}/>
-            <span>{fmt(progress.done)} / {fmt(progress.total)} {step.unit} · {fmt(progress.success)} {step.success}</span>
+            <span>{fmt(progress.done)} / {fmt(progress.total)} {step.unit}</span>
           </div>}
           </div>
         </li>;
       })}
     </ol>
-    {job?.state==="failed"&&typeof job.detail.error==="string"&&<p className="notice error" role="alert">{job.detail.error}</p>}
+    {typeof job?.detail.skipped_existing==="number"&&<p className="flow-results">
+      {job.state==="done"&&typeof job.detail.added==="number"
+        ? <strong>{fmt(job.detail.added)} tin mới</strong>
+        : <strong>{fmt(job.detail.new_candidates as number)} tin mới phát hiện</strong>}
+      <span>Bỏ qua {fmt(job.detail.skipped_existing)} tin đã có</span>
+    </p>}
+    {Number((job?.detail.details as {errors?:number}|undefined)?.errors)>0&&
+      <p>Số trang chi tiết không tải được {fmt(Number((job?.detail.details as {errors:number}).errors))}</p>}
+    {job?.state==="failed"&&typeof job.detail.error==="string"&&<p className="notice error" role="alert">{job.detail.error}
+      {job.mode==="continuous"&&" Đợt quét chưa xác nhận mốc cập nhật."}</p>}
     {job?.state==="cancelled"&&<p className="notice">Đã dừng thu thập. Chọn Tiếp tục trong lịch sử để chạy tiếp từ checkpoint.</p>}
-    {job?.state==="done"&&<div className="flow-results" aria-label="Kết quả cập nhật">
-      {Object.entries({added:"Tin mới",changed:"Tin thay đổi",duplicates:"Tin trùng",validated:"Tin đã kiểm tra"}).map(([field,title])=>
-        typeof job.detail[field]==="number"&&<span key={field}><strong>{fmt(job.detail[field] as number)}</strong> {title.toLowerCase()}</span>)}
-    </div>}
+    {job?.state==="done"&&typeof job.detail.skipped_existing!=="number"&&typeof job.detail.added==="number"&&
+      <p className="flow-results"><strong>{fmt(job.detail.added)} tin mới</strong></p>}
+  </section>;
+}
+
+const calendarDay=(value:string)=>value.slice(0,10).split("-").reverse().join("/");
+
+function CollectionCounts({job}:{job:Job}){
+  const first=job.detail.window_start as string;
+  const last=job.detail.window_end as string;
+  const counts=job.detail.added_by_day as Record<string,number>;
+  const days=new Set(Object.keys(counts));
+  for(let offset=Date.parse(first);offset<=Date.parse(last);offset+=86_400_000){
+    days.add(new Date(offset).toISOString().slice(0,10));
+  }
+  return <details><summary>Tin mới theo ngày</summary><div className="scroll"><table>
+    <thead><tr><th scope="col">Ngày đăng</th><th scope="col">Tin bổ sung</th></tr></thead>
+    <tbody>{[...days].sort().reverse().map(day=><tr key={day}><td>{calendarDay(day)}</td><td>{fmt(counts[day]??0)}</td></tr>)}
+    {Number(job.detail.added_without_date)>0&&<tr><td>Chưa rõ ngày đăng</td><td>{fmt(Number(job.detail.added_without_date))}</td></tr>}
+    </tbody></table></div></details>;
+}
+
+function JobHistory({jobs,busy,onResume}:{jobs:Job[];busy:boolean;onResume:(id:string)=>void}){
+  return <section className="panel"><h2 id="job-history">Lịch sử tác vụ</h2>
+    {!jobs.length?<p>Chưa có tác vụ.</p>:<div className="scroll"><table className="job-history" aria-labelledby="job-history">
+      <thead><tr><th scope="col">Thời gian</th><th scope="col">Tác vụ</th><th scope="col">Trạng thái</th><th scope="col">Tin mới</th><th scope="col">Thao tác</th></tr></thead>
+      <tbody>{jobs.map(job=>{
+        const name=job.kind==="status"?"Kiểm tra xe đã bán":job.kind==="crawl"?collectionMode[job.mode]??label(job.kind):label(job.kind);
+        const stopped=job.detail.cancel_requested===true;
+        const added=job.state==="done"&&typeof job.detail.added==="number"?fmt(job.detail.added):"—";
+        return <tr key={job.id}>
+          <td><time dateTime={job.created}>{date(job.created)}</time></td>
+          <td>{name}</td>
+          <td><span className={"job-status "+job.state}>{stopped?"Đang dừng":label(job.state)}</span></td>
+          <td className="job-count">{job.kind==="status"?(job.state==="done"?fmt(Number(job.detail.sold_confirmed))+" chuyển sang đã bán":"—"):added}
+            {job.state==="done"&&typeof job.detail.window_start==="string"&&<CollectionCounts job={job}/>}
+          </td>
+          <td>{job.state!=="done"&&!stopped&&<button className="secondary" disabled={busy}
+            aria-label={"Tiếp tục "+name+" "+date(job.created)} onClick={()=>onResume(job.id)}>Tiếp tục</button>}</td>
+        </tr>;
+      })}</tbody>
+    </table></div>}
   </section>;
 }
 
@@ -216,11 +267,16 @@ function App(){
   const [pred,setPred]=useState<Prediction>();
   const [list,setList]=useState<Page>();
   const [search,setSearch]=useState("");
-  const [sort,setSort]=useState("listing_id");
+  const [sort,setSort]=useState("recorded_at");
+  const [dateBasis,setDateBasis]=useState("recorded_at");
+  const [dateFrom,setDateFrom]=useState("");
+  const [dateTo,setDateTo]=useState("");
+  const invalidDates=Boolean(dateFrom&&dateTo&&dateFrom>dateTo);
   const [page,setPage]=useState(1);
   const [revision,setRevision]=useState(0);
   const [refresh,setRefresh]=useState(0);
   const [jobs,setJobs]=useState<Job[]>([]);
+  const [checkpoint,setCheckpoint]=useState("");
   const [models,setModels]=useState<Registry>();
   const [secret,setSecret]=useState("");
   const [key,setKey]=useState("");
@@ -256,18 +312,26 @@ function App(){
     return ()=>controller.abort();
   },[vehicle,view,revision]);
   useEffect(()=>{
-    if(view!=="listings")return;
+    if(view!=="listings"||invalidDates)return;
     const controller=new AbortController();
-    const timer=setTimeout(()=>api<Page>("/listings?"+query({...filters,search,sort,page:String(page)}),{signal:controller.signal})
+    const timer=setTimeout(()=>api<Page>("/listings?"+query({...filters,search,
+      sort:sort==="oldest"?"recorded_at":sort,desc:sort==="oldest"?"false":"true",
+      date_from:dateFrom,date_to:dateTo,date_basis:dateBasis,page:String(page)}),{signal:controller.signal})
       .then(setList).catch(problem=>{if(problem.name!=="AbortError")fail(problem);}),180);
     return ()=>{clearTimeout(timer);controller.abort();};
-  },[view,filters,search,sort,page,revision]);
+  },[view,filters,search,sort,dateFrom,dateTo,dateBasis,invalidDates,page,revision]);
   useEffect(()=>{
     if(view==="models")api<Registry>("/models").then(setModels).catch(fail);
     if(!key||(view!=="pipeline"&&view!=="models"))return;
     let stopped=false;
-    const load=()=>api<Job[]>("/admin/jobs",{headers:{Authorization:"Bearer "+key}})
-      .then(rows=>{if(!stopped)setJobs(rows);}).catch(problem=>{if(!stopped)fail(problem);});
+    const options={headers:{Authorization:"Bearer "+key}};
+    const load=()=>{
+      api<Job[]>("/admin/jobs",options).then(rows=>{if(!stopped)setJobs(rows);})
+        .catch(problem=>{if(!stopped)fail(problem);});
+      if(view==="pipeline")api<{checkpoint:string}>("/admin/crawl-checkpoint",options)
+        .then(data=>{if(!stopped)setCheckpoint(data.checkpoint);})
+        .catch(problem=>{if(!stopped)fail(problem);});
+    };
     load();
     const timer=setInterval(()=>{load();if(view==="models")api<Registry>("/models").then(setModels).catch(fail);},2500);
     return ()=>{stopped=true;clearInterval(timer);};
@@ -309,9 +373,13 @@ function App(){
     else{setPage(1);setFilters(change);}
   };
   const active=jobs.some(job=>job.state==="queued"||job.state==="running");
-  const latestDataJob=jobs.find(job=>job.kind!=="train"&&(job.state==="queued"||job.state==="running"))
-    ?? jobs.find(job=>job.kind!=="train");
+  const isDataJob=(job:Job)=>job.kind==="crawl"||job.kind==="import";
+  const latestDataJob=jobs.find(job=>isDataJob(job)&&(job.state==="queued"||job.state==="running"))
+    ?? jobs.find(isDataJob);
   const collecting=jobs.find(job=>job.kind==="crawl"&&(job.state==="queued"||job.state==="running"));
+  const statusCheck=jobs.find(job=>job.kind==="status");
+  const statusProgress=statusCheck?.detail.details as {done:number;total:number}|undefined;
+  const checkingStatus=statusCheck?.state==="queued"||statusCheck?.state==="running";
   const title=nav.find(([path])=>path===view)?.[1]??"Tổng quan";
   return <div className="shell"><aside className="sidebar"><a className="identity" href="/dashboard"><span className="mark" aria-hidden="true">B</span><span>Bonbanh<span className="identity-sub">Analytics · DS111</span></span></a>
     <nav aria-label="Điều hướng">{nav.map(([path,name])=><a href={"/"+path} key={path} aria-current={view===path?"page":undefined} onClick={event=>{event.preventDefault();go(path);}}>{name}</a>)}</nav>
@@ -328,17 +396,45 @@ function App(){
   <button disabled={busy}>{busy?"Đang xử lý…":view==="compare"?"So sánh giá":"Dự đoán giá"}</button></fieldset></form>
   {view==="compare"&&result&&<Comparable result={result}/>}
   {view==="predict"&&pred&&<><div className="kpis"><div><small>Giá rao dự đoán</small><strong>{fmt(pred.price)} triệu ₫</strong></div><div><small>Giá cơ sở SHAP</small><strong>{fmt(pred.base)} triệu ₫</strong></div><div><small>Phiên bản model</small><strong>{pred.version.slice(0,12)}</strong></div></div><Chart title="Đóng góp của biến vào giá dự đoán" points={pred.shap.slice(0,10).map(([name,value])=>({name:features[name]??name,value}))} horizontal unit=" triệu ₫"/><Comparable result={pred.market}/></>}</>}
-  {view==="listings"&&<section className="panel"><div className="toolbar"><label>Tìm tin<input type="search" value={search} onChange={event=>{setSearch(event.target.value);setPage(1);}}/></label><label>Sắp xếp<select value={sort} onChange={event=>{setSort(event.target.value);setPage(1);}}><option value="listing_id">Mã tin</option><option value="price_vnd">Giá giảm dần</option><option value="year">Năm mới nhất</option><option value="mileage_km">Số km giảm dần</option></select></label></div>
-  {list&&<><Listings rows={list.rows} onPick={row=>api<Row>("/listings/"+row.listing_id).then(setSelected).catch(fail)}/><div className="toolbar table-pages"><button className="secondary" disabled={page<=1} onClick={()=>setPage(page-1)}>Trang trước</button><span>Trang {page} · {fmt(list.total)} tin</span><button className="secondary" disabled={page*25>=list.total} onClick={()=>setPage(page+1)}>Trang sau</button></div></>}</section>}
+  {view==="listings"&&<section className="panel"><div className="toolbar">
+    <label>Tìm tin<input type="search" value={search} onChange={event=>{setSearch(event.target.value);setPage(1);}}/></label>
+    <label>Lọc theo<select value={dateBasis} onChange={event=>{setDateBasis(event.target.value);setPage(1);}}>
+      <option value="recorded_at">Ngày ghi nhận</option><option value="posted_date">Ngày đăng</option>
+    </select></label>
+    <label>Từ ngày<input type="date" value={dateFrom} max={dateTo||undefined} onChange={event=>{setDateFrom(event.target.value);setPage(1);}}/></label>
+    <label>Đến ngày<input type="date" value={dateTo} min={dateFrom||undefined} onChange={event=>{setDateTo(event.target.value);setPage(1);}}/></label>
+    <label>Sắp xếp<select value={sort} onChange={event=>{setSort(event.target.value);setPage(1);}}>
+      <option value="recorded_at">Ghi nhận mới nhất</option><option value="oldest">Ghi nhận cũ nhất</option><option value="posted_date">Đăng mới nhất</option><option value="listing_id">Mã tin</option><option value="price_vnd">Giá giảm dần</option><option value="year">Năm sản xuất mới nhất</option><option value="mileage_km">Số km giảm dần</option>
+    </select></label>
+  </div>
+  {invalidDates&&<p role="alert" className="notice error">Ngày bắt đầu phải trước hoặc bằng ngày kết thúc.</p>}
+  {list&&!invalidDates&&<><Listings rows={list.rows} onPick={row=>api<Row>("/listings/"+row.listing_id).then(setSelected).catch(fail)}/><div className="toolbar table-pages"><button className="secondary" disabled={page<=1} onClick={()=>setPage(page-1)}>Trang trước</button><span>Trang {page} · {fmt(list.total)} tin</span><button className="secondary" disabled={page*25>=list.total} onClick={()=>setPage(page+1)}>Trang sau</button></div></>}</section>}
   {view==="listings"&&selected&&<ListingDetail row={selected} features={features} onClose={()=>setSelected(undefined)}/>}
   {view==="pipeline"&&<PipelineFlow job={latestDataJob} signedIn={Boolean(key)} busy={busy}
     onStop={key&&collecting?()=>manage("/admin/jobs/"+collecting.id+"/stop"):undefined}/>}
   {(view==="pipeline"||view==="models")&&!key&&<form className="panel toolbar" onSubmit={async event=>{event.preventDefault();setError("");try{setJobs(await api<Job[]>("/admin/jobs",{headers:{Authorization:"Bearer "+secret}}));setKey(secret);setSecret("");}catch(problem){fail(problem);}}}><label>Mật khẩu quản trị<input required type="password" value={secret} onChange={event=>setSecret(event.target.value)}/></label><button>Đăng nhập</button></form>}
   {(view==="pipeline"||view==="models")&&key&&<div className="toolbar"><button className="secondary" onClick={()=>{setKey("");setJobs([]);}}>Đăng xuất</button></div>}
-  {view==="pipeline"&&key&&<><section className="panel"><h2>Cập nhật dữ liệu</h2><div className="toolbar"><label>Chế độ<select value={mode} onChange={event=>setMode(event.target.value)}><option value="incremental">Bổ sung hoặc sửa tin</option><option value="full">Thay toàn bộ dữ liệu</option></select></label><button disabled={busy||active} onClick={()=>manage("/admin/jobs/crawl?mode="+mode)}>Thu thập Bonbanh</button><label>Tệp CSV<input type="file" accept=".csv,text/csv" onChange={event=>setFile(event.target.files?.[0])}/></label><button disabled={!file||busy||active} onClick={()=>manage("/admin/import?mode="+mode,file)}>Nhập dữ liệu</button></div></section>
-  <section className="panel"><h2>Lịch sử tác vụ</h2>{!jobs.length&&<p>Chưa có tác vụ.</p>}{jobs.map(job=><article className="run" key={job.id}><div className="toolbar"><strong>{label(job.kind)}</strong><span>{label(job.state)} · {label(job.stage)} · {fmt(job.seconds)} giây</span><span>{date(job.created)}</span>{job.state!=="done"&&<button disabled={busy} onClick={()=>manage("/admin/resume/"+job.id)}>Tiếp tục</button>}</div>
-  {["pages","details"].map(name=>{const progress=job.detail[name] as {done:number;total:number;success:number}|undefined;return progress&&<label key={name}>{name==="pages"?"Trang đã thu thập":"Chi tiết đã kiểm tra"} {progress.done}/{progress.total} · {progress.success} {name==="pages"?"tin duy nhất":"tin đủ thông tin"}<progress value={progress.done} max={progress.total||1}/></label>;})}
-  <div className="toolbar">{Object.entries({validated:"Tin đã kiểm tra",added:"Tin mới",changed:"Tin thay đổi",duplicates:"Tin trùng",incomplete:"Chi tiết chưa đầy đủ"}).map(([name,text])=>typeof job.detail[name]==="number"&&<span key={name}>{text} {fmt(job.detail[name] as number)}</span>)}</div>{typeof job.detail.error==="string"&&<p role="alert">{job.detail.error}</p>}</article>)}</section></>}
+  {view==="pipeline"&&key&&<><section className="panel"><h2>Cập nhật dữ liệu</h2><div className="toolbar"><label>Chế độ thu thập<select value={mode} onChange={event=>setMode(event.target.value)}><option value="incremental">Bổ sung tin mới</option><option value="full">Thay toàn bộ dữ liệu</option></select></label><button disabled={busy||active} onClick={()=>manage("/admin/jobs/crawl?mode="+mode)}>Thu thập Bonbanh</button><label>Tệp CSV<input type="file" accept=".csv,text/csv" onChange={event=>setFile(event.target.files?.[0])}/></label><button disabled={!file||busy||active} onClick={()=>manage("/admin/import?mode="+(mode==="full"?"full":"incremental"),file)}>Nhập dữ liệu</button></div>
+    {checkpoint&&<p>Mốc quét đã xác nhận <strong>{date(checkpoint)}</strong></p>}
+    {typeof latestDataJob?.detail.scan_from==="string"&&typeof latestDataJob.detail.scan_to==="string"&&
+      <p>Khoảng kiểm tra đợt gần nhất <strong>{calendarDay(latestDataJob.detail.scan_from)} – {calendarDay(latestDataJob.detail.scan_to)}</strong> · Quét chồng ngày đầu</p>}
+  </section>
+  <section className="panel">
+    <div className="toolbar"><h2>Trạng thái tin đã lưu</h2>
+      <button disabled={busy||active} onClick={()=>manage("/admin/status-checks")}>Kiểm tra xe đã bán</button>
+      {checkingStatus&&<button className="secondary" disabled={busy||statusCheck.detail.cancel_requested===true}
+        onClick={()=>manage("/admin/jobs/"+statusCheck.id+"/stop")}>Dừng kiểm tra</button>}
+    </div>
+    <p>Mỗi lần kiểm tra tối đa 300 tin đang rao có liên kết gốc.</p>
+    {checkingStatus&&<p role="status">{statusProgress?fmt(statusProgress.done)+" / "+fmt(statusProgress.total)+" tin đã kiểm tra":"Đang chuẩn bị danh sách"}</p>}
+    {statusCheck?.state==="done"&&<p>
+      Đã kiểm tra {fmt(Number(statusCheck.detail.checked))} tin ·
+      {" "}<strong>{fmt(Number(statusCheck.detail.sold_confirmed))} chuyển sang đã bán</strong> ·
+      {" "}{fmt(Number(statusCheck.detail.unverifiable))} chưa xác minh được
+    </p>}
+    {statusCheck?.state==="failed"&&<p className="notice error" role="alert">{String(statusCheck.detail.error??"Đợt kiểm tra gặp lỗi.")}</p>}
+  </section>
+  <JobHistory jobs={jobs} busy={busy} onResume={id=>manage("/admin/resume/"+id)}/></>}
   {view==="models"&&models&&<section className="panel"><div className="toolbar"><h2>Phiên bản model</h2>{key&&<button disabled={busy||active} onClick={()=>manage("/admin/jobs/train")}>Huấn luyện model mới</button>}</div>{key&&jobs.find(job=>job.kind==="train")&&<p>Tác vụ gần nhất · {label(jobs.find(job=>job.kind==="train")!.state)} · {label(jobs.find(job=>job.kind==="train")!.stage)}</p>}<div className="scroll"><table><thead><tr><th>Phiên bản</th><th>MAE (triệu ₫)</th><th>RMSE (triệu ₫)</th><th>R²</th><th>Trạng thái</th></tr></thead><tbody>{models.models.map(model=><tr key={model.version}><td>{model.version}</td><td>{fmt(model.metrics.mae)}</td><td>{fmt(model.metrics.rmse)}</td><td>{fmt(model.metrics.r2)}</td><td>{model.version===models.active?"Đang dùng":key?<button disabled={busy} onClick={()=>manage("/admin/models/"+model.version+"/activate")}>Kích hoạt</button>:"Sẵn sàng"}</td></tr>)}</tbody></table></div></section>}
   {!market&&!error&&<p role="status">Đang tải dữ liệu thị trường…</p>}
   </main></div>;

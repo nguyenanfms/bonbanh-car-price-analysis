@@ -4,16 +4,19 @@ import math
 import os
 import secrets
 from contextlib import asynccontextmanager
+from datetime import date
+from typing import Literal
 from functools import lru_cache
 from uuid import UUID, uuid4
 
 import joblib
 import pandas as pd
 import xgboost as xgb
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from psycopg.errors import UniqueViolation
+from psycopg.types.json import Jsonb
 
 from jobs import evaluate, execute
 from price_app import bundle, data as model_data, labels, prediction_input
@@ -43,7 +46,8 @@ def settings():
 @lru_cache(maxsize=2)
 def snapshot(version):
     with connect() as db:
-        data = pd.DataFrame(row["payload"] for row in db.execute("SELECT payload FROM listings ORDER BY id"))
+        data = pd.DataFrame({**row["payload"], "recorded_at": row["first_seen_at"], "posted_date": row["posted_date"]}
+                            for row in db.execute("SELECT payload, first_seen_at, posted_date::text AS posted_date FROM listings ORDER BY id"))
     data["year"] = data["year"].astype("Int64")
     return data
 
@@ -121,14 +125,29 @@ def market(request: Request):
     }
 
 @app.get("/api/listings")
-def listings(request: Request, search: str = "", sort: str = "listing_id", desc: bool = True, page: int = 1):
-    if sort not in ("listing_id", "price_vnd", "year", "mileage_km") or page < 1:
+def listings(request: Request, search: str = "", sort: str = "recorded_at", desc: bool = True,
+             page: int = 1, date_from: date | None = None, date_to: date | None = None,
+             date_basis: Literal["recorded_at", "posted_date"] = "recorded_at"):
+    if sort not in ("recorded_at", "posted_date", "listing_id", "price_vnd", "year", "mileage_km") or page < 1:
         raise HTTPException(422, "Tham số sắp xếp hoặc trang không hợp lệ")
+    if date_from and date_to and date_from > date_to:
+        raise HTTPException(422, "Ngày bắt đầu phải trước hoặc bằng ngày kết thúc")
     data = filter_data(snapshot(settings()["snapshot"]), request.query_params)
+    if date_from or date_to:
+        days = (data.posted_date if date_basis == "posted_date"
+                else data.recorded_at.dt.tz_convert("Asia/Ho_Chi_Minh").dt.strftime("%Y-%m-%d"))
+        days = days.astype("string")
+        keep = days.notna()
+        if date_from:
+            keep &= days.ge(date_from.isoformat()).fillna(False)
+        if date_to:
+            keep &= days.le(date_to.isoformat()).fillna(False)
+        data = data.loc[keep]
     if search.strip():
         text = data[["listing_id","brand","model","trim","province"]].fillna("").agg(" ".join, axis=1)
         data = data.loc[text.str.contains(search.strip(), case=False, regex=False)]
-    data = data.sort_values(sort, ascending=not desc, kind="stable")
+    data = (data.sort_values([sort, "listing_id"], ascending=[not desc, False])
+            if sort in ("recorded_at", "posted_date") else data.sort_values(sort, ascending=not desc, kind="stable"))
     return {"total": len(data), "rows": clean(data.iloc[(page-1)*25:page*25]), "page": page}
 
 @app.get("/api/listings/sample")
@@ -149,10 +168,10 @@ def sample_listing():
 @app.get("/api/listings/{listing_id}")
 def listing_detail(listing_id: str):
     with connect() as db:
-        row = db.execute("SELECT payload FROM listings WHERE id=%s", (listing_id,)).fetchone()
+        row = db.execute("SELECT payload, first_seen_at, posted_date FROM listings WHERE id=%s", (listing_id,)).fetchone()
     if row is None:
         raise HTTPException(404, "Không tìm thấy tin rao")
-    return row["payload"]
+    return {**row["payload"], "recorded_at": row["first_seen_at"], "posted_date": row["posted_date"]}
 
 class Vehicle(BaseModel):
     values: dict[str, str] = {}
@@ -249,6 +268,10 @@ def jobs():
     with connect() as db:
         return db.execute("SELECT *, extract(epoch FROM coalesce(finished,now())-created) AS seconds FROM jobs ORDER BY created DESC LIMIT 50").fetchall()
 
+@app.get("/api/admin/crawl-checkpoint", dependencies=[Depends(admin)])
+def crawl_checkpoint():
+    return {"checkpoint": settings()["crawl_checkpoint"]}
+
 @app.get("/api/admin/jobs/{job_id}/changes", dependencies=[Depends(admin)])
 def changes(job_id: UUID, page: int = 1):
     if page < 1:
@@ -287,19 +310,26 @@ def dispatch(job_id):
         raise HTTPException(503, "Hàng đợi tạm thời chưa sẵn sàng") from error
     return {"id": job_id}
 
-def enqueue(kind, mode, job_id):
+def enqueue(kind, mode, job_id, detail=None):
     try:
         with connect() as db:
-            db.execute("INSERT INTO jobs(id,kind,mode,state,stage) VALUES (%s,%s,%s,'queued','waiting')",
-                       (job_id, kind, mode))
+            db.execute("INSERT INTO jobs(id,kind,mode,state,stage,detail) VALUES (%s,%s,%s,'queued','waiting',%s)",
+                       (job_id, kind, mode, Jsonb(detail or {})))
     except UniqueViolation as error:
         raise HTTPException(409, "Một tác vụ khác đang chạy") from error
     return dispatch(job_id)
 
+@app.post("/api/admin/status-checks", dependencies=[Depends(admin)], status_code=202)
+def start_status_check(limit: int = Query(default=300, ge=1, le=1000)):
+    return enqueue("status", "sold", uuid4(), {"limit": limit})
+
 @app.post("/api/admin/jobs/{kind}", dependencies=[Depends(admin)], status_code=202)
 def start(kind: str, mode: str = "incremental"):
-    if kind not in ("crawl","train") or mode not in ("full","incremental"):
+    modes = ("full", "incremental", "backfill") if kind == "crawl" else ("full", "incremental")
+    if kind not in ("crawl", "train") or mode not in modes:
         raise HTTPException(422, "Loại tác vụ không hợp lệ")
+    if kind == "crawl" and mode in ("incremental", "backfill"):
+        mode = "continuous"
     return enqueue(kind, mode, uuid4())
 
 @app.post("/api/admin/import", dependencies=[Depends(admin)], status_code=202)
@@ -353,7 +383,7 @@ def stop_collection(job_id: UUID):
                 finished=CASE WHEN state='queued' THEN now() ELSE finished END,
                 detail=CASE WHEN state='running' THEN detail || '{"cancel_requested": true}'::jsonb
                             ELSE detail END
-            WHERE id=%s AND kind='crawl' AND state IN ('queued','running')
+            WHERE id=%s AND kind IN ('crawl','status') AND state IN ('queued','running')
             RETURNING id, state
         """, (job_id,)).fetchone()
         if job is None:

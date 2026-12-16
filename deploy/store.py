@@ -1,4 +1,9 @@
+import csv
+import json
 import os
+import sqlite3
+from contextlib import closing
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -9,6 +14,8 @@ from psycopg.types.json import Jsonb
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/bonbanh"
 STATE = Path(os.environ.get("STATE_DIR", ROOT / "tmp/analytics"))
+BASELINE_OBSERVED_AT = "2026-12-07T00:00:00+07:00"
+BASELINE_CRAWL_CHECKPOINT = "2026-12-07T23:59:59+07:00"
 COLUMNS = [
     "listing_id", "price_vnd", "brand", "model", "trim", "province", "year",
     "mileage_km", "condition", "listing_status", "body_type", "origin",
@@ -34,11 +41,44 @@ def read_snapshot(path):
     data = data.drop_duplicates("listing_id", keep="last")
     return data.astype(object).where(data.notna(), None).to_dict("records"), duplicates
 
-def publish(db, rows, job_id=None, full=False, duplicates=0):
-    db.execute("CREATE TEMP TABLE incoming (id text PRIMARY KEY, payload jsonb) ON COMMIT DROP")
-    with db.cursor().copy("COPY incoming (id, payload) FROM STDIN") as copy:
+def checkpoint_audits(paths):
+    for path in paths:
+        if not path.is_file():
+            continue
+        with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro")) as checkpoint:
+            if not checkpoint.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='details'").fetchone():
+                continue
+            for listing_id, payload in checkpoint.execute("SELECT id, payload FROM details"):
+                yield listing_id, json.loads(payload).get("audit", {})
+
+def checkpoint_posted_dates(paths):
+    dates = {}
+    for listing_id, audit in checkpoint_audits(paths):
+        value = audit.get("posted_date")
+        if value:
+            dates[listing_id] = date.fromisoformat(value)
+    return dates
+
+def backfill_posted_dates(db):
+    with (DATA / "bonbanh_posted_dates.csv").open(encoding="utf-8", newline="") as source:
+        dates = {row["listing_id"]: date.fromisoformat(row["posted_date"]) for row in csv.DictReader(source)}
+    checkpoints = sorted((STATE / "runs").glob("*/details/checkpoint.sqlite"), key=lambda path:path.stat().st_mtime_ns)
+    dates.update(checkpoint_posted_dates(checkpoints))
+    db.execute("CREATE TEMP TABLE known_posted_dates (id text PRIMARY KEY, posted_date date) ON COMMIT DROP")
+    with db.cursor().copy("COPY known_posted_dates (id, posted_date) FROM STDIN") as copy:
+        for item in dates.items():
+            copy.write_row(item)
+    db.execute("""
+        UPDATE listings l SET posted_date=k.posted_date FROM known_posted_dates k
+        WHERE l.id=k.id AND l.posted_date IS NULL
+    """)
+
+def publish(db, rows, job_id=None, full=False, duplicates=0, posted_dates=None):
+    posted_dates = posted_dates or {}
+    db.execute("CREATE TEMP TABLE incoming (id text PRIMARY KEY, payload jsonb, posted_date date) ON COMMIT DROP")
+    with db.cursor().copy("COPY incoming (id, payload, posted_date) FROM STDIN") as copy:
         for row in rows:
-            copy.write_row((row["listing_id"], Jsonb(row)))
+            copy.write_row((row["listing_id"], Jsonb(row), posted_dates.get(row["listing_id"])))
     counts = db.execute("""
         SELECT count(*) FILTER (WHERE l.id IS NULL) AS added,
                count(*) FILTER (WHERE l.payload IS DISTINCT FROM i.payload AND l.id IS NOT NULL) AS changed
@@ -52,10 +92,14 @@ def publish(db, rows, job_id=None, full=False, duplicates=0):
             LEFT JOIN listings l USING(id) WHERE l.payload IS DISTINCT FROM i.payload
         """, (job_id,))
     db.execute("""
-        INSERT INTO listings(id, payload) SELECT id, payload FROM incoming
-        ON CONFLICT(id) DO UPDATE SET payload = excluded.payload
+        INSERT INTO listings(id, payload, first_seen_at, posted_date)
+        SELECT id, payload, CASE WHEN %s::uuid IS NULL THEN %s::timestamptz ELSE now() END, posted_date
+        FROM incoming
+        ON CONFLICT(id) DO UPDATE SET payload = excluded.payload,
+            posted_date = COALESCE(excluded.posted_date, listings.posted_date)
         WHERE listings.payload IS DISTINCT FROM excluded.payload
-    """)
+           OR (excluded.posted_date IS NOT NULL AND listings.posted_date IS DISTINCT FROM excluded.posted_date)
+    """, (job_id, BASELINE_OBSERVED_AT))
     if full:
         db.execute("""
             INSERT INTO listing_history(job_id, listing_id, before)
@@ -72,7 +116,9 @@ def initialize():
     with connect() as db:
         db.execute("SELECT pg_advisory_xact_lock(739103)")
         db.execute("""
-            CREATE TABLE IF NOT EXISTS listings(id text PRIMARY KEY, payload jsonb NOT NULL);
+            CREATE TABLE IF NOT EXISTS listings(
+                id text PRIMARY KEY, payload jsonb NOT NULL, first_seen_at timestamptz NOT NULL, posted_date date
+            );
             CREATE TABLE IF NOT EXISTS jobs(
                 id uuid PRIMARY KEY, kind text NOT NULL, mode text NOT NULL,
                 state text NOT NULL, stage text NOT NULL, detail jsonb NOT NULL DEFAULT '{}',
@@ -92,6 +138,35 @@ def initialize():
             INSERT INTO models(version,metrics) VALUES ('baseline','{}') ON CONFLICT DO NOTHING;
             INSERT INTO settings VALUES ('model','baseline') ON CONFLICT DO NOTHING;
         """)
-        if not db.execute("SELECT 1 FROM settings WHERE key='snapshot'").fetchone():
+        db.execute("INSERT INTO settings VALUES ('crawl_checkpoint', %s) ON CONFLICT DO NOTHING",
+                   (BASELINE_CRAWL_CHECKPOINT,))
+        has_recorded_at = db.execute("""
+            SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema()
+              AND table_name='listings' AND column_name='first_seen_at'
+        """).fetchone()
+        if not has_recorded_at:
+            db.execute("ALTER TABLE listings ADD COLUMN first_seen_at timestamptz")
+            db.execute("""
+                UPDATE listings l SET first_seen_at=seen.first_seen_at FROM (
+                    SELECT h.listing_id, min(COALESCE(j.finished, j.created)) AS first_seen_at
+                    FROM listing_history h JOIN jobs j ON j.id=h.job_id
+                    WHERE h.before IS NULL AND h.after IS NOT NULL
+                    GROUP BY h.listing_id
+                ) seen WHERE l.id=seen.listing_id
+            """)
+            db.execute("UPDATE listings SET first_seen_at=%s WHERE first_seen_at IS NULL",
+                       (BASELINE_OBSERVED_AT,))
+            db.execute("ALTER TABLE listings ALTER COLUMN first_seen_at SET NOT NULL")
+        has_posted_date = db.execute("""
+            SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema()
+              AND table_name='listings' AND column_name='posted_date'
+        """).fetchone()
+        if not has_posted_date:
+            db.execute("ALTER TABLE listings ADD COLUMN posted_date date")
+        db.execute("ALTER TABLE listings ADD COLUMN IF NOT EXISTS status_checked_at timestamptz")
+        seeding = not db.execute("SELECT 1 FROM settings WHERE key='snapshot'").fetchone()
+        if seeding:
             rows, duplicates = read_snapshot(DATA / "bonbanh_eda_clean.csv")
             publish(db, rows, duplicates=duplicates)
+        if seeding or not has_posted_date:
+            backfill_posted_dates(db)

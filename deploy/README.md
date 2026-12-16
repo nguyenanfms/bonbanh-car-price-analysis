@@ -10,9 +10,17 @@ docker compose up -d --build
 
 Mở [Bonbanh Analytics](http://localhost:8766/dashboard). Trang định giá và dự đoán dùng dữ liệu mẫu và XGBoost có sẵn. Xem [OpenAPI](http://localhost:8766/api/openapi.json) khi ứng dụng đang chạy.
 
+Trang **Bộ dữ liệu** hiển thị ngày đăng lấy từ trang Bonbanh và ngày tin được ghi nhận vào bộ dữ liệu. Có thể lọc theo từng loại ngày. Tệp `bonbanh_posted_dates.csv` lưu mã tin và ngày đăng trích từ checkpoint của đợt mẫu. Tin thiếu ngày đăng hiển thị dấu gạch ngang.
+
 Thêm `BONBANH_ADMIN_PASSWORD` vào tệp `.env` để bật các thao tác quản trị. Dùng mật khẩu riêng cho ứng dụng. Nếu cổng mặc định đã được sử dụng, đặt `BONBANH_PORT` trong cùng tệp. Khi triển khai trên VPS, đặt cổng loopback sau reverse proxy HTTPS.
 
-Trong **Data Pipeline**, đăng nhập để thu thập từ Bonbanh hoặc nhập CSV đúng cấu trúc `bonbanh_eda_clean.csv`. Chế độ bổ sung quét 12 trang đầu, cập nhật theo mã tin và giữ các tin vắng mặt. Chế độ toàn bộ dùng CSV đầy đủ của đợt thu thập làm bản dữ liệu mới. Dashboard tải lại dữ liệu sau khi giao dịch công bố hoàn tất. Tác vụ lỗi có thể chạy lại bằng checkpoint của cùng lượt. Kiểm tra log worker bằng `docker compose logs worker`.
+Trong **Data Pipeline**, đăng nhập và chọn **Bổ sung tin mới**. Worker quét toàn bộ danh sách công khai hiện có, đối chiếu mã tin với PostgreSQL và chỉ tải chi tiết, tiền xử lý các mã chưa lưu. Khoảng kiểm tra tính từ ngày checkpoint gần nhất đến lúc bắt đầu đợt quét theo giờ Việt Nam, bao gồm ngày checkpoint. Nếu tìm thấy tin còn truy cập được ngoài khoảng này, worker cũng bổ sung và thống kê theo ngày đăng thực tế.
+
+PostgreSQL lưu checkpoint cùng giao dịch công bố. Lần đầu lấy mốc từ bộ dữ liệu ngày 07/12/2026. Khi thiếu trang hoặc gặp lỗi có thể thử lại, worker giữ mốc cũ. Chọn **Tiếp tục** để dùng lại trang đã tải và checkpoint SQLite của đợt đó. HTTP 404 và 410 được tính riêng là tin đã biến mất khỏi nguồn. Số tin mới theo ngày nằm trong **Lịch sử tác vụ**. Ngày có 0 tin mới chỉ phản ánh kết quả của đợt quét danh sách công khai.
+
+Nhập CSV bổ sung có thể cập nhật các mã tin đã có. Chế độ thay toàn bộ dùng dữ liệu của đợt thu thập làm bản dữ liệu mới. Dashboard tải lại dữ liệu sau khi giao dịch công bố hoàn tất. Kiểm tra log bằng `docker compose logs worker`.
+
+Nút **Kiểm tra xe đã bán** đọc trực tiếp URL gốc của tối đa 300 tin đang rao mỗi lượt. Worker ưu tiên tin chưa từng kiểm tra, sau đó quay vòng theo lần kiểm tra cũ nhất. Chỉ tín hiệu đã bán trên trang đúng mã tin mới chuyển trạng thái. Tin không mở được được báo là chưa xác minh. Dashboard cập nhật theo lịch sử trạng thái. Checkpoint thu thập tin mới giữ nguyên. API quản trị `POST /api/admin/status-checks` nhận `limit` từ 1 đến 1000.
 
 Trong **Quản lý model**, bắt đầu huấn luyện, xem MAE, RMSE và R² trên tập kiểm thử, rồi chọn phiên bản cần kích hoạt. XGBoost tính đóng góp SHAP trực tiếp từ cùng cây dùng để dự đoán. Khoảng giá tham khảo lấy Q1, trung vị và Q3 của ít nhất 10 xe cũ đang rao cùng hãng, dòng, phiên bản, năm và nhóm 20.000 km.
 

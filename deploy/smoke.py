@@ -60,6 +60,14 @@ def main():
                          if row["listing_status"] == "sold")
     assert market["metrics"]["sold_value_vnd"] == sold_value
     assert call("/market?listing_status=listed")["metrics"]["sold_value_vnd"] == 0
+    with (source.parent / "bonbanh_posted_dates.csv").open(encoding="utf-8", newline="") as stream:
+        dates = {row["listing_id"]: row["posted_date"] for row in csv.DictReader(stream)}
+    posted_date = min(dates.values())
+    posted_count = sum(value == posted_date for value in dates.values())
+    by_date = call(f"/listings?date_basis=posted_date&date_from={posted_date}&date_to={posted_date}")
+    assert by_date["total"] == posted_count
+    listing = by_date["rows"][0]
+    assert listing["posted_date"] == call(f"/listings/{listing['listing_id']}")["posted_date"] == posted_date
     assert call("/market?brand=Toyota")["metrics"]["total"] < market["metrics"]["total"]
     assert len(call("/listings?page=2")["rows"]) == 25
     assert call("/compare", {"values": {}})["count"] == 0

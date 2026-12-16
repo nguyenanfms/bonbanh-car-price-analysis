@@ -13,4 +13,6 @@ deploy/**/__pycache__
 !data/
 !data/bonbanh/
 !data/bonbanh/bonbanh_eda_clean.csv
+!data/bonbanh/bonbanh_posted_dates.csv
+!data/bonbanh/bonbanh_source_urls.csv
 !data/bonbanh/bonbanh_modeling.csv
